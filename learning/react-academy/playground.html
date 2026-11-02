@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Playground — React 19 Academy</title>
+<meta name="description" content="A safe, sandboxed HTML, CSS and JavaScript playground with console output, presets and notes on what cannot run in a static React academy.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open menu"><i class="bi bi-list"></i></button>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Practice</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Code Playground</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <main>
+      <section class="ac-hero">
+        <span class="ac-hero__eyebrow"><i class="bi bi-terminal"></i> Practice</span>
+        <h1>Code Playground</h1>
+        <p>Write HTML, CSS and JavaScript, run it in an isolated iframe, and read the console without leaving the lesson. Every run starts from a clean document.</p>
+        <div class="ac-hero__meta">
+          <span class="ac-chip ac-chip--acc"><i class="bi bi-shield-check"></i> Sandboxed iframe</span>
+          <span class="ac-chip">No network access assumed</span>
+          <span class="ac-chip">Console bridge</span>
+        </div>
+      </section>
+
+      <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+        <span class="ac-callout__label">What runs here</span>
+        Plain HTML, CSS and browser JavaScript. React itself is <strong>not</strong> bundled on this static site, so JSX and hooks cannot execute here — use the React examples as reading material, and a local Vite project for real React practice.
+      </div>
+
+      <article class="ac-lesson" id="pg-counter" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Playground 1</div>
+          <h2>State without React: a manual counter</h2>
+          <p style="color:var(--ac-muted);margin:.4rem 0 0">The same three pieces React hides: state, a render function and an event that changes state then re-renders.</p>
+        </div>
+
+        <div class="ac-playground" data-ac-playground>
+          <div class="ac-pg__bar">
+            <button class="ac-pg__tab active" data-pg-tab="html">HTML</button>
+            <button class="ac-pg__tab" data-pg-tab="css">CSS</button>
+            <button class="ac-pg__tab" data-pg-tab="js">JS</button>
+          </div>
+          <div class="ac-pg__editors active" data-pg-editors="html">
+            <textarea data-pg-editor="html">&lt;main class="card"&gt;
+  &lt;p class="label"&gt;Count&lt;/p&gt;
+  &lt;output id="count"&gt;0&lt;/output&gt;
+  &lt;div class="row"&gt;
+    &lt;button id="dec"&gt;−1&lt;/button&gt;
+    &lt;button id="inc"&gt;+1&lt;/button&gt;
+    &lt;button id="reset"&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</textarea>
+          </div>
+          <div class="ac-pg__editors" data-pg-editors="css">
+            <textarea data-pg-editor="css">body { margin: 0; font-family: system-ui, sans-serif; color: #1b1730; }
+.card { padding: 24px; }
+.label { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #6b6488; }
+output { display: block; font-size: 48px; font-weight: 700; line-height: 1.1; margin: 4px 0 16px; }
+.row { display: flex; gap: 8px; }
+button { border: 1px solid #d7d2ea; background: #f7f5ff; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button:hover { border-color: #8b5cf6; }</textarea>
+          </div>
+          <div class="ac-pg__editors" data-pg-editors="js">
+            <textarea data-pg-editor="js">let count = 0;
+const out = document.querySelector('#count');
+
+function render() {
+  out.textContent = count;
+  console.log('rendered', count);
+}
+
+document.querySelector('#inc').addEventListener('click', () =&gt; {
+  count += 1;
+  render();
+});
+
+document.querySelector('#dec').addEventListener('click', () =&gt; {
+  count -= 1;
+  render();
+});
+
+document.querySelector('#reset').addEventListener('click', () =&gt; {
+  count = 0;
+  render();
+});
+
+render();</textarea>
+          </div>
+          <div class="ac-pg__actions">
+            <button class="ac-btn ac-btn--sm" data-pg-run><i class="bi bi-play-fill"></i> Run</button>
+            <button class="ac-btn ac-btn--ghost ac-btn--sm" data-pg-reset><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+            <span class="ac-pg__hint">Expected: click updates the number and logs each render</span>
+          </div>
+          <iframe class="ac-pg__output" data-pg-output sandbox="allow-scripts" title="Counter playground output"></iframe>
+          <pre class="ac-pg__console" data-pg-console></pre>
+        </div>
+      </article>
+
+      <article class="ac-lesson" id="pg-async" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Playground 2</div>
+          <h2>Async data with loading and error states</h2>
+          <p style="color:var(--ac-muted);margin:.4rem 0 0">Simulated latency shows why the four UI states exist. Edit the delay or force an error.</p>
+        </div>
+
+        <div class="ac-playground" data-ac-playground>
+          <div class="ac-pg__bar">
+            <button class="ac-pg__tab active" data-pg-tab="html">HTML</button>
+            <button class="ac-pg__tab" data-pg-tab="css">CSS</button>
+            <button class="ac-pg__tab" data-pg-tab="js">JS</button>
+          </div>
+          <div class="ac-pg__editors active" data-pg-editors="html">
+            <textarea data-pg-editor="html">&lt;main&gt;
+  &lt;h2&gt;Team&lt;/h2&gt;
+  &lt;div id="status" role="status"&gt;Loading…&lt;/div&gt;
+  &lt;ul id="list"&gt;&lt;/ul&gt;
+  &lt;button id="retry" hidden&gt;Retry&lt;/button&gt;
+&lt;/main&gt;</textarea>
+          </div>
+          <div class="ac-pg__editors" data-pg-editors="css">
+            <textarea data-pg-editor="css">body { font-family: system-ui, sans-serif; color: #1b1730; padding: 18px; }
+h2 { margin: 0 0 6px; font-size: 18px; }
+#status { color: #6b6488; font-size: 13px; }
+ul { padding-left: 18px; }
+li { margin: 4px 0; }
+button { margin-top: 10px; border: 1px solid #d7d2ea; background: #f7f5ff; border-radius: 8px; padding: 6px 12px; }</textarea>
+          </div>
+          <div class="ac-pg__editors" data-pg-editors="js">
+            <textarea data-pg-editor="js">const USERS = [
+  { id: 1, name: 'Ada Lovelace' },
+  { id: 2, name: 'Grace Hopper' },
+  { id: 3, name: 'Alan Turing' }
+];
+
+const statusEl = document.querySelector('#status');
+const listEl = document.querySelector('#list');
+const retry = document.querySelector('#retry');
+
+function fakeFetch(shouldFail) {
+  return new Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; {
+      if (shouldFail) reject(new Error('Network timeout'));
+      else resolve(USERS);
+    }, 700);
+  });
+}
+
+async function load(shouldFail = false) {
+  statusEl.textContent = 'Loading…';
+  listEl.innerHTML = '';
+  retry.hidden = true;
+
+  try {
+    const users = await fakeFetch(shouldFail);
+    statusEl.textContent = users.length + ' people';
+    listEl.innerHTML = users.map(u =&gt; `&lt;li&gt;${u.name}&lt;/li&gt;`).join('');
+    console.log('loaded', users.length);
+  } catch (err) {
+    statusEl.textContent = 'Error: ' + err.message;
+    retry.hidden = false;
+    console.error(err.message);
+  }
+}
+
+retry.addEventListener('click', () =&gt; load(false));
+load(false);</textarea>
+          </div>
+          <div class="ac-pg__actions">
+            <button class="ac-btn ac-btn--sm" data-pg-run><i class="bi bi-play-fill"></i> Run</button>
+            <button class="ac-btn ac-btn--ghost ac-btn--sm" data-pg-reset><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+            <span class="ac-pg__hint">Change load(false) to load(true) to see the error state</span>
+          </div>
+          <iframe class="ac-pg__output" data-pg-output sandbox="allow-scripts" title="Async states playground output"></iframe>
+          <pre class="ac-pg__console" data-pg-console></pre>
+        </div>
+      </article>
+
+      <article class="ac-lesson" id="pg-react-preview" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Reading only</div>
+          <h2>A React component, side by side with its output</h2>
+        </div>
+        <div class="ac-table-wrap">
+          <table>
+            <thead><tr><th>React source</th><th>What you would see</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>
+<pre><code data-lang="jsx">function Badge({ tone = 'info', children }) {
+  return (
+    &lt;span className={'badge badge--' + tone}&gt;
+      {children}
+    &lt;/span&gt;
+  );
+}
+
+&lt;Badge tone="success"&gt;Active&lt;/Badge&gt;
+&lt;Badge&gt;Draft&lt;/Badge&gt;</code></pre>
+                </td>
+                <td>
+                  <div style="display:flex;gap:.5rem;flex-wrap:wrap;padding:.5rem 0">
+                    <span class="ac-pill ac-pill--beginner">Active</span>
+                    <span class="ac-pill">Draft</span>
+                  </div>
+                  <p class="ac-muted" style="font-size:.78rem;margin:0">Props decide the tone; children supply the label.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ac-callout ac-callout--mistake">
+          <span class="ac-callout__label">Why not run it?</span>
+          React 19 would need a JSX compiler and a React runtime. This site ships no build step and no CDN, so the playground stays honest: browser JavaScript only. Run React locally with <code>npm create vite@latest</code>.
+        </div>
+      </article>
+
+      <article class="ac-lesson" id="pg-tips" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Reference</div>
+          <h2>Sandbox tips and limits</h2>
+        </div>
+        <h3 id="pg-tips-console">Console output</h3>
+        <p><code>console.log</code>, <code>console.warn</code>, <code>console.error</code> and uncaught errors are forwarded to the panel under the frame. Clear it by running again.</p>
+        <h3 id="pg-tips-errors">Common errors</h3>
+        <ul>
+          <li><strong>null is not an object</strong> — the script ran before the element existed, or the selector is wrong.</li>
+          <li><strong>Unexpected token '&lt;'</strong> — an HTML tag leaked into the JS pane.</li>
+          <li><strong>Blocked script</strong> — the sandbox allows scripts but not same-origin access; use <code>postMessage</code>, not <code>parent.document</code>.</li>
+        </ul>
+        <h3 id="pg-tips-limits">Limits</h3>
+        <ul>
+          <li>No network requests to authenticated APIs from the sandbox.</li>
+          <li>No persistent storage between runs beyond <code>localStorage</code> per origin.</li>
+          <li>No React, TypeScript or npm packages.</li>
+        </ul>
+        <h3 id="pg-tips-next">Next steps</h3>
+        <p>Take a working snippet, rewrite it as a component in your local project, and add the state with <code>useState</code>. The <a href="projects.html">Projects Lab</a> has builds that use exactly these patterns.</p>
+      </article>
+
+      <footer class="ac-foot">
+        <span>React 19 Academy · Playground</span>
+        <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="projects.html">Projects</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

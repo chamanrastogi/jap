@@ -29,14 +29,14 @@
 </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>React 19 - Complete Guide: Commands, Hooks & Concepts</title>
+  <title>React 19 - Complete Guide: Basic to Advanced</title>
   <link href="../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <style>
     :root {
-      --react-blue: #61dafb;
-      --react-dark: #1a1a2e;
-      --react-dark2: #16213e;
+      --react-accent: #8b5cf6;
+      --react-ink: #16112b;
+      --react-ink2: #211a3f;
       --sidebar-width: 280px;
     }
     * { scroll-margin-top: 1rem; }
@@ -50,7 +50,7 @@
       height: 100vh;
       position: fixed;
       top: 0; left: 0;
-      background: var(--react-dark);
+      background: var(--react-ink);
       overflow-y: auto;
       z-index: 1000;
       transition: transform .3s;
@@ -73,9 +73,9 @@
       background: rgba(255,255,255,.05);
     }
     #sidebar .nav-link.active {
-      color: var(--react-blue);
-      border-left-color: var(--react-blue);
-      background: rgba(97,218,251,.08);
+      color: var(--react-accent);
+      border-left-color: var(--react-accent);
+      background: rgba(139,92,246,.10);
     }
     #sidebar .nav-link i { width: 1.3rem; }
     #sidebar .nav-section {
@@ -101,7 +101,7 @@
       position: fixed;
       top: .75rem; left: .75rem;
       z-index: 1050;
-      background: var(--react-dark);
+      background: var(--react-ink);
       color: #fff;
       border: none;
       border-radius: .4rem;
@@ -113,10 +113,10 @@
     }
     h2 {
       font-weight: 700;
-      color: var(--react-dark);
+      color: var(--react-ink);
       margin-top: 2.5rem;
       padding-bottom: .5rem;
-      border-bottom: 3px solid var(--react-blue);
+      border-bottom: 3px solid var(--react-accent);
     }
     h3 {
       font-weight: 600;
@@ -162,11 +162,11 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: .82rem;
       white-space: nowrap;
-      color: var(--react-blue);
+      color: var(--react-accent);
     }
     .highlight-box {
       background: #eef2ff;
-      border-left: 4px solid var(--react-blue);
+      border-left: 4px solid var(--react-accent);
       padding: 1rem 1.25rem;
       border-radius: .4rem;
       margin: 1rem 0;
@@ -181,7 +181,7 @@
       vertical-align: middle;
     }
     .hook-badge {
-      background: #0d6efd;
+      background: #7c3aed;
       color: #fff;
       font-size: .65rem;
       font-weight: 600;
@@ -210,9 +210,9 @@
       -webkit-backdrop-filter: blur(10px);
       transition: 0.2s;
     }
-    .home-link:hover { color: #2563eb; }
+    .home-link:hover { color: #6d28d9; }
     [data-bs-theme="dark"] .home-link { background: rgba(30,41,59,.92); color: #f8fafc; border-color: rgba(255,255,255,.1); }
-    [data-bs-theme="dark"] .home-link:hover { color: var(--react-blue); }
+    [data-bs-theme="dark"] .home-link:hover { color: var(--react-accent); }
     @media (min-width: 992px) {
       .home-link { left: calc(var(--sidebar-width) + 14px); }
     }
@@ -241,47 +241,47 @@
       cursor: pointer;
       padding: .25rem;
     }
-    .theme-toggle-btn:hover { color: var(--react-blue); transform: scale(1.08); }
+    .theme-toggle-btn:hover { color: var(--react-accent); transform: scale(1.08); }
 
-    [data-bs-theme="dark"] body { background: #0f172a; }
-    [data-bs-theme="dark"] h2 { color: #e2e8f0 !important; }
-    [data-bs-theme="dark"] h3 { color: #cbd5e1; }
-    [data-bs-theme="dark"] .card { background: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-    [data-bs-theme="dark"] .card-header { background: #1e293b; border-bottom-color: #334155; }
+    [data-bs-theme="dark"] body { background: #0f0c1d; }
+    [data-bs-theme="dark"] h2 { color: #f0edff !important; }
+    [data-bs-theme="dark"] h3 { color: #d9d2f5; }
+    [data-bs-theme="dark"] .card { background: #18142c; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    [data-bs-theme="dark"] .card-header { background: #18142c; border-bottom-color: #2c2646; }
     [data-bs-theme="dark"] .card-body,
-    [data-bs-theme="dark"] .card { color: #e2e8f0; }
-    [data-bs-theme="dark"] .table { color: #e2e8f0; }
-    [data-bs-theme="dark"] .text-muted { color: #94a3b8 !important; }
-    [data-bs-theme="dark"] .highlight-box { background: rgba(97,218,251,.08); }
-    [data-bs-theme="dark"] .card-header h5, [data-bs-theme="dark"] .card-header h6 { color: #f1f5f9; }
+    [data-bs-theme="dark"] .card { color: #f0edff; }
+    [data-bs-theme="dark"] .table { color: #f0edff; }
+    [data-bs-theme="dark"] .text-muted { color: #a9a3c4 !important; }
+    [data-bs-theme="dark"] .highlight-box { background: rgba(139,92,246,.10); }
+    [data-bs-theme="dark"] .card-header h5, [data-bs-theme="dark"] .card-header h6 { color: #f7f4ff; }
   </style>
   <link rel="stylesheet" href="../lib/google-fonts/space-grotesk/space-grotesk.css">
   <link rel="stylesheet" href="../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
 <style>
 /* ===== Jap Hub design system - graphql pattern (injected layer) ===== */
 :root {
-  --acc: #61dafb;
-  --acc2: #22a7c9;
+  --acc: #8b5cf6;
+  --acc2: #4f46e5;
   --acc-soft: color-mix(in srgb, var(--acc) 32%, #ffffff);
-  --ink-deep: #0d1b22;
-  --ink-2: #0f1126;
+  --ink-deep: #171233;
+  --ink-2: #241b4a;
   --ink: var(--ink-deep);
   --bg: color-mix(in srgb, var(--acc) 5%, #f6f4fc);
   --surface: #ffffff;
   --surface-soft: rgba(255,255,255,.72);
   --muted: color-mix(in srgb, var(--acc) 24%, #64698a);
   --border: color-mix(in srgb, var(--acc) 16%, #e4e0f3);
-  --code: #0e1120;
+  --code: #120f24;
   --code-text: #e7e4f6;
   --good: #17b26a;
 }
 [data-bs-theme="dark"] {
-  --ink: #eef0fb;
-  --bg: color-mix(in srgb, var(--acc) 8%, #0e1120);
-  --surface: #161a2e;
-  --muted: #9aa2bb;
-  --border: color-mix(in srgb, var(--acc) 24%, #262b3f);
-  --code: #0a0d1e;
+  --ink: #f0edff;
+  --bg: color-mix(in srgb, var(--acc) 8%, #0f0c1d);
+  --surface: #18142c;
+  --muted: #a9a3c4;
+  --border: color-mix(in srgb, var(--acc) 24%, #2c2646);
+  --code: #0d0a1c;
   --code-text: #dcd8ef;
 }
 ::selection { background: var(--acc); color: #fff; }
@@ -445,12 +445,20 @@ pre code { background: transparent; color: inherit; padding: 0; border-radius: 0
   line-height: 1.7;
   max-width: 52rem;
 }
+[data-bs-theme="dark"] body {
+  background:
+    radial-gradient(52rem 30rem at 110% -6%, color-mix(in srgb, var(--acc) 14%, transparent), transparent 60%),
+    radial-gradient(40rem 28rem at -10% 8%, color-mix(in srgb, var(--acc2) 12%, transparent), transparent 55%),
+    var(--bg);
+}
 @media (max-width: 768px) {
   #main { padding: 1.5rem 1.15rem 3rem; }
   #main > div:first-child.d-flex { padding: 1.6rem 1.3rem 1.4rem; }
 }
-</style></head>
-<body>
+</style>
+<link rel="stylesheet" href="react-academy/academy.css">
+</head>
+<body data-ac-base="react-academy/">
 
 <button class="sidebar-toggle" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
 <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
@@ -459,38 +467,69 @@ pre code { background: transparent; color: inherit; padding: 0; border-radius: 0
 <!-- ===== SIDEBAR ===== -->
 <nav id="sidebar">
   <div class="brand">
-    <h5><i class="bi bi-atom me-2" style="color:var(--react-blue)"></i>React</h5>
-    <small class="d-block mt-1">v19.2.x &mdash; Complete Guide</small>
+    <h5><i class="bi bi-atom me-2" style="color:var(--react-accent)"></i>React</h5>
+    <small class="d-block mt-1">v19.2.x &mdash; Basic to Advanced</small>
+  </div>
+  <div class="ac-dash-search ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search 28 lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
   </div>
   <div class="py-2">
-    <div class="nav-section">Getting Started</div>
+    <div class="nav-section">Academy</div>
+    <a class="nav-link" href="#academy-dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a class="nav-link" href="react-academy/level-1-fundamentals.html"><i class="bi bi-1-circle"></i> Level 1 · Fundamentals</a>
+    <a class="nav-link" href="react-academy/level-2-core.html"><i class="bi bi-2-circle"></i> Level 2 · Core</a>
+    <a class="nav-link" href="react-academy/level-3-advanced.html"><i class="bi bi-3-circle"></i> Level 3 · Advanced</a>
+    <a class="nav-link" href="react-academy/level-4-professional.html"><i class="bi bi-4-circle"></i> Level 4 · Professional</a>
+    <a class="nav-link" href="react-academy/level-5-expert.html"><i class="bi bi-5-circle"></i> Level 5 · Expert</a>
+    <a class="nav-link" href="react-academy/level-6-production.html"><i class="bi bi-6-circle"></i> Level 6 · Production</a>
+    <a class="nav-link" href="react-academy/projects.html"><i class="bi bi-kanban"></i> Projects Lab</a>
+    <a class="nav-link" href="react-academy/playground.html"><i class="bi bi-terminal"></i> Playground</a>
+    <a class="nav-link" href="react-academy/interview.html"><i class="bi bi-chat-square-text"></i> Interview Prep</a>
+
+    <div class="nav-section">Start Here</div>
+    <a class="nav-link" href="#roadmap"><i class="bi bi-signpost-split"></i> Learning Path</a>
+
+    <div class="nav-section">Guide &middot; Basics</div>
     <a class="nav-link" href="#install"><i class="bi bi-download"></i> Installation</a>
     <a class="nav-link" href="#commands"><i class="bi bi-terminal"></i> CLI Commands</a>
-
-    <div class="nav-section">Core Concepts</div>
     <a class="nav-link" href="#jsx"><i class="bi bi-code-slash"></i> JSX</a>
     <a class="nav-link" href="#components"><i class="bi bi-diagram-3"></i> Components</a>
     <a class="nav-link" href="#props"><i class="bi bi-arrow-left-right"></i> Props</a>
+    <a class="nav-link" href="#events"><i class="bi bi-cursor"></i> Events</a>
+    <a class="nav-link" href="#lists"><i class="bi bi-list-ol"></i> Rendering &amp; Lists</a>
+
+    <div class="nav-section">Guide &middot; Core</div>
     <a class="nav-link" href="#state"><i class="bi bi-box"></i> State Management</a>
     <a class="nav-link" href="#hooks"><i class="bi bi-hooks"></i> Hooks Reference</a>
-    <a class="nav-link" href="#effects"><i class="bi bi-arrow-repeat"></i> Effects & Lifecycle</a>
+    <a class="nav-link" href="#effects"><i class="bi bi-arrow-repeat"></i> Effects &amp; Lifecycle</a>
+    <a class="nav-link" href="#refs"><i class="bi bi-bounding-box"></i> Refs &amp; DOM</a>
+    <a class="nav-link" href="#custom-hooks"><i class="bi bi-puzzle"></i> Custom Hooks</a>
 
-    <div class="nav-section">React 19 Features</div>
+    <div class="nav-section">Guide &middot; Intermediate</div>
     <a class="nav-link" href="#server-components"><i class="bi bi-server"></i> Server Components <span class="new-badge">RSC</span></a>
     <a class="nav-link" href="#actions"><i class="bi bi-lightning-charge"></i> Actions <span class="new-badge">NEW</span></a>
     <a class="nav-link" href="#compiler"><i class="bi bi-gear-wide-connected"></i> React Compiler <span class="new-badge">NEW</span></a>
-
-    <div class="nav-section">Advanced</div>
     <a class="nav-link" href="#routing"><i class="bi bi-signpost-2"></i> Routing</a>
-    <a class="nav-link" href="#context"><i class="bi bi-layers"></i> Context & State</a>
+    <a class="nav-link" href="#context"><i class="bi bi-layers"></i> Context &amp; State</a>
     <a class="nav-link" href="#redux"><i class="bi bi-box-seam"></i> Redux Toolkit</a>
     <a class="nav-link" href="#performance"><i class="bi bi-speedometer2"></i> Performance</a>
     <a class="nav-link" href="#forms"><i class="bi bi-input-cursor-text"></i> Forms</a>
-    <a class="nav-link" href="#typescript"><i class="bi bi-filetype-tsx"></i> TypeScript</a>
+    <a class="nav-link" href="#styling"><i class="bi bi-palette"></i> Styling</a>
+    <a class="nav-link" href="#data-fetching"><i class="bi bi-cloud-arrow-down"></i> Data Fetching</a>
 
-    <div class="nav-section">Testing & QA</div>
+    <div class="nav-section">Guide &middot; Advanced</div>
+    <a class="nav-link" href="#typescript"><i class="bi bi-filetype-tsx"></i> TypeScript</a>
+    <a class="nav-link" href="#error-boundaries"><i class="bi bi-shield-exclamation"></i> Errors &amp; Suspense</a>
+    <a class="nav-link" href="#accessibility"><i class="bi bi-universal-access"></i> Accessibility</a>
     <a class="nav-link" href="#testing"><i class="bi bi-check-circle"></i> Testing</a>
+    <a class="nav-link" href="#deployment"><i class="bi bi-rocket-takeoff"></i> Deployment</a>
+    <a class="nav-link" href="#pitfalls"><i class="bi bi-exclamation-triangle"></i> Common Pitfalls</a>
+
+    <div class="nav-section">Wrap Up</div>
     <a class="nav-link" href="#best-practices"><i class="bi bi-star"></i> Best Practices</a>
+    <a class="nav-link" href="#interview"><i class="bi bi-chat-square-text"></i> Interview Prep</a>
   </div>
 </nav>
 
@@ -500,25 +539,236 @@ pre code { background: transparent; color: inherit; padding: 0; border-radius: 0
   <!-- HERO -->
   <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
     <div>
-      <h1 class="fw-bold mb-1" style="color:var(--react-dark)">
-        <i class="bi bi-atom" style="color:var(--react-blue)"></i>
+      <h1 class="fw-bold mb-1" style="color:var(--react-ink)">
+        <i class="bi bi-atom" style="color:var(--react-accent)"></i>
         React
       </h1>
       <p class="text-muted mb-0 fs-5">
-        Complete Reference &amp; Concept Guide
+        Complete Guide &mdash; Basic to Advanced
         <span class="badge bg-secondary ms-2">v19.2.x</span>
         <span class="badge bg-warning text-dark ms-1">Node.js 18+</span>
-        <span class="badge bg-success ms-1">Released May 2026</span>
+        <span class="badge bg-success ms-1">6 Levels</span>
       </p>
     </div>
   </div>
 
   <p class="fs-5 text-muted mb-5">
     React is a JavaScript library for building user interfaces.
-    This guide covers all <strong>core concepts</strong>, <strong>hooks</strong>,
-    <strong>React 19 features</strong> (Server Components, Actions, Compiler),
-    and <strong>practical code examples</strong>.
+    This guide is arranged as a course: <strong>Level 1 &mdash; Fundamentals</strong>,
+    <strong>Level 2 &mdash; Core</strong>, <strong>Level 3 &mdash; Advanced</strong>,
+    <strong>Level 4 &mdash; Professional</strong>, <strong>Level 5 &mdash; React 19 &amp; Expert</strong>
+    and <strong>Level 6 &mdash; Production</strong>, with worked examples for every concept and a
+    sandboxed playground for the browser basics.
   </p>
+
+  <!-- ==================== ACADEMY DASHBOARD ==================== -->
+  <section id="academy-dashboard" class="ac-dash" data-ac-dashboard style="margin-bottom:2.4rem">
+    <div class="ac-dash__head">
+      <div>
+        <h2 style="border:0;padding:0;margin:0">React 19 Learning Academy</h2>
+        <p>Six levels, 28 lessons, projects and interview prep. Your progress is saved in this browser.</p>
+      </div>
+      <a class="ac-btn ac-btn--ghost ac-btn--sm" href="react-academy/level-1-fundamentals.html">
+        <i class="bi bi-play-circle"></i> Start Level 1
+      </a>
+    </div>
+
+    <div class="ac-stats">
+      <div class="ac-stat">
+        <span class="ac-stat__icon"><i class="bi bi-check2-circle"></i></span>
+        <div>
+          <div class="ac-stat__value"><span data-ac="completed">0</span> / <span data-ac="total">28</span></div>
+          <div class="ac-stat__label">Lessons complete</div>
+        </div>
+      </div>
+      <div class="ac-stat">
+        <span class="ac-stat__icon"><i class="bi bi-graph-up-arrow"></i></span>
+        <div>
+          <div class="ac-stat__value" data-ac="pct">0%</div>
+          <div class="ac-stat__label">Course progress</div>
+        </div>
+      </div>
+      <div class="ac-stat">
+        <span class="ac-stat__icon"><i class="bi bi-layers"></i></span>
+        <div>
+          <div class="ac-stat__value" data-ac="level">Level 1</div>
+          <div class="ac-stat__label" data-ac="level-name">React Fundamentals</div>
+        </div>
+      </div>
+      <div class="ac-stat">
+        <span class="ac-stat__icon"><i class="bi bi-bookmark-star"></i></span>
+        <div>
+          <div class="ac-stat__value" data-ac="saved">0</div>
+          <div class="ac-stat__label">Bookmarks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac-continue">
+      <div class="ac-ring" data-ac-ring><span>0%</span></div>
+      <div style="flex:1;min-width:200px">
+        <h3 data-ac="continue-title">Start Level 1 — React Fundamentals</h3>
+        <p data-ac="continue-meta">5 lessons · about 8–10 hours · no React experience needed</p>
+      </div>
+      <a class="ac-btn" data-ac="continue" href="react-academy/level-1-fundamentals.html#l1-what-is-react">
+        Continue learning <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="ac-panel" style="margin-bottom:1.2rem">
+          <p class="ac-panel__title">Your six levels</p>
+          <div class="ac-level-grid" data-ac="levels">
+            <noscript>
+              <a class="ac-level-card" href="react-academy/level-1-fundamentals.html"><h4>Level 1 · React Fundamentals</h4></a>
+              <a class="ac-level-card" href="react-academy/level-2-core.html"><h4>Level 2 · React Core</h4></a>
+              <a class="ac-level-card" href="react-academy/level-3-advanced.html"><h4>Level 3 · Advanced React</h4></a>
+              <a class="ac-level-card" href="react-academy/level-4-professional.html"><h4>Level 4 · Professional React</h4></a>
+              <a class="ac-level-card" href="react-academy/level-5-expert.html"><h4>Level 5 · React 19 &amp; Expert</h4></a>
+              <a class="ac-level-card" href="react-academy/level-6-production.html"><h4>Level 6 · Production</h4></a>
+            </noscript>
+          </div>
+          <div class="ac-bar" style="margin-top:1rem"><span data-ac="overall-bar" style="width:0%"></span></div>
+          <p class="ac-muted" style="font-size:.78rem;margin:.5rem 0 0" data-ac="status">Fresh start. Level 1 takes about 8–10 hours.</p>
+        </div>
+
+    <div class="ac-dash-grid">
+      <div>
+        <div class="ac-panel" style="margin-bottom:1.2rem">
+          <p class="ac-panel__title">Recently viewed</p>
+          <ul class="ac-list" data-ac="recent">
+            <li class="ac-muted">No lessons viewed yet. Start with Level 1.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="ac-panel" style="margin-bottom:1.2rem">
+          <p class="ac-panel__title">Bookmarked</p>
+          <ul class="ac-list" data-ac="bookmark-list">
+            <li class="ac-muted">Bookmark a lesson to keep it here.</li>
+          </ul>
+        </div>
+
+        <div class="ac-panel" style="margin-bottom:1.2rem">
+          <p class="ac-panel__title">Achievements</p>
+          <div class="ac-badges" data-ac="badges"></div>
+        </div>
+
+        <div class="ac-panel">
+          <p class="ac-panel__title">Practice</p>
+          <ul class="ac-list">
+            <li><i class="bi bi-kanban"></i><a href="react-academy/projects.html">Projects Lab</a><span class="ac-list__meta">15</span></li>
+            <li><i class="bi bi-terminal"></i><a href="react-academy/playground.html">Code Playground</a><span class="ac-list__meta">sandbox</span></li>
+            <li><i class="bi bi-chat-square-text"></i><a href="react-academy/interview.html">Interview Prep</a><span class="ac-list__meta">Q&amp;A</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ROADMAP ==================== -->
+  <section id="roadmap">
+    <h2><i class="bi bi-signpost-split me-2"></i>Learning Path: Basic &rarr; Advanced</h2>
+    <p>This page is ordered as a course, not a dictionary. Work through the levels in order &mdash; each level uses ideas from the one before it.</p>
+
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 cmd-table">
+          <thead class="table-light">
+            <tr>
+              <th style="width:16%">Level</th>
+              <th style="width:22%">Focus</th>
+              <th>What you will be able to do</th>
+              <th style="width:12%">Pace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 &middot; Basic</strong></td>
+              <td>Rendering &amp; data flow</td>
+              <td>Write JSX, split UI into components, pass props, handle events, render lists with keys, show conditional UI.</td>
+              <td>1 week</td>
+            </tr>
+            <tr>
+              <td><strong>2 &middot; Core</strong></td>
+              <td>State &amp; side effects</td>
+              <td>Use <code>useState</code> and <code>useReducer</code>, understand the hooks rules, sync with the outside world, reach the DOM, extract custom hooks.</td>
+              <td>1&ndash;2 weeks</td>
+            </tr>
+            <tr>
+              <td><strong>3 &middot; Intermediate</strong></td>
+              <td>App architecture</td>
+              <td>Route between pages, share state with Context or Redux, build accessible forms, style components, fetch and cache server data.</td>
+              <td>2&ndash;3 weeks</td>
+            </tr>
+            <tr>
+              <td><strong>4 &middot; Advanced</strong></td>
+              <td>Production readiness</td>
+              <td>Type components, catch render errors, code-split, optimise re-renders, ship with CI, and avoid the classic React traps.</td>
+              <td>Ongoing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="highlight-box mt-4">
+      <strong>Quick jump</strong> &mdash;
+      <a href="#jsx">JSX</a> &middot;
+      <a href="#events">Events</a> &middot;
+      <a href="#state">State</a> &middot;
+      <a href="#hooks">Hooks</a> &middot;
+      <a href="#custom-hooks">Custom Hooks</a> &middot;
+      <a href="#routing">Routing</a> &middot;
+      <a href="#data-fetching">Data Fetching</a> &middot;
+      <a href="#error-boundaries">Error Boundaries</a> &middot;
+      <a href="#deployment">Deployment</a> &middot;
+      <a href="#interview">Interview Prep</a>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">JavaScript You Need Before React</div>
+      <div class="card-body">
+        <p class="mb-3">React is still JavaScript. If these six patterns feel natural, you are ready for Level 1.</p>
+        <pre><code><span class="cm">// 1. Arrow functions + implicit return
+</span>
+<span class="kw">const</span> <span class="fn">double</span> = n =&gt; n * <span class="num">2</span>;
+
+<span class="cm">// 2. Destructuring
+</span>
+<span class="kw">const</span> user = { name: <span class="str">'Ada'</span>, role: <span class="str">'admin'</span> };
+<span class="kw">const</span> { name, role = <span class="str">'user'</span> } = user;
+<span class="kw">const</span> [first, ...rest] = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];
+
+<span class="cm">// 3. map / filter / reduce (never mutate the source)
+</span>
+<span class="kw">const</span> products = [{ price: <span class="num">10</span>, inStock: <span class="kw">true</span> }, { price: <span class="num">30</span>, inStock: <span class="kw">false</span> }];
+<span class="kw">const</span> total = products
+  .<span class="fn">filter</span>(p =&gt; p.inStock)
+  .<span class="fn">map</span>(p =&gt; p.price)
+  .<span class="fn">reduce</span>((sum, p) =&gt; sum + p, <span class="num">0</span>); <span class="cm">// 10
+</span>
+<span class="cm">// 4. Spread / rest - copy, then change
+</span>
+<span class="kw">const</span> next = { ...user, role: <span class="str">'owner'</span> };
+<span class="kw">const</span> added = [...items, newItem];
+
+<span class="cm">// 5. Modules
+</span>
+<span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> <span class="fn">App</span>() {}
+
+<span class="cm">// 6. Promises + async/await + optional chaining
+</span>
+<span class="kw">async</span> <span class="kw">function</span> <span class="fn">loadUser</span>(id) {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/users/${id}`</span>);
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> <span class="fn">Error</span>(<span class="str">'Request failed'</span>);
+  <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+  <span class="kw">return</span> data?.profile ?? <span class="kw">null</span>;
+}</code></pre>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== INSTALL ==================== -->
   <section id="install">
@@ -914,6 +1164,200 @@ npm run preview</code></pre>
 &lt;<span class="kw">Repeat</span> <span class="fn">count</span>={3}&gt;
   {(index) =&gt; &lt;<span class="kw">p</span> <span class="fn">key</span>={<span class="fn">index</span>}&gt;Item #{index + <span class="num">1</span>}&lt;/p&gt;}
 &lt;/Repeat&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EVENTS ==================== -->
+  <section id="events">
+    <h2><i class="bi bi-cursor me-2"></i>Events &amp; Handlers</h2>
+    <p>React wraps native browser events in a <strong>synthetic event</strong> object, so the API behaves the same in every browser. Handlers are plain JavaScript functions passed as props &mdash; never strings like <code>onclick="..."</code> in HTML.</p>
+
+    <div class="card">
+      <div class="card-header">Handler Basics</div>
+      <div class="card-body">
+        <pre><code><span class="cm">// 1. Pass the function itself - do not call it
+</span>
+<span class="kw">function</span> <span class="fn">SaveButton</span>() {
+  <span class="kw">const</span> [saving, setSaving] = <span class="fn">useState</span>(<span class="kw">false</span>);
+
+  <span class="kw">async</span> <span class="kw">function</span> <span class="fn">handleClick</span>() {
+    <span class="fn">setSaving</span>(<span class="kw">true</span>);
+    <span class="kw">await</span> <span class="fn">save</span>();
+    <span class="fn">setSaving</span>(<span class="kw">false</span>);
+  }
+
+  <span class="kw">return</span> (
+    &lt;<span class="kw">button</span> <span class="fn">onClick</span>={handleClick} <span class="fn">disabled</span>={saving}&gt;
+      {saving ? <span class="str">'Saving...'</span> : <span class="str">'Save'</span>}
+    &lt;/<span class="kw">button</span>&gt;
+  );
+}
+
+<span class="cm">// 2. Inline arrow - fine for one-liners
+</span>
+&lt;<span class="kw">button</span> <span class="fn">onClick</span>={() =&gt; <span class="fn">setCount</span>(c =&gt; c + <span class="num">1</span>)}&gt;+1&lt;/<span class="kw">button</span>&gt;
+
+<span class="cm">// 3. Pass arguments without calling during render
+</span>
+<span class="kw">function</span> <span class="fn">ItemList</span>({ items }) {
+  <span class="kw">const</span> <span class="fn">handleSelect</span> = (id, e) =&gt; {
+    e.<span class="fn">stopPropagation</span>();
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'selected'</span>, id);
+  };
+
+  <span class="kw">return</span> items.<span class="fn">map</span>(item =&gt; (
+    &lt;<span class="kw">button</span> <span class="fn">key</span>={item.id} <span class="fn">onClick</span>={(e) =&gt; <span class="fn">handleSelect</span>(item.id, e)}&gt;
+      {item.name}
+    &lt;/<span class="kw">button</span>&gt;
+  ));
+}
+
+<span class="cm">// 4. Forms: stop the browser navigation
+</span>
+<span class="kw">function</span> <span class="fn">Search</span>() {
+  <span class="kw">const</span> [q, setQ] = <span class="fn">useState</span>(<span class="str">''</span>);
+
+  <span class="kw">return</span> (
+    &lt;<span class="kw">form</span> <span class="fn">onSubmit</span>={(e) =&gt; { e.<span class="fn">preventDefault</span>(); <span class="fn">runSearch</span>(q); }}&gt;
+      &lt;<span class="kw">input</span>
+        <span class="fn">value</span>={q}
+        <span class="fn">onChange</span>={(e) =&gt; <span class="fn">setQ</span>(e.target.value)}
+        <span class="fn">placeholder</span>=<span class="str">"Search..."</span>
+      /&gt;
+      &lt;<span class="kw">button</span> <span class="fn">type</span>=<span class="str">"submit"</span>&gt;Go&lt;/<span class="kw">button</span>&gt;
+    &lt;/<span class="kw">form</span>&gt;
+  );
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-7">
+        <div class="card h-100">
+          <div class="card-header">Common Event Props</div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 cmd-table">
+                <thead class="table-light"><tr><th style="width:38%">Prop</th><th>Fires when</th></tr></thead>
+                <tbody>
+                  <tr><td>onClick</td><td>Element is clicked (or activated by keyboard on a button)</td></tr>
+                  <tr><td>onChange</td><td>Input, select or textarea value changes</td></tr>
+                  <tr><td>onSubmit</td><td>A form is submitted</td></tr>
+                  <tr><td>onKeyDown / onKeyUp</td><td>A key is pressed or released</td></tr>
+                  <tr><td>onFocus / onBlur</td><td>Element gains or loses focus</td></tr>
+                  <tr><td>onMouseEnter / onMouseLeave</td><td>Pointer enters or leaves an element</td></tr>
+                  <tr><td>onScroll</td><td>The user scrolls a container</td></tr>
+                  <tr><td>onDrop / onDragOver</td><td>Drag and drop interactions</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card h-100">
+          <div class="card-header">Rules of Thumb</div>
+          <div class="card-body">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Name props <code>onSomething</code>, handlers <code>handleSomething</code>.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Use <code>e.preventDefault()</code> instead of <code>return false</code>.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Put the handler on the element that should react &mdash; React already uses delegation internally.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Give clickable non-buttons a keyboard equivalent (use a real <code>&lt;button&gt;</code>).</li>
+              <li class="mb-2"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Do not call the handler in JSX: <code>onClick={save()}</code> runs during render.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RENDERING & LISTS ==================== -->
+  <section id="lists">
+    <h2><i class="bi bi-list-ol me-2"></i>Conditional Rendering &amp; Lists</h2>
+    <p>Almost every screen is a function of state: show a spinner, an error, an empty state, or the data. JSX only needs plain JavaScript expressions for this.</p>
+
+    <div class="card">
+      <div class="card-header">Conditional Patterns</div>
+      <div class="card-body">
+        <pre><code><span class="cm">// Early return - clearest for loading / error screens
+</span>
+<span class="kw">function</span> <span class="fn">Profile</span>({ user, loading, error }) {
+  <span class="kw">if</span> (loading) <span class="kw">return</span> &lt;<span class="kw">Spinner</span> /&gt;;
+  <span class="kw">if</span> (error) <span class="kw">return</span> &lt;<span class="kw">ErrorBox</span> <span class="fn">message</span>={error} /&gt;;
+  <span class="kw">if</span> (!user) <span class="kw">return</span> &lt;<span class="kw">p</span>&gt;No user found.&lt;/<span class="kw">p</span>&gt;;
+
+  <span class="kw">return</span> &lt;<span class="kw">h1</span>&gt;{user.name}&lt;/<span class="kw">h1</span>&gt;;
+}
+
+<span class="cm">// Ternary - choose between two elements
+</span>
+{isLoggedIn ? &lt;<span class="kw">Dashboard</span> /&gt; : &lt;<span class="kw">LoginForm</span> /&gt;}
+
+<span class="cm">// Logical AND - render or nothing (guard against 0!)
+</span>
+{items.length &gt; <span class="num">0</span> &amp;&amp; &lt;<span class="kw">List</span> <span class="fn">items</span>={items} /&gt;}
+{unread &gt; <span class="num">0</span> &amp;&amp; &lt;<span class="kw">Badge</span> <span class="fn">count</span>={unread} /&gt;}
+
+<span class="cm">// Object map instead of a long if/else chain
+</span>
+<span class="kw">const</span> views = {
+  list: &lt;<span class="kw">ListView</span> /&gt;,
+  grid: &lt;<span class="kw">GridView</span> /&gt;,
+};
+<span class="kw">return</span> &lt;<span class="kw">main</span>&gt;{views[mode] ?? &lt;<span class="kw">ListView</span> /&gt;}&lt;/<span class="kw">main</span>&gt;;</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Lists &amp; Keys</div>
+      <div class="card-body">
+        <pre><code><span class="kw">function</span> <span class="fn">TodoList</span>({ todos, filter }) {
+  <span class="kw">const</span> visible = todos
+    .<span class="fn">filter</span>(t =&gt; filter === <span class="str">'all'</span> || (filter === <span class="str">'done'</span> ? t.done : !t.done))
+    .<span class="fn">sort</span>((a, b) =&gt; a.createdAt - b.createdAt);
+
+  <span class="kw">if</span> (visible.length === <span class="num">0</span>) {
+    <span class="kw">return</span> &lt;<span class="kw">p</span> <span class="fn">className</span>=<span class="str">"text-muted"</span>&gt;Nothing here yet.&lt;/<span class="kw">p</span>&gt;;
+  }
+
+  <span class="kw">return</span> (
+    &lt;<span class="kw">ul</span>&gt;
+      {visible.<span class="fn">map</span>(todo =&gt; (
+        <span class="cm">// key must be stable, unique and predictable
+</span>
+        &lt;<span class="kw">li</span> <span class="fn">key</span>={todo.id}&gt;{todo.text}&lt;/<span class="kw">li</span>&gt;
+      ))}
+    &lt;/<span class="kw">ul</span>&gt;
+  );
+}
+
+<span class="cm">// Fragments can hold a key when you return several nodes
+</span>
+{rows.<span class="fn">map</span>(row =&gt; (
+  &lt;<span class="kw">Fragment</span> <span class="fn">key</span>={row.id}&gt;
+    &lt;<span class="kw">dt</span>&gt;{row.label}&lt;/<span class="kw">dt</span>&gt;
+    &lt;<span class="kw">dd</span>&gt;{row.value}&lt;/<span class="kw">dd</span>&gt;
+  &lt;/<span class="kw">Fragment</span>&gt;
+))}</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Key Rules</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 cmd-table">
+            <thead class="table-light"><tr><th style="width:42%">Situation</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td>Rows come from a database / API</td><td><code>item.id</code> &mdash; stable and unique</td></tr>
+              <tr><td>Items can be reordered, inserted or deleted</td><td>Never the array index &mdash; React will reuse the wrong DOM and state</td></tr>
+              <tr><td>Static list that never changes</td><td>Index is acceptable, but a real id is still better</td></tr>
+              <tr><td>Sibling lists in the same parent</td><td>Keys only need to be unique among siblings</td></tr>
+              <tr><td>Rendering two elements per row</td><td>Key on a <code>&lt;Fragment&gt;</code>, not on each child</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -1381,6 +1825,173 @@ npm run preview</code></pre>
   <span class="kw">if</span> (<span class="kw">loading</span>) <span class="kw">return</span> &lt;<span class="kw">Spinner</span> /&gt;;
   <span class="kw">if</span> (<span class="kw">error</span>) <span class="kw">return</span> &lt;<span class="kw">ErrorMessage</span> <span class="fn">message</span>={<span class="fn">error</span>} /&gt;;
   <span class="kw">return</span> &lt;<span class="kw">div</span>&gt;&lt;<span class="kw">h1</span>&gt;{user.name}&lt;/h1&gt;&lt;<span class="kw">p</span>&gt;{user.bio}&lt;/p&gt;&lt;/div&gt;;
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REFS ==================== -->
+  <section id="refs">
+    <h2><i class="bi bi-bounding-box me-2"></i>Refs &amp; the DOM</h2>
+    <p>A ref is a box whose <code>.current</code> value survives re-renders <strong>without causing one</strong>. Use it for DOM nodes, timers, previous values and anything that is not visual output.</p>
+
+    <div class="card">
+      <div class="card-header">useRef Patterns</div>
+      <div class="card-body">
+        <pre><code><span class="cm">// 1. Focus / scroll to a DOM node
+</span>
+<span class="kw">function</span> <span class="fn">SearchBox</span>() {
+  <span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    inputRef.current?.<span class="fn">focus</span>();
+  }, []);
+
+  <span class="kw">return</span> &lt;<span class="kw">input</span> <span class="fn">ref</span>={inputRef} <span class="fn">placeholder</span>=<span class="str">"Type to search"</span> /&gt;;
+}
+
+<span class="cm">// 2. Store a mutable value: timer id, previous value, abort controller
+</span>
+<span class="kw">function</span> <span class="fn">Stopwatch</span>() {
+  <span class="kw">const</span> [seconds, setSeconds] = <span class="fn">useState</span>(<span class="num">0</span>);
+  <span class="kw">const</span> timerRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="kw">function</span> <span class="fn">start</span>() {
+    <span class="kw">if</span> (timerRef.current) <span class="kw">return</span>;
+    timerRef.current = <span class="fn">setInterval</span>(() =&gt; <span class="fn">setSeconds</span>(s =&gt; s + <span class="num">1</span>), <span class="num">1000</span>);
+  }
+
+  <span class="kw">function</span> <span class="fn">stop</span>() {
+    <span class="fn">clearInterval</span>(timerRef.current);
+    timerRef.current = <span class="kw">null</span>;
+  }
+
+  <span class="fn">useEffect</span>(() =&gt; stop, []); <span class="cm">// stop on unmount
+</span>
+  <span class="kw">return</span> (
+    &lt;&gt;
+      &lt;<span class="kw">p</span>&gt;{seconds}s&lt;/<span class="kw">p</span>&gt;
+      &lt;<span class="kw">button</span> <span class="fn">onClick</span>={start}&gt;Start&lt;/<span class="kw">button</span>&gt;
+      &lt;<span class="kw">button</span> <span class="fn">onClick</span>={stop}&gt;Stop&lt;/<span class="kw">button</span>&gt;
+    &lt;/&gt;
+  );
+}
+
+<span class="cm">// 3. React 19: ref is a normal prop - no forwardRef wrapper
+</span>
+<span class="kw">function</span> <span class="fn">TextInput</span>({ ref, ...props }) {
+  <span class="kw">return</span> &lt;<span class="kw">input</span> <span class="fn">ref</span>={ref} {...props} /&gt;;
+}
+
+<span class="cm">// 4. Callback ref - run code when the node mounts or unmounts
+</span>
+<span class="kw">function</span> <span class="fn">AutoSizeBox</span>({ children }) {
+  <span class="kw">const</span> [height, setHeight] = <span class="fn">useState</span>(<span class="num">0</span>);
+
+  <span class="kw">return</span> (
+    &lt;<span class="kw">div</span>
+      <span class="fn">ref</span>={(node) =&gt; node &amp;&amp; <span class="fn">setHeight</span>(node.<span class="fn">getBoundingClientRect</span>().height)}
+      <span class="fn">style</span>={{ outline: <span class="str">'1px dashed'</span>, padding: <span class="str">'1rem'</span> }}
+    &gt;
+      {children}
+      &lt;<span class="kw">small</span>&gt;{height.<span class="fn">toFixed</span>(<span class="num">0</span>)}px tall&lt;/<span class="kw">small</span>&gt;
+    &lt;/<span class="kw">div</span>&gt;
+  );
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Refs vs state</strong> &mdash; if the value appears in the UI, it is state. If it only coordinates the browser or a timer, it is a ref. Reading or writing <code>ref.current</code> during render is a bug; do it in handlers or effects.
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOM HOOKS ==================== -->
+  <section id="custom-hooks">
+    <h2><i class="bi bi-puzzle me-2"></i>Custom Hooks</h2>
+    <p>A custom hook is a function whose name starts with <code>use</code> and that calls other hooks. It is the standard way to reuse stateful logic without changing your component tree.</p>
+
+    <div class="card">
+      <div class="card-header">Rules of Hooks</div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Call hooks at the <strong>top level</strong> of a component or another hook.</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Never call hooks inside loops, conditions, nested functions or <code>try/catch</code> blocks.</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Name the function <code>useSomething</code> so the linter and React tooling can verify the rules.</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Return a tuple for a small API, an object when there are many fields.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Three Useful Hooks</div>
+      <div class="card-body">
+        <pre><code><span class="cm">// 1. Persist state in localStorage
+</span>
+<span class="kw">function</span> <span class="fn">useLocalStorage</span>(key, initialValue) {
+  <span class="kw">const</span> [value, setValue] = <span class="fn">useState</span>(() =&gt; {
+    <span class="kw">try</span> {
+      <span class="kw">const</span> saved = localStorage.<span class="fn">getItem</span>(key);
+      <span class="kw">return</span> saved ? <span class="fn">JSON</span>.<span class="fn">parse</span>(saved) : initialValue;
+    } <span class="kw">catch</span> {
+      <span class="kw">return</span> initialValue;
+    }
+  });
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    localStorage.<span class="fn">setItem</span>(key, <span class="fn">JSON</span>.<span class="fn">stringify</span>(value));
+  }, [key, value]);
+
+  <span class="kw">return</span> [value, setValue];
+}
+
+<span class="cm">// 2. Debounce a fast-changing value (search boxes, resize)
+</span>
+<span class="kw">function</span> <span class="fn">useDebounce</span>(value, delay = <span class="num">300</span>) {
+  <span class="kw">const</span> [debounced, setDebounced] = <span class="fn">useState</span>(value);
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="kw">const</span> id = <span class="fn">setTimeout</span>(() =&gt; <span class="fn">setDebounced</span>(value), delay);
+    <span class="kw">return</span> () =&gt; <span class="fn">clearTimeout</span>(id);
+  }, [value, delay]);
+
+  <span class="kw">return</span> debounced;
+}
+
+<span class="cm">// 3. Fetch with loading, error and cancellation
+</span>
+<span class="kw">function</span> <span class="fn">useFetch</span>(url) {
+  <span class="kw">const</span> [state, setState] = <span class="fn">useState</span>({ data: <span class="kw">null</span>, loading: <span class="kw">true</span>, error: <span class="kw">null</span> });
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="kw">const</span> controller = <span class="kw">new</span> <span class="fn">AbortController</span>();
+    <span class="fn">setState</span>({ data: <span class="kw">null</span>, loading: <span class="kw">true</span>, error: <span class="kw">null</span> });
+
+    <span class="fn">fetch</span>(url, { signal: controller.signal })
+      .<span class="fn">then</span>(res =&gt; {
+        <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> <span class="fn">Error</span>(<span class="str">`HTTP ${res.status}`</span>);
+        <span class="kw">return</span> res.<span class="fn">json</span>();
+      })
+      .<span class="fn">then</span>(data =&gt; <span class="fn">setState</span>({ data, loading: <span class="kw">false</span>, error: <span class="kw">null</span> }))
+      .<span class="fn">catch</span>(err =&gt; {
+        <span class="kw">if</span> (err.name !== <span class="str">'AbortError'</span>) {
+          <span class="fn">setState</span>({ data: <span class="kw">null</span>, loading: <span class="kw">false</span>, error: err.message });
+        }
+      });
+
+    <span class="kw">return</span> () =&gt; controller.<span class="fn">abort</span>();
+  }, [url]);
+
+  <span class="kw">return</span> state;
+}
+
+<span class="cm">// Usage - components stay small and readable
+</span>
+<span class="kw">function</span> <span class="fn">Users</span>() {
+  <span class="kw">const</span> { data, loading, error } = <span class="fn">useFetch</span>(<span class="str">'/api/users'</span>);
+  <span class="kw">if</span> (loading) <span class="kw">return</span> &lt;<span class="kw">Spinner</span> /&gt;;
+  <span class="kw">if</span> (error) <span class="kw">return</span> &lt;<span class="kw">p</span>&gt;{error}&lt;/<span class="kw">p</span>&gt;;
+  <span class="kw">return</span> &lt;<span class="kw">UserTable</span> <span class="fn">rows</span>={data} /&gt;;
 }</code></pre>
       </div>
     </div>
@@ -1910,6 +2521,189 @@ npm run preview</code></pre>
     </div>
   </section>
 
+  <!-- ==================== STYLING ==================== -->
+  <section id="styling">
+    <h2><i class="bi bi-palette me-2"></i>Styling Components</h2>
+    <p>React has no opinion about CSS. Pick one approach for the project and stay consistent; mixing four of them is how design systems rot.</p>
+
+    <div class="card">
+      <div class="card-header">Options at a Glance</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 cmd-table">
+            <thead class="table-light"><tr><th style="width:24%">Approach</th><th>Best for</th><th style="width:26%">Trade-off</th></tr></thead>
+            <tbody>
+              <tr><td>Plain CSS / Sass</td><td>Small apps, global themes</td><td>Class name collisions as the app grows</td></tr>
+              <tr><td>CSS Modules</td><td>Component-scoped styles with zero runtime</td><td>One extra file per component</td></tr>
+              <tr><td>Tailwind CSS</td><td>Fast UI work and design consistency</td><td>Long class strings; needs a design vocabulary</td></tr>
+              <tr><td>CSS-in-JS</td><td>Dynamic styles from props</td><td>Runtime cost, extra dependency</td></tr>
+              <tr><td>Component library</td><td>Admin panels, forms, accessible primitives</td><td>Harder to make visually unique</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">CSS Modules + Conditional Classes</div>
+      <div class="card-body">
+        <pre><code><span class="cm">/* Button.module.css */
+</span>
+.primary { background: <span class="str">#8b5cf6</span>; color: <span class="str">#fff</span>; }
+.danger  { background: <span class="str">#ef4444</span>; color: <span class="str">#fff</span>; }
+.disabled { opacity: .5; pointer-events: none; }
+
+<span class="cm">/* Button.jsx - class names are hashed, so nothing leaks
+</span>
+<span class="kw">import</span> styles <span class="kw">from</span> <span class="str">'./Button.module.css'</span>;
+
+<span class="kw">export function</span> <span class="fn">Button</span>({ variant = <span class="str">'primary'</span>, disabled, children, ...props }) {
+  <span class="kw">const</span> className = [
+    styles[variant],
+    disabled &amp;&amp; styles.disabled,
+  ].<span class="fn">filter</span>(<span class="fn">Boolean</span>).<span class="fn">join</span>(<span class="str">' '</span>);
+
+  <span class="kw">return</span> (
+    &lt;<span class="kw">button</span> <span class="fn">className</span>={className} <span class="fn">disabled</span>={disabled} {...props}&gt;
+      {children}
+    &lt;/<span class="kw">button</span>&gt;
+  );
+}
+
+<span class="cm">// Tailwind + clsx does the same thing inline
+</span>
+<span class="kw">import</span> clsx <span class="kw">from</span> <span class="str">'clsx'</span>;
+
+&lt;<span class="kw">button</span>
+  <span class="fn">className</span>={clsx(
+    <span class="str">'rounded-lg px-4 py-2 font-medium transition'</span>,
+    variant === <span class="str">'danger'</span> ? <span class="str">'bg-red-500 text-white'</span> : <span class="str">'bg-cyan-400 text-slate-900'</span>,
+    disabled &amp;&amp; <span class="str">'opacity-50 pointer-events-none'</span>,
+  )}
+&gt;
+  {children}
+&lt;/<span class="kw">button</span>&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Dark mode</strong> &mdash; prefer CSS variables or a <code>data-theme</code> attribute on <code>&lt;html&gt;</code> over passing a <code>dark</code> prop through every component. Store the choice in <code>localStorage</code> and read it before first paint to avoid a flash.
+    </div>
+  </section>
+
+  <!-- ==================== DATA FETCHING ==================== -->
+  <section id="data-fetching">
+    <h2><i class="bi bi-cloud-arrow-down me-2"></i>Data Fetching</h2>
+    <p>Fetching is not a React feature &mdash; it is an async boundary. The hard parts are cancellation, caching, retries and keeping the UI honest about loading and error states.</p>
+
+    <div class="card">
+      <div class="card-header">Vanilla: useEffect + AbortController</div>
+      <div class="card-body">
+        <pre><code><span class="kw">function</span> <span class="fn">Users</span>({ page }) {
+  <span class="kw">const</span> [users, setUsers] = <span class="fn">useState</span>([]);
+  <span class="kw">const</span> [status, setStatus] = <span class="fn">useState</span>(<span class="str">'loading'</span>); <span class="cm">// loading | success | error
+</span>
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="kw">const</span> controller = <span class="kw">new</span> <span class="fn">AbortController</span>();
+    <span class="fn">setStatus</span>(<span class="str">'loading'</span>);
+
+    <span class="kw">async</span> <span class="kw">function</span> <span class="fn">load</span>() {
+      <span class="kw">try</span> {
+        <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/users?page=${page}`</span>, { signal: controller.signal });
+        <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> <span class="fn">Error</span>(<span class="str">'Could not load users'</span>);
+        <span class="fn">setUsers</span>(<span class="kw">await</span> res.<span class="fn">json</span>());
+        <span class="fn">setStatus</span>(<span class="str">'success'</span>);
+      } <span class="kw">catch</span> (err) {
+        <span class="kw">if</span> (err.name !== <span class="str">'AbortError'</span>) <span class="fn">setStatus</span>(<span class="str">'error'</span>);
+      }
+    }
+
+    <span class="fn">load</span>();
+    <span class="kw">return</span> () =&gt; controller.<span class="fn">abort</span>(); <span class="cm">// prevents the stale write
+</span>
+  }, [page]);
+
+  <span class="kw">if</span> (status === <span class="str">'loading'</span>) <span class="kw">return</span> &lt;<span class="kw">Spinner</span> /&gt;;
+  <span class="kw">if</span> (status === <span class="str">'error'</span>) <span class="kw">return</span> &lt;<span class="kw">Retry</span> /&gt;;
+  <span class="kw">return</span> &lt;<span class="kw">UserTable</span> <span class="fn">rows</span>={users} /&gt;;
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Production: TanStack Query</div>
+      <div class="card-body">
+        <p class="mb-3">A server-state library gives you caching, deduplication, background refetch, retries, pagination and mutation invalidation for free.</p>
+        <pre><code><span class="kw">import</span> { useQuery, useMutation, useQueryClient } <span class="kw">from</span> <span class="str">'@tanstack/react-query'</span>;
+
+<span class="kw">function</span> <span class="fn">Todos</span>() {
+  <span class="kw">const</span> queryClient = <span class="fn">useQueryClient</span>();
+
+  <span class="kw">const</span> { data = [], isPending, isError, error } = <span class="fn">useQuery</span>({
+    queryKey: [<span class="str">'todos'</span>],
+    queryFn: () =&gt; <span class="fn">fetch</span>(<span class="str">'/api/todos'</span>).<span class="fn">then</span>(r =&gt; r.<span class="fn">json</span>()),
+    staleTime: <span class="num">30_000</span>,
+  });
+
+  <span class="kw">const</span> addTodo = <span class="fn">useMutation</span>({
+    mutationFn: (text) =&gt;
+      <span class="fn">fetch</span>(<span class="str">'/api/todos'</span>, {
+        method: <span class="str">'POST'</span>,
+        headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+        body: <span class="fn">JSON</span>.<span class="fn">stringify</span>({ text }),
+      }).<span class="fn">then</span>(r =&gt; r.<span class="fn">json</span>()),
+    onSuccess: () =&gt; queryClient.<span class="fn">invalidateQueries</span>({ queryKey: [<span class="str">'todos'</span>] }),
+  });
+
+  <span class="kw">if</span> (isPending) <span class="kw">return</span> &lt;<span class="kw">Spinner</span> /&gt;;
+  <span class="kw">if</span> (isError) <span class="kw">return</span> &lt;<span class="kw">p</span>&gt;{error.message}&lt;/<span class="kw">p</span>&gt;;
+
+  <span class="kw">return</span> (
+    &lt;&gt;
+      &lt;<span class="kw">button</span> <span class="fn">onClick</span>={() =&gt; addTodo.<span class="fn">mutate</span>(<span class="str">'New task'</span>)} <span class="fn">disabled</span>={addTodo.isPending}&gt;
+        {addTodo.isPending ? <span class="str">'Adding...'</span> : <span class="str">'Add todo'</span>}
+      &lt;/<span class="kw">button</span>&gt;
+      &lt;<span class="kw">ul</span>&gt;{data.<span class="fn">map</span>(t =&gt; &lt;<span class="kw">li</span> <span class="fn">key</span>={t.id}&gt;{t.text}&lt;/<span class="kw">li</span>&gt;)}&lt;/<span class="kw">ul</span>&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Suspense + use()</div>
+          <div class="card-body">
+            <pre><code><span class="cm">// Pass a stable, cached promise
+</span>
+<span class="kw">function</span> <span class="fn">Profile</span>({ userPromise }) {
+  <span class="kw">const</span> user = <span class="fn">use</span>(userPromise);
+  <span class="kw">return</span> &lt;<span class="kw">h1</span>&gt;{user.name}&lt;/<span class="kw">h1</span>&gt;;
+}
+
+&lt;<span class="kw">Suspense</span> <span class="fn">fallback</span>={&lt;<span class="kw">Spinner</span> /&gt;}&gt;
+  &lt;<span class="kw">Profile</span> <span class="fn">userPromise</span>={userPromise} /&gt;
+&lt;/<span class="kw">Suspense</span>&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Which Tool?</div>
+          <div class="card-body">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><i class="bi bi-1-circle me-2 text-primary"></i><strong>Server Components</strong> &mdash; fetch on the server, no client cache needed.</li>
+              <li class="mb-2"><i class="bi bi-2-circle me-2 text-primary"></i><strong>TanStack Query / SWR</strong> &mdash; client apps with lots of server state.</li>
+              <li class="mb-2"><i class="bi bi-3-circle me-2 text-primary"></i><strong>useEffect + fetch</strong> &mdash; one-off requests, prototypes, learning.</li>
+              <li class="mb-2"><i class="bi bi-4-circle me-2 text-primary"></i><strong>Route loaders</strong> &mdash; React Router / Next.js when data must exist before render.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== TYPESCRIPT ==================== -->
   <section id="typescript">
     <h2><i class="bi bi-filetype-tsx me-2"></i>TypeScript with React</h2>
@@ -1959,6 +2753,204 @@ npm run preview</code></pre>
     </div>
   </section>
 
+  <!-- ==================== ERRORS & SUSPENSE ==================== -->
+  <section id="error-boundaries">
+    <h2><i class="bi bi-shield-exclamation me-2"></i>Error Boundaries, Suspense &amp; Portals</h2>
+    <p>A single render error should not blank the whole page. Error boundaries contain failures, Suspense handles waiting, and portals let UI escape its parent's overflow and stacking context.</p>
+
+    <div class="card">
+      <div class="card-header">Error Boundary (still a class component)</div>
+      <div class="card-body">
+        <pre><code><span class="kw">import</span> { Component } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">class</span> <span class="tp">ErrorBoundary</span> <span class="kw">extends</span> <span class="tp">Component</span> {
+  state = { error: <span class="kw">null</span> };
+
+  <span class="kw">static</span> <span class="fn">getDerivedStateFromError</span>(error) {
+    <span class="kw">return</span> { error };
+  }
+
+  <span class="fn">componentDidCatch</span>(error, info) {
+    <span class="fn">reportError</span>(error, info.componentStack); <span class="cm">// Sentry, Datadog, ...
+</span>
+  }
+
+  <span class="fn">render</span>() {
+    <span class="kw">if</span> (<span class="kw">this</span>.state.error) {
+      <span class="kw">return</span> (
+        &lt;<span class="kw">div</span> <span class="fn">role</span>=<span class="str">"alert"</span>&gt;
+          &lt;<span class="kw">h2</span>&gt;Something went wrong&lt;/<span class="kw">h2</span>&gt;
+          &lt;<span class="kw">button</span> <span class="fn">onClick</span>={() =&gt; <span class="kw">this</span>.<span class="fn">setState</span>({ error: <span class="kw">null</span> })}&gt;Try again&lt;/<span class="kw">button</span>&gt;
+        &lt;/<span class="kw">div</span>&gt;
+      );
+    }
+    <span class="kw">return</span> <span class="kw">this</span>.props.children;
+  }
+}
+
+<span class="cm">// Wrap each risky region, not only the app root
+</span>
+&lt;<span class="kw">ErrorBoundary</span>&gt;
+  &lt;<span class="kw">Dashboard</span> /&gt;
+&lt;/<span class="kw">ErrorBoundary</span>&gt;
+
+<span class="cm">// Or use the battle-tested package
+</span>
+<span class="kw">import</span> { ErrorBoundary } <span class="kw">from</span> <span class="str">'react-error-boundary'</span>;
+
+&lt;<span class="kw">ErrorBoundary</span> <span class="fn">FallbackComponent</span>={ErrorFallback} <span class="fn">onReset</span>={() =&gt; <span class="fn">queryClient</span>.<span class="fn">clear</span>()}&gt;
+  &lt;<span class="kw">App</span> /&gt;
+&lt;/<span class="kw">ErrorBoundary</span>&gt;</code></pre>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>What boundaries do not catch</strong> &mdash; event handlers, <code>setTimeout</code> callbacks, promises, server-side rendering and errors thrown inside the boundary itself. Handle those with <code>try/catch</code>, <code>.catch()</code> or a global <code>window.onerror</code> reporter.
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Code Splitting with lazy + Suspense</div>
+          <div class="card-body">
+            <pre><code><span class="kw">import</span> { lazy, Suspense } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">const</span> Settings = <span class="fn">lazy</span>(() =&gt; <span class="kw">import</span>(<span class="str">'./Settings'</span>));
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="kw">Suspense</span> <span class="fn">fallback</span>={&lt;<span class="kw">Spinner</span> /&gt;}&gt;
+      &lt;<span class="kw">Settings</span> /&gt;
+    &lt;/<span class="kw">Suspense</span>&gt;
+  );
+}
+
+<span class="cm">// Router-level splitting (React Router v7)
+</span>
+{
+  path: <span class="str">'/settings'</span>,
+  lazy: () =&gt; <span class="kw">import</span>(<span class="str">'./routes/settings'</span>),
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Portals for Modals &amp; Toasts</div>
+          <div class="card-body">
+            <pre><code><span class="kw">import</span> { createPortal } <span class="kw">from</span> <span class="str">'react-dom'</span>;
+
+<span class="kw">function</span> <span class="fn">Modal</span>({ open, onClose, children }) {
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="kw">if</span> (!open) <span class="kw">return</span>;
+    <span class="kw">const</span> <span class="fn">onKey</span> = (e) =&gt; e.key === <span class="str">'Escape'</span> &amp;&amp; <span class="fn">onClose</span>();
+    document.<span class="fn">addEventListener</span>(<span class="str">'keydown'</span>, onKey);
+    <span class="kw">return</span> () =&gt; document.<span class="fn">removeEventListener</span>(<span class="str">'keydown'</span>, onKey);
+  }, [open, onClose]);
+
+  <span class="kw">if</span> (!open) <span class="kw">return null</span>;
+
+  <span class="kw">return</span> <span class="fn">createPortal</span>(
+    &lt;<span class="kw">div</span> <span class="fn">className</span>=<span class="str">"modal-backdrop"</span> <span class="fn">role</span>=<span class="str">"dialog"</span> <span class="fn">aria-modal</span>=<span class="str">"true"</span>&gt;
+      &lt;<span class="kw">div</span> <span class="fn">className</span>=<span class="str">"modal"</span>&gt;{children}&lt;/<span class="kw">div</span>&gt;
+    &lt;/<span class="kw">div</span>&gt;,
+    document.body
+  );
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACCESSIBILITY ==================== -->
+  <section id="accessibility">
+    <h2><i class="bi bi-universal-access me-2"></i>Accessibility (a11y)</h2>
+    <p>Accessible React is mostly accessible HTML. Use the right element, label every control, keep focus visible, and make state changes announce themselves.</p>
+
+    <div class="card">
+      <div class="card-header">What Good Looks Like</div>
+      <div class="card-body">
+        <pre><code><span class="cm">// 1. Semantic element + visible label + error wiring
+</span>
+<span class="kw">function</span> <span class="fn">EmailField</span>({ value, onChange, error }) {
+  <span class="kw">const</span> id = <span class="fn">useId</span>();
+
+  <span class="kw">return</span> (
+    &lt;<span class="kw">div</span>&gt;
+      &lt;<span class="kw">label</span> <span class="fn">htmlFor</span>={id}&gt;Email address&lt;/<span class="kw">label</span>&gt;
+      &lt;<span class="kw">input</span>
+        <span class="fn">id</span>={id}
+        <span class="fn">type</span>=<span class="str">"email"</span>
+        <span class="fn">value</span>={value}
+        <span class="fn">onChange</span>={(e) =&gt; <span class="fn">onChange</span>(e.target.value)}
+        <span class="fn">aria-invalid</span>={Boolean(error)}
+        <span class="fn">aria-describedby</span>={error ? id + <span class="str">'-error'</span> : undefined}
+        <span class="fn">autoComplete</span>=<span class="str">"email"</span>
+      /&gt;
+      {error &amp;&amp; &lt;<span class="kw">p</span> <span class="fn">id</span>={id + <span class="str">'-error'</span>} <span class="fn">role</span>=<span class="str">"alert"</span>&gt;{error}&lt;/<span class="kw">p</span>&gt;}
+    &lt;/<span class="kw">div</span>&gt;
+  );
+}
+
+<span class="cm">// 2. Announce async results
+</span>
+&lt;<span class="kw">div</span> <span class="fn">role</span>=<span class="str">"status"</span> <span class="fn">aria-live</span>=<span class="str">"polite"</span>&gt;
+  {saving ? <span class="str">'Saving...'</span> : <span class="str">'Saved'</span>}
+&lt;/<span class="kw">div</span>&gt;
+
+<span class="cm">// 3. Icon-only button needs a name
+</span>
+&lt;<span class="kw">button</span> <span class="fn">aria-label</span>=<span class="str">"Close dialog"</span> <span class="fn">onClick</span>={onClose}&gt;
+  &lt;<span class="kw">i</span> <span class="fn">className</span>=<span class="str">"bi bi-x"</span> <span class="fn">aria-hidden</span>=<span class="str">"true"</span> /&gt;
+&lt;/<span class="kw">button</span>&gt;
+
+<span class="cm">// 4. Manage focus when a route or dialog opens
+</span>
+<span class="fn">useEffect</span>(() =&gt; {
+  headingRef.current?.<span class="fn">focus</span>();
+}, [route]);</code></pre>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Checklist</div>
+          <div class="card-body">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>One <code>&lt;h1&gt;</code>, headings in order.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Every input has a <code>&lt;label&gt;</code> (or <code>aria-label</code>).</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Everything works with Tab, Enter, Space and Escape.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Focus is visible and moves logically.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Images have meaningful <code>alt</code> or <code>alt=""</code>.</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Colour is never the only signal (add text or an icon).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Test It</div>
+          <div class="card-body">
+            <pre><code><span class="cm">// Unit: role + name queries, not CSS classes
+</span>
+<span class="fn">expect</span>(screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/save/i</span> })).<span class="fn">toBeEnabled</span>();
+
+<span class="cm">// Automated: axe on the rendered tree
+</span>
+<span class="kw">import</span> { axe } <span class="kw">from</span> <span class="str">'jest-axe'</span>;
+
+<span class="fn">it</span>(<span class="str">'has no a11y violations'</span>, <span class="kw">async</span> () =&gt; {
+  <span class="kw">const</span> { container } = <span class="fn">render</span>(&lt;<span class="kw">Checkout</span> /&gt;);
+  <span class="fn">expect</span>(<span class="kw">await</span> <span class="fn">axe</span>(container)).<span class="fn">toHaveNoViolations</span>();
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== TESTING ==================== -->
   <section id="testing">
     <h2><i class="bi bi-check-circle me-2"></i>Testing</h2>
@@ -1997,6 +2989,184 @@ global.fetch = vi.<span class="fn">fn</span>();
   <span class="fn">render</span>(&lt;<span class="kw">UserProfile</span> <span class="fn">userId</span>=<span class="str">"1"</span> /&gt;);
   <span class="kw">await</span> <span class="fn">waitFor</span>(() =&gt; <span class="fn">expect</span>(screen.<span class="fn">getByText</span>(<span class="str">'John'</span>)).<span class="fn">toBeInTheDocument</span>());
 });</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DEPLOYMENT ==================== -->
+  <section id="deployment">
+    <h2><i class="bi bi-rocket-takeoff me-2"></i>Build &amp; Deployment</h2>
+    <p>A React app compiles to static files (Vite SPA) or to a server bundle (Next.js / Remix). The build step is where environment variables are baked in, so it must run in CI, never on a laptop.</p>
+
+    <div class="card">
+      <div class="card-header">Build &amp; Environment</div>
+      <div class="card-body">
+        <pre><code><span class="cm"># Local production check
+</span>
+npm run build
+npm run preview
+
+<span class="cm"># Analyze what is in the bundle
+</span>
+npx vite-bundle-visualizer
+
+<span class="cm"># .env - only VITE_* values reach the browser
+</span>
+VITE_API_URL=https://api.example.com
+VITE_STRIPE_KEY=pk_live_...
+
+<span class="cm"># Never put secrets in VITE_* - they are public
+</span>
+DATABASE_URL=postgres://...   <span class="cm">// server only
+</span>
+<span class="cm">// src/config.js
+</span>
+<span class="kw">export const</span> API_URL = <span class="kw">import</span>.meta.env.VITE_API_URL;</code></pre>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">SPA Hosting (history fallback)</div>
+          <div class="card-body">
+            <pre><code><span class="cm"># Vercel - vercel.json
+</span>
+{ <span class="str">"rewrites"</span>: [{ <span class="str">"source"</span>: <span class="str">"/(.*)"</span>, <span class="str">"destination"</span>: <span class="str">"/index.html"</span> }] }
+
+<span class="cm"># Netlify - public/_redirects
+</span>
+/*  /index.html  200
+
+<span class="cm"># Nginx
+</span>
+location / {
+  try_files $uri $uri/ /index.html;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Docker (multi-stage)</div>
+          <div class="card-body">
+            <pre><code><span class="kw">FROM</span> node:20-alpine <span class="kw">AS</span> build
+<span class="kw">WORKDIR</span> /app
+<span class="kw">COPY</span> package*.json ./
+<span class="kw">RUN</span> npm ci
+<span class="kw">COPY</span> . .
+<span class="kw">RUN</span> npm run build
+
+<span class="kw">FROM</span> nginx:alpine
+<span class="kw">COPY</span> --from=build /app/dist /usr/share/nginx/html
+<span class="kw">COPY</span> nginx.conf /etc/nginx/conf.d/default.conf
+<span class="kw">EXPOSE</span> 80</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">GitHub Actions: Build on Every Push</div>
+      <div class="card-body">
+        <pre><code><span class="kw">name</span>: ci
+<span class="kw">on</span>: [push, pull_request]
+<span class="kw">jobs</span>:
+  <span class="kw">build</span>:
+    <span class="kw">runs-on</span>: ubuntu-latest
+    <span class="kw">steps</span>:
+      - <span class="kw">uses</span>: actions/checkout@v4
+      - <span class="kw">uses</span>: actions/setup-node@v4
+        <span class="kw">with</span>: { node-version: 20, cache: npm }
+      - <span class="kw">run</span>: npm ci
+      - <span class="kw">run</span>: npm run lint
+      - <span class="kw">run</span>: npm test -- --run
+      - <span class="kw">run</span>: npm run build
+        <span class="kw">env</span>:
+          <span class="kw">VITE_API_URL</span>: ${{ secrets.VITE_API_URL }}</code></pre>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Pre-flight checklist</strong> &mdash; production build passes, no console errors, env vars set in the host dashboard, history fallback configured, 404 route exists, bundle under control, source maps uploaded privately, and error reporting (Sentry) wired to the boundary from the previous section.
+    </div>
+  </section>
+
+  <!-- ==================== PITFALLS ==================== -->
+  <section id="pitfalls">
+    <h2><i class="bi bi-exclamation-triangle me-2"></i>Common Pitfalls</h2>
+    <p>Most React bugs are not React bugs &mdash; they are mutations, stale closures or state that should have been derived.</p>
+
+    <div class="card">
+      <div class="card-header">The Classics, and Their Fixes</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 cmd-table">
+            <thead class="table-light"><tr><th style="width:30%">Mistake</th><th>Symptom</th><th style="width:34%">Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Mutating state directly</td><td>UI does not update, or updates unpredictably</td><td>Create a new object/array: <code>{...state, x: 1}</code></td></tr>
+              <tr><td>Derived data in state</td><td>Impossible to keep values in sync</td><td>Compute during render from existing state</td></tr>
+              <tr><td>Index as key</td><td>Wrong row keeps focus, checkbox or animation after reorder</td><td>Use a stable <code>id</code></td></tr>
+              <tr><td>Stale closure</td><td>Interval or handler reads old state</td><td>Functional update or a ref for the latest value</td></tr>
+              <tr><td>Effects doing work that belongs to events</td><td>Extra renders, double requests</td><td>Run it in the handler, not in <code>useEffect</code></td></tr>
+              <tr><td>Missing cleanup</td><td>"State update on unmounted component", duplicate listeners</td><td>Return a cleanup that aborts/removes</td></tr>
+              <tr><td>One giant context</td><td>Every consumer re-renders on any change</td><td>Split contexts by concern, or use a store</td></tr>
+              <tr><td>Too much state</td><td>Bugs from duplicated flags</td><td>One state machine, or derive booleans</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Mutation vs New Reference</div>
+          <div class="card-body">
+            <pre><code><span class="cm">// Wrong - same array, React sees no change
+</span>
+todos.<span class="fn">push</span>(newTodo);
+<span class="fn">setTodos</span>(todos);
+
+<span class="cm">// Right - new array
+</span>
+<span class="fn">setTodos</span>(prev =&gt; [...prev, newTodo]);
+
+<span class="cm">// Wrong - nested mutation
+</span>
+user.address.city = <span class="str">'Paris'</span>;
+<span class="fn">setUser</span>(user);
+
+<span class="cm">// Right - copy each changed level
+</span>
+<span class="fn">setUser</span>(u =&gt; ({ ...u, address: { ...u.address, city: <span class="str">'Paris'</span> } }));</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Stale State in Timers</div>
+          <div class="card-body">
+            <pre><code><span class="cm">// Wrong - count is captured once (always 0)
+</span>
+<span class="fn">useEffect</span>(() =&gt; {
+  <span class="kw">const</span> id = <span class="fn">setInterval</span>(() =&gt; <span class="fn">setCount</span>(count + <span class="num">1</span>), <span class="num">1000</span>);
+  <span class="kw">return</span> () =&gt; <span class="fn">clearInterval</span>(id);
+}, []);
+
+<span class="cm">// Right - functional update reads the latest value
+</span>
+<span class="fn">useEffect</span>(() =&gt; {
+  <span class="kw">const</span> id = <span class="fn">setInterval</span>(() =&gt; <span class="fn">setCount</span>(c =&gt; c + <span class="num">1</span>), <span class="num">1000</span>);
+  <span class="kw">return</span> () =&gt; <span class="fn">clearInterval</span>(id);
+}, []);
+
+<span class="cm">// Or keep the latest value in a ref when you must read it
+</span>
+<span class="kw">const</span> countRef = <span class="fn">useRef</span>(count);
+<span class="fn">useEffect</span>(() =&gt; { countRef.current = count; }, [count]);</code></pre>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2073,6 +3243,74 @@ global.fetch = vi.<span class="fn">fn</span>();
     </div>
   </section>
 
+  <!-- ==================== INTERVIEW PREP ==================== -->
+  <section id="interview">
+    <h2><i class="bi bi-chat-square-text me-2"></i>Interview Prep</h2>
+    <p>Questions below are the ones that separate people who memorised hooks from people who understand rendering.</p>
+
+    <div class="card">
+      <div class="card-header">Core Questions</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 cmd-table">
+            <thead class="table-light"><tr><th style="width:36%">Question</th><th>Strong answer in one breath</th></tr></thead>
+            <tbody>
+              <tr><td>Props vs state?</td><td>Props are read-only inputs from the parent; state is owned by the component and triggers a re-render when it changes.</td></tr>
+              <tr><td>Why are keys needed?</td><td>They let the reconciler match elements between renders so DOM nodes and local state follow the right item.</td></tr>
+              <tr><td>Controlled vs uncontrolled?</td><td>Controlled: React state is the source of truth. Uncontrolled: the DOM keeps it and you read it with a ref.</td></tr>
+              <tr><td>useEffect vs useLayoutEffect?</td><td>Both run after commit; layout effects run before paint, for measuring or synchronous DOM fixes. Prefer <code>useEffect</code>.</td></tr>
+              <tr><td>When is useMemo worth it?</td><td>For measurably expensive calculations or referential stability required by a dependency. With React Compiler, rarely.</td></tr>
+              <tr><td>useCallback vs useMemo?</td><td><code>useMemo</code> caches a value, <code>useCallback</code> caches a function. Both are optimisation, not correctness tools.</td></tr>
+              <tr><td>Context vs Redux?</td><td>Context injects values; it is not a store. Redux/Zustand add predictable updates, devtools, middleware and selectors.</td></tr>
+              <tr><td>What causes re-renders?</td><td>State updates, parent re-renders, context value changes. Props changing is not itself a trigger.</td></tr>
+              <tr><td>Why does StrictMode render twice?</td><td>Development only: it surfaces impure renders and missing effect cleanup. Production renders once.</td></tr>
+              <tr><td>What are Server Components?</td><td>Components that render only on the server, ship no JS, and can read data directly. They cannot use state or effects.</td></tr>
+              <tr><td>How do you handle errors?</td><td>Error boundaries for render errors, <code>try/catch</code> for events and async, plus a global reporter.</td></tr>
+              <tr><td>When do you reach for a ref?</td><td>DOM access, focus, measuring, timers, or a mutable value that must not trigger a render.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Practice Builds (in order)</div>
+          <div class="card-body">
+            <ol class="mb-0 ps-3">
+              <li class="mb-2"><strong>Counter + todo list</strong> &mdash; state, lists, keys, forms.</li>
+              <li class="mb-2"><strong>Debounced search</strong> &mdash; effects, cancellation, loading states.</li>
+              <li class="mb-2"><strong>Modal + toast</strong> &mdash; portals, focus, Escape key, a11y.</li>
+              <li class="mb-2"><strong>Dashboard with routing</strong> &mdash; nested routes, params, error boundary per route.</li>
+              <li class="mb-2"><strong>CRUD app with TanStack Query</strong> &mdash; caching, mutations, optimistic updates.</li>
+              <li class="mb-2"><strong>Next.js App Router app</strong> &mdash; server components, server actions, streaming.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Live Coding: What They Watch</div>
+          <div class="card-body">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Do you derive state instead of duplicating it?</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Do you clean up effects and cancel requests?</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Are keys stable when the list changes?</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Can you explain each hook's dependency array?</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Do you handle loading, empty and error states?</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Would a screen-reader user finish the flow?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box mt-4">
+      <strong>How to answer</strong> &mdash; define the concept, give a one-line example, then name the trade-off. "It depends" is only acceptable when followed by what it depends on.
+    </div>
+  </section>
+
   <!-- ==================== FOOTER ==================== -->
   <footer class="mt-5 pt-4 border-top text-muted">
     <div class="row">
@@ -2095,6 +3333,8 @@ global.fetch = vi.<span class="fn">fn</span>();
 
 <!-- ===== SCRIPTS ===== -->
 <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="react-academy/curriculum.js"></script>
+<script src="react-academy/academy.js"></script>
 <script>
   var LOCAL_KEY = "hub_theme";
   (function applyStoredTheme() {

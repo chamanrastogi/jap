@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects Lab — React 19 Academy</title>
+<meta name="description" content="15 React projects from counter and todo to production dashboards, with requirements, build steps, stretch goals and review checklists.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open menu"><i class="bi bi-list"></i></button>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Practice</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Projects Lab</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <main>
+      <section class="ac-hero">
+        <span class="ac-hero__eyebrow"><i class="bi bi-kanban"></i> Practice</span>
+        <h1>Projects Lab</h1>
+        <p>Fifteen builds ordered by level. Each one lists what to build, the steps that matter, and how to tell whether it is finished. Build from the requirements, not from a tutorial video.</p>
+        <div class="ac-hero__meta">
+          <span class="ac-chip ac-chip--acc"><i class="bi bi-collection"></i> 15 projects</span>
+          <span class="ac-chip">Start at your level</span>
+          <span class="ac-chip">Review checklist included</span>
+        </div>
+      </section>
+
+      <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+        <span class="ac-callout__label">How to use this page</span>
+        Read the requirements, write the plan, then build. Finished means the checklist passes — not that it renders. If you get stuck for more than 20 minutes, open the linked level lesson instead of guessing.
+      </div>
+
+      <!-- 1 -->
+      <article class="ac-lesson" id="p1" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 1 · Level 1</div>
+          <h2>Counter application</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--beginner">Beginner</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 1–2 hours</span>
+            <span class="ac-pill">useState · events · derived UI</span>
+          </div>
+        </div>
+        <h3 id="p1-req">Requirements</h3>
+        <ul>
+          <li>Increment, decrement, reset and a step input (1–10).</li>
+          <li>Count cannot go below zero; the decrement button is disabled at zero.</li>
+          <li>Show the count and a status line (“positive”, “zero”).</li>
+          <li>Keyboard: <kbd>+</kbd> and <kbd>-</kbd> work when the page has focus.</li>
+        </ul>
+        <h3 id="p1-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Create a Vite app and one <code>Counter</code> component.</li>
+          <li>Add <code>count</code> and <code>step</code> state.</li>
+          <li>Use functional updates for every change.</li>
+          <li>Derive the status line instead of storing it.</li>
+          <li>Add the keyboard listener in an effect with cleanup.</li>
+        </ol>
+        <p><strong>Done when:</strong> rapid clicking never skips a value, reset returns to zero, and the console is clean.</p>
+        <p><a href="level-1-fundamentals.html#l1-styling-project">Related lesson: first project →</a></p>
+      </article>
+
+      <!-- 2 -->
+      <article class="ac-lesson" id="p2" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 2 · Level 1</div>
+          <h2>Todo application</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--beginner">Beginner</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 3–4 hours</span>
+            <span class="ac-pill">lists · keys · forms · immutability</span>
+          </div>
+        </div>
+        <h3 id="p2-req">Requirements</h3>
+        <ul>
+          <li>Add, toggle, edit and delete todos with stable ids.</li>
+          <li>Filters: all / active / done, plus a remaining count.</li>
+          <li>Empty state per filter, and “clear completed”.</li>
+          <li>Persist to <code>localStorage</code> and restore on load.</li>
+        </ul>
+        <h3 id="p2-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Model <code>{ id, title, done }</code> and keep the source array only.</li>
+          <li>Derive the visible list from the filter.</li>
+          <li>Use functional updates for every mutation.</li>
+          <li>Lift the filter to the list component, not each row.</li>
+          <li>Add persistence with a lazy initialiser and an effect.</li>
+        </ol>
+        <p><strong>Done when:</strong> reordering or filtering never loses a todo's state, and a refresh restores the list.</p>
+        <p><a href="level-1-fundamentals.html#l1-rendering-events">Related lesson: lists and keys →</a></p>
+      </article>
+
+      <!-- 3 -->
+      <article class="ac-lesson" id="p3" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 3 · Level 1</div>
+          <h2>Digital clock</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--beginner">Beginner</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 1–2 hours</span>
+            <span class="ac-pill">effects · intervals · cleanup</span>
+          </div>
+        </div>
+        <h3 id="p3-req">Requirements</h3>
+        <ul>
+          <li>Show local time, updating every second.</li>
+          <li>Toggle 12/24-hour format and a seconds display.</li>
+          <li>Set <code>document.title</code> to the time.</li>
+          <li>No interval survives unmount.</li>
+        </ul>
+        <h3 id="p3-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Create <code>now</code> state and an interval effect.</li>
+          <li>Return <code>clearInterval</code> from the effect.</li>
+          <li>Format with <code>Intl.DateTimeFormat</code>, not string slicing.</li>
+          <li>Add a mount/unmount toggle and verify in StrictMode.</li>
+          <li>Check the console shows one timer, not several.</li>
+        </ol>
+        <p><strong>Done when:</strong> mounting twice never doubles the tick rate.</p>
+        <p><a href="level-2-core.html#l2-effects">Related lesson: effects and cleanup →</a></p>
+      </article>
+
+      <!-- 4 -->
+      <article class="ac-lesson" id="p4" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 4 · Level 1</div>
+          <h2>Simple calculator</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--beginner">Beginner</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 3–5 hours</span>
+            <span class="ac-pill">state machine · handlers</span>
+          </div>
+        </div>
+        <h3 id="p4-req">Requirements</h3>
+        <ul>
+          <li>Digits, decimal point, clear, sign toggle, percent, four operators and equals.</li>
+          <li>Display the running expression and the current value.</li>
+          <li>Repeated equals repeats the last operation.</li>
+          <li>Divide by zero shows a clear error, not <code>Infinity</code>.</li>
+        </ul>
+        <h3 id="p4-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Draw the state machine: idle → entering → operator → result.</li>
+          <li>Keep <code>display</code>, <code>stored</code>, <code>operator</code> and <code>waiting</code> as separate values.</li>
+          <li>Write pure helpers for digit, operator and equals.</li>
+          <li>Test the helpers before wiring buttons.</li>
+          <li>Add keyboard support and ARIA labels.</li>
+        </ol>
+        <p><strong>Done when:</strong> <code>2 + 3 × 4</code> follows the order you documented, and every key path is reachable without a mouse.</p>
+        <p><a href="level-2-core.html#l2-state">Related lesson: state and immutability →</a></p>
+      </article>
+
+      <!-- 5 -->
+      <article class="ac-lesson" id="p5" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 5 · Level 2</div>
+          <h2>Weather application</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 4–6 hours</span>
+            <span class="ac-pill">fetch · loading · error · env key</span>
+          </div>
+        </div>
+        <h3 id="p5-req">Requirements</h3>
+        <ul>
+          <li>Search by city; show current conditions and a 5-day summary.</li>
+          <li>Loading, empty, error and success states for every request.</li>
+          <li>Abort the previous request when a new search starts.</li>
+          <li>Remember the last city in storage; show units toggle.</li>
+        </ul>
+        <h3 id="p5-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Read the API docs and write down the response shape.</li>
+          <li>Create a service module with the key from an env var.</li>
+          <li>Fetch in an effect keyed by city and unit.</li>
+          <li>Render all four states before styling anything.</li>
+          <li>Add a retry that reuses the same service call.</li>
+        </ol>
+        <p><strong>Done when:</strong> searching quickly never displays results for an older city.</p>
+        <p><a href="level-2-core.html#l2-api">Related lesson: API integration →</a></p>
+      </article>
+
+      <!-- 6 -->
+      <article class="ac-lesson" id="p6" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 6 · Level 2</div>
+          <h2>CRUD user management</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 6–8 hours</span>
+            <span class="ac-pill">forms · validation · optimistic updates</span>
+          </div>
+        </div>
+        <h3 id="p6-req">Requirements</h3>
+        <ul>
+          <li>List, create, edit and delete users with confirmation.</li>
+          <li>Field validation with server errors mapped back to fields.</li>
+          <li>Optimistic delete with rollback on failure.</li>
+          <li>Search and pagination driven by URL params.</li>
+        </ul>
+        <h3 id="p6-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Define the user shape and validation rules once.</li>
+          <li>Build the service layer with typed errors.</li>
+          <li>Implement the list with search and page state.</li>
+          <li>Add create/edit in a modal or drawer.</li>
+          <li>Add optimistic delete, then verify rollback by forcing a 500.</li>
+        </ol>
+        <p><strong>Done when:</strong> a failed delete restores the row and shows a message, and a refresh keeps the current filters.</p>
+        <p><a href="level-2-core.html#l2-forms">Related lesson: controlled forms →</a></p>
+      </article>
+
+      <!-- 7 -->
+      <article class="ac-lesson" id="p7" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 7 · Level 2</div>
+          <h2>Search &amp; filter dashboard</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 4–5 hours</span>
+            <span class="ac-pill">derived state · useDeferredValue</span>
+          </div>
+        </div>
+        <h3 id="p7-req">Requirements</h3>
+        <ul>
+          <li>Filter 2,000+ records by text, category and status.</li>
+          <li>Sortable columns and a result count.</li>
+          <li>Typing stays responsive; stale results are visibly dimmed.</li>
+          <li>Filters survive a refresh via the URL.</li>
+        </ul>
+        <h3 id="p7-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Keep the query urgent and defer the filtered result.</li>
+          <li>Derive the visible list; never store a filtered copy.</li>
+          <li>Move sort state into the URL.</li>
+          <li>Virtualise the table if rows exceed a few hundred.</li>
+          <li>Profile before and after deferral.</li>
+        </ol>
+        <p><strong>Done when:</strong> typing 10 characters quickly produces one settled result and no dropped keystrokes.</p>
+        <p><a href="level-3-advanced.html#l3-advanced-hooks">Related lesson: transition hooks →</a></p>
+      </article>
+
+      <!-- 8 -->
+      <article class="ac-lesson" id="p8" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 8 · Level 2</div>
+          <h2>Form validation suite</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 4–6 hours</span>
+            <span class="ac-pill">controlled forms · field errors</span>
+          </div>
+        </div>
+        <h3 id="p8-req">Requirements</h3>
+        <ul>
+          <li>Three forms: signup, address and payment, each with its own rules.</li>
+          <li>Validate on blur, then on change after the first error.</li>
+          <li>Focus the first invalid field on submit and announce the summary.</li>
+          <li>Pure validation functions with unit tests.</li>
+        </ul>
+        <h3 id="p8-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Write the rules as pure functions returning an errors object.</li>
+          <li>Test the rules without rendering anything.</li>
+          <li>Wire a single change handler per form.</li>
+          <li>Add error display tied by <code>aria-describedby</code>.</li>
+          <li>Add submit guards and a success state.</li>
+        </ol>
+        <p><strong>Done when:</strong> the form is fully usable with a keyboard and screen reader, and rules have tests.</p>
+        <p><a href="level-2-core.html#l2-forms">Related lesson: validation →</a></p>
+      </article>
+
+      <!-- 9 -->
+      <article class="ac-lesson" id="p9" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 9 · Level 3</div>
+          <h2>Blog application</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--advanced">Advanced</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 8–10 hours</span>
+            <span class="ac-pill">routing · context · markdown</span>
+          </div>
+        </div>
+        <h3 id="p9-req">Requirements</h3>
+        <ul>
+          <li>List, detail, tag and author routes with nested layouts.</li>
+          <li>Search and tag filters encoded in the URL.</li>
+          <li>Theme and auth context split by rate of change.</li>
+          <li>Markdown rendered to React elements, sanitised.</li>
+        </ul>
+        <h3 id="p9-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Design the route tree before writing components.</li>
+          <li>Add a data loader or query hook per route.</li>
+          <li>Build the article layout with a table of contents.</li>
+          <li>Split contexts so the theme toggle does not re-render articles.</li>
+          <li>Add 404 and error elements for article routes.</li>
+        </ol>
+        <p><strong>Done when:</strong> deep links work, Back restores scroll position, and a bad slug shows a real 404 page.</p>
+        <p><a href="level-4-professional.html#l4-routing-auth">Related lesson: routing →</a></p>
+      </article>
+
+      <!-- 10 -->
+      <article class="ac-lesson" id="p10" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 10 · Level 4</div>
+          <h2>E-commerce frontend</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--advanced">Advanced</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 12–16 hours</span>
+            <span class="ac-pill">cart · routing · server state · checkout</span>
+          </div>
+        </div>
+        <h3 id="p10-req">Requirements</h3>
+        <ul>
+          <li>Product list with filters, search and pagination.</li>
+          <li>Product detail with variant selection and stock handling.</li>
+          <li>Persistent cart with quantity limits.</li>
+          <li>Checkout steps with validation and an order confirmation.</li>
+          <li>Loading, empty and error states on every page.</li>
+        </ul>
+        <h3 id="p10-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Model products, variants and cart lines.</li>
+          <li>Build the catalogue with URL-driven filters.</li>
+          <li>Add the cart store with derived totals.</li>
+          <li>Implement checkout as a guarded route group.</li>
+          <li>Cache product data and invalidate after order creation.</li>
+        </ol>
+        <p><strong>Done when:</strong> the cart survives refresh, totals always match line items, and stock limits cannot be bypassed from the UI.</p>
+        <p><a href="level-4-professional.html#l4-server-state">Related lesson: server state →</a></p>
+      </article>
+
+      <!-- 11 -->
+      <article class="ac-lesson" id="p11" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 11 · Level 4</div>
+          <h2>Admin dashboard</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--advanced">Advanced</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 12–16 hours</span>
+            <span class="ac-pill">tables · filters · charts · roles</span>
+          </div>
+        </div>
+        <h3 id="p11-req">Requirements</h3>
+        <ul>
+          <li>Sidebar navigation with nested sections and breadcrumbs.</li>
+          <li>Data tables with sort, filter, pagination and row actions.</li>
+          <li>KPI cards and one chart with an accessible table fallback.</li>
+          <li>Role-based UI plus server-enforced permissions.</li>
+        </ul>
+        <h3 id="p11-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Design the information architecture first.</li>
+          <li>Build one reusable table abstraction.</li>
+          <li>Add URL state for every filter and page.</li>
+          <li>Lazy-load chart routes with Suspense.</li>
+          <li>Test the viewer role against every action.</li>
+        </ol>
+        <p><strong>Done when:</strong> refreshing preserves the exact view, and a viewer cannot perform admin actions even by calling the API directly.</p>
+        <p><a href="level-4-professional.html#l4-architecture-security">Related lesson: architecture and security →</a></p>
+      </article>
+
+      <!-- 12 -->
+      <article class="ac-lesson" id="p12" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 12 · Level 4</div>
+          <h2>Authentication system</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--advanced">Advanced</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 8–10 hours</span>
+            <span class="ac-pill">guards · refresh tokens · session UX</span>
+          </div>
+        </div>
+        <h3 id="p12-req">Requirements</h3>
+        <ul>
+          <li>Sign up, sign in, sign out, forgot password and reset.</li>
+          <li>Session restore without a login flash.</li>
+          <li>Silent refresh with a single-flight queue.</li>
+          <li>Redirect back to the intended page after login.</li>
+        </ul>
+        <h3 id="p12-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Choose the token strategy and write down the trade-offs.</li>
+          <li>Build an auth provider with an <code>initialising</code> flag.</li>
+          <li>Add guards that wait for restore.</li>
+          <li>Implement refresh with request replay and a retry cap.</li>
+          <li>Test 401, refresh failure and logout across tabs.</li>
+        </ol>
+        <p><strong>Done when:</strong> refreshing a protected deep link never shows the login page, and an expired session logs out cleanly once.</p>
+        <p><a href="level-4-professional.html#l4-routing-auth">Related lesson: auth guards →</a></p>
+      </article>
+
+      <!-- 13 -->
+      <article class="ac-lesson" id="p13" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 13 · Level 5</div>
+          <h2>Full-stack news portal</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--expert">Expert</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 16–20 hours</span>
+            <span class="ac-pill">RSC · server actions · streaming</span>
+          </div>
+        </div>
+        <h3 id="p13-req">Requirements</h3>
+        <ul>
+          <li>Server-rendered article pages with per-route metadata.</li>
+          <li>Client islands for comments, reactions and share.</li>
+          <li>Server Actions for publishing and moderation, with authorisation.</li>
+          <li>Streamed comments below a fast article shell.</li>
+        </ul>
+        <h3 id="p13-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Set up a Next.js App Router project with a database.</li>
+          <li>Render the article on the server; keep the editor client-side.</li>
+          <li>Add actions with schema validation and ownership checks.</li>
+          <li>Wrap comments in Suspense and stream them.</li>
+          <li>Compare the client bundle before and after the split.</li>
+        </ol>
+        <p><strong>Done when:</strong> article HTML is present without JavaScript, and no server module leaks into the client bundle.</p>
+        <p><a href="level-5-expert.html#l5-rsc">Related lesson: Server Components →</a></p>
+      </article>
+
+      <!-- 14 -->
+      <article class="ac-lesson" id="p14" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 14 · Level 5</div>
+          <h2>Advanced e-commerce</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--expert">Expert</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 16–20 hours</span>
+            <span class="ac-pill">optimistic cart · caching · performance</span>
+          </div>
+        </div>
+        <h3 id="p14-req">Requirements</h3>
+        <ul>
+          <li>Optimistic cart updates with strict reconciliation.</li>
+          <li>Server-rendered product pages with cached pricing.</li>
+          <li>Search that stays responsive on large catalogues.</li>
+          <li>Measured budgets for LCP, INP and bundle size.</li>
+        </ul>
+        <h3 id="p14-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Instrument the existing shop before changing anything.</li>
+          <li>Add optimistic cart mutations with rollback.</li>
+          <li>Split heavy routes and prefetch on intent.</li>
+          <li>Virtualise long result lists.</li>
+          <li>Record before/after metrics and keep the wins.</li>
+        </ol>
+        <p><strong>Done when:</strong> adding to cart feels instant, totals are correct after failure, and the measured INP improves.</p>
+        <p><a href="level-5-expert.html#l5-actions">Related lesson: optimistic UI →</a></p>
+      </article>
+
+      <!-- 15 -->
+      <article class="ac-lesson" id="p15" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Project 15 · Level 6</div>
+          <h2>Production React dashboard</h2>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+            <span class="ac-pill ac-pill--expert">Expert</span>
+            <span class="ac-pill"><i class="bi bi-clock"></i> 20+ hours</span>
+            <span class="ac-pill">tests · CI · monitoring · a11y</span>
+          </div>
+        </div>
+        <h3 id="p15-req">Requirements</h3>
+        <ul>
+          <li>Unit, integration and one E2E journey in CI.</li>
+          <li>Error boundaries, monitoring with release tags and source maps.</li>
+          <li>Accessibility: keyboard complete, axe clean, contrast checked.</li>
+          <li>Preview deployments, rollback plan and performance budgets.</li>
+        </ul>
+        <h3 id="p15-steps">Build steps</h3>
+        <ol class="ac-steps">
+          <li>Take an earlier project and add the quality gates.</li>
+          <li>Write the E2E journey for the core task only.</li>
+          <li>Add a route-level error boundary and reporting.</li>
+          <li>Fix accessibility findings and verify with a keyboard.</li>
+          <li>Deploy through CI with a rollback rehearsal.</li>
+        </ol>
+        <p><strong>Done when:</strong> the pipeline is green, a deliberate failure is visible in monitoring, and rollback is one click.</p>
+        <p><a href="level-6-production.html#l6-a11y-seo-deploy">Related lesson: shipping →</a></p>
+      </article>
+
+      <div class="ac-callout ac-callout--best">
+        <span class="ac-callout__label">Next</span>
+        Practise isolated ideas in the <a href="playground.html">Code Playground</a>, then rehearse explanations with <a href="interview.html">Interview Prep</a>.
+      </div>
+
+      <footer class="ac-foot">
+        <span>React 19 Academy · Projects</span>
+        <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="level-1-fundamentals.html">Level 1</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 3: Advanced React — React 19 Academy</title>
+<meta name="description" content="Advanced React 19: useReducer and context architecture, useMemo, useCallback and React.memo, layout and transition hooks, refs, error boundaries, portals, Suspense, lazy and component patterns.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-level="3" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open lesson menu"><i class="bi bi-list"></i></button>
+<div class="ac-readbar" aria-hidden="true"><span></span></div>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Level 3 of 6</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Level 3 · Advanced React</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <div class="ac-layout">
+      <main>
+
+        <section class="ac-hero">
+          <span class="ac-hero__eyebrow"><i class="bi bi-3-circle"></i> Level 3 · Advanced</span>
+          <h1>Advanced React</h1>
+          <p>Move from “it works” to “it is correct and fast”. Reducers for complex transitions, memoisation with evidence, modern hook APIs, failure containment and composable patterns.</p>
+          <div class="ac-hero__meta">
+            <span class="ac-chip ac-chip--acc"><i class="bi bi-clock"></i> 12–14 hours</span>
+            <span class="ac-chip">5 lessons</span>
+            <span class="ac-chip">Requires Level 2</span>
+            <span class="ac-chip">React DevTools recommended</span>
+          </div>
+        </section>
+
+        <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+          <span class="ac-callout__label">Level outcome</span>
+          <strong>You will be able to:</strong> model multi-field state with a reducer, split context by rate of change, memoise only where profiling proves it helps, use layout/transition/external-store hooks correctly, contain render failures, and split bundles with Suspense.
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <article class="ac-lesson" id="l3-reducer-context" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 3 · State architecture · Lesson 1</div>
+            <h2>useReducer &amp; advanced Context</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 1 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l3-reducer-context"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l3-reducer-context"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l3-reducer-when">1. When a reducer beats useState</h3>
+          <p>Use <code>useReducer</code> when several fields change together through named transitions, when the next state depends on the previous one in non-trivial ways, or when you want state logic testable outside React.</p>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Signal</th><th>useState</th><th>useReducer</th></tr></thead>
+              <tbody>
+                <tr><td>One independent value</td><td>Yes</td><td>Overkill</td></tr>
+                <tr><td>Fields that change together</td><td>Several setters</td><td>One dispatch</td></tr>
+                <tr><td>Complex transitions</td><td>Handlers grow</td><td>Explicit actions</td></tr>
+                <tr><td>Testing state logic</td><td>Through UI</td><td>Pure function</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="l3-reducer-anatomy">2. Anatomy of a reducer</h3>
+          <pre><code data-lang="jsx">const initial = { status: 'idle', items: [], error: null };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'load':
+      return { ...state, status: 'loading', error: null };
+    case 'success':
+      return { ...state, status: 'success', items: action.items };
+    case 'failure':
+      return { ...state, status: 'error', error: action.error };
+    case 'remove':
+      return { ...state, items: state.items.filter((i) =&gt; i.id !== action.id) };
+    default:
+      throw new Error('Unknown action: ' + action.type);
+  }
+}
+
+function Items() {
+  const [state, dispatch] = useReducer(reducer, initial);
+  // dispatch({ type: 'load' })
+}</code></pre>
+          <div class="ac-callout ac-callout--best">
+            <span class="ac-callout__label">Why it helps</span>
+            A reducer is a pure function: same state plus same action gives the same result. That makes impossible transitions visible and lets you unit test the whole state machine without rendering.
+          </div>
+          <p>Reducers must be pure. Creating ids, calling APIs or reading <code>Date.now()</code> inside them makes them non-deterministic — do that in the event handler or an effect and pass the result in the action.</p>
+
+          <h3 id="l3-reducer-split">3. Context that does not re-render everything</h3>
+          <p>A single context holding state and actions re-renders every consumer on any change. Split by rate of change: a stable dispatch context, a state context, and small feature contexts.</p>
+          <pre><code data-lang="jsx">const StateContext = createContext(null);
+const DispatchContext = createContext(null);
+
+export function StoreProvider({ children }) {
+  const [state, dispatch] = useReducer(reducer, initial);
+  return (
+    &lt;StateContext value={state}&gt;
+      &lt;DispatchContext value={dispatch}&gt;{children}&lt;/DispatchContext&gt;
+    &lt;/StateContext&gt;
+  );
+}
+
+export function useStore() { return useContext(StateContext); }
+export function useDispatch() { return useContext(DispatchContext); }</code></pre>
+          <p>Components that only dispatch never re-render from state changes, because the dispatch function identity is stable.</p>
+
+          <h3 id="l3-reducer-optimistic">4. Optimistic updates with a reducer</h3>
+          <p>Apply the change immediately, remember how to undo it, and reconcile when the server answers. React 19's <code>useOptimistic</code> (Level 5) packages the same idea for actions.</p>
+          <pre><code data-lang="js">function removeItem(state, id) {
+  const removed = state.items.find((i) =&gt; i.id === id);
+  return { items: state.items.filter((i) =&gt; i.id !== id), pending: [{ type: 'remove', removed }] };
+}</code></pre>
+
+          <h3 id="l3-reducer-real">5. Real-world example: checkout</h3>
+          <p>Checkout has states — cart, address, payment, review, processing, confirmed — and only some transitions are legal. A reducer encodes that graph, rejects invalid actions, and keeps the UI from rendering impossible combinations.</p>
+
+          <h3 id="l3-reducer-steps">6. Step-by-step: extract a reducer</h3>
+          <ol class="ac-steps">
+            <li>List every event that changes state and give it a name.</li>
+            <li>Write the initial state shape.</li>
+            <li>Implement each case as a new object, never a mutation.</li>
+            <li>Replace setters with dispatches in handlers.</li>
+            <li>Test the reducer directly with a table of cases.</li>
+            <li>Split contexts if consumers are re-rendering too often.</li>
+          </ol>
+
+          <h3 id="l3-reducer-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Mutating <code>state</code> inside the reducer.</li>
+            <li>Putting async work inside the reducer.</li>
+            <li>One giant context for the whole app.</li>
+            <li>Dispatch-only components subscribing to state they never read.</li>
+            <li>Forgetting a default case and hiding typos.</li>
+          </ul>
+
+          <h3 id="l3-reducer-best">8. Best practices</h3>
+          <ul>
+            <li>Name actions in the past tense for events, imperative for commands — pick one convention.</li>
+            <li>Keep reducers close to the feature, not in a generic folder.</li>
+            <li>Expose typed hooks (<code>useAppState</code>, <code>useAppDispatch</code>) instead of raw context.</li>
+            <li>Throw on unknown actions during development.</li>
+          </ul>
+
+          <h3 id="l3-reducer-interview">9. Interview questions</h3>
+          <p><strong>Q: useReducer vs Redux Toolkit?</strong><br>A: <code>useReducer</code> is local to a component subtree. Redux Toolkit adds a global store, DevTools time travel, middleware and selectors — use it when many unrelated parts of the app need the same state.</p>
+          <p><strong>Q: Why split state and dispatch contexts?</strong><br>A: Dispatch is stable, so dispatch-only components skip re-renders.</p>
+          <p><strong>Q: Can a reducer call an API?</strong><br>A: No. Reducers must be pure. Call the API in an event handler or effect and dispatch the result.</p>
+
+          <h3 id="l3-reducer-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Build a multi-step form (account → profile → review) with <code>useReducer</code>, legal transitions only, and a progress indicator. Write three unit tests for the reducer.
+          </div>
+          <p><strong>Expected output:</strong> “Next” is disabled until the step is valid, going back preserves data, and submitting from review produces a single final state object.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l3-reducer-context">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which belongs inside a reducer?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A fetch call</button>
+                <button class="ac-option" data-opt="b">A pure transition from state and action</button>
+                <button class="ac-option" data-opt="c">A <code>Date.now()</code> timestamp</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Side effects and non-determinism stay outside.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. Why split state and dispatch into two contexts?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Context has a size limit</button>
+                <button class="ac-option" data-opt="b">It fixes TypeScript</button>
+                <button class="ac-option" data-opt="c">Dispatch is stable, so dispatch-only consumers skip re-renders</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> It is a targeted performance and clarity win.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 2 ================= -->
+        <article class="ac-lesson" id="l3-memoization" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 3 · State architecture · Lesson 2</div>
+            <h2>useMemo, useCallback &amp; React.memo</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 24 min</span>
+              <span class="ac-pill">Lesson 2 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l3-memoization"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l3-memoization"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l3-memo-why">1. What actually causes a re-render</h3>
+          <p>A component renders when its state changes, its parent renders, or a context it reads changes. Props changing is not a trigger — it is a consequence of the parent rendering. Memoisation then decides whether the child's output is skipped.</p>
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">Order of operations</span>
+            <strong>React.memo</strong> skips the child when props are shallow-equal. <strong>useCallback</strong> keeps a function reference stable so memo can work. <strong>useMemo</strong> caches a computed value, not a render.
+          </div>
+
+          <h3 id="l3-memo-usememo">2. useMemo</h3>
+          <pre><code data-lang="jsx">const visible = useMemo(
+  () =&gt; rows.filter((r) =&gt; r.name.includes(query)).sort(byName),
+  [rows, query]
+);</code></pre>
+          <p>Worth it when the calculation is genuinely expensive (thousands of rows, parsing, chart data) or when the value is a dependency of another hook. Not worth it for <code>a + b</code> or a short filter on ten items — the cache check costs something too.</p>
+
+          <h3 id="l3-memo-usecallback">3. useCallback</h3>
+          <pre><code data-lang="jsx">const handleSelect = useCallback((id) =&gt; {
+  setSelected(id);
+}, []);</code></pre>
+          <p>Only useful when the function is passed to a memoised child, used in an effect dependency array, or returned from a custom hook. Otherwise a plain function is simpler and equally fast.</p>
+
+          <h3 id="l3-memo-memo">4. React.memo</h3>
+          <pre><code data-lang="jsx">const Row = memo(function Row({ item, onSelect }) {
+  return &lt;tr onClick={() =&gt; onSelect(item.id)}&gt;&lt;td&gt;{item.name}&lt;/td&gt;&lt;/tr&gt;;
+});</code></pre>
+          <p><code>memo</code> compares props shallowly. An inline object or arrow function breaks it. A custom comparator is a last resort — it hides bugs and is easy to get wrong.</p>
+
+          <h3 id="l3-memo-playground">5. Try it: memoisation in plain JavaScript</h3>
+          <p>This sandbox demonstrates the idea behind <code>useMemo</code>: cache a result and reuse it while the inputs are unchanged.</p>
+          <div class="ac-playground" data-ac-playground>
+            <div class="ac-pg__bar">
+              <button class="ac-pg__tab active" data-pg-tab="html">HTML</button>
+              <button class="ac-pg__tab" data-pg-tab="css">CSS</button>
+              <button class="ac-pg__tab" data-pg-tab="js">JS</button>
+            </div>
+            <div class="ac-pg__editors active" data-pg-editors="html">
+              <textarea data-pg-editor="html">&lt;button id="run"&gt;Recompute&lt;/button&gt;
+&lt;p id="out"&gt;&lt;/p&gt;</textarea>
+            </div>
+            <div class="ac-pg__editors" data-pg-editors="css">
+              <textarea data-pg-editor="css">body { font-family: system-ui, sans-serif; }</textarea>
+            </div>
+            <div class="ac-pg__editors" data-pg-editors="js">
+              <textarea data-pg-editor="js">let cacheKey = null;
+let cacheValue = null;
+
+function expensive(n) {
+  console.log('computing…');
+  let total = 0;
+  for (let i = 0; i &lt; n * 50000; i++) total += i % 7;
+  return total;
+}
+
+function memoized(n) {
+  if (cacheKey === n) return cacheValue;
+  cacheKey = n;
+  cacheValue = expensive(n);
+  return cacheValue;
+}
+
+document.querySelector('#run').addEventListener('click', () =&gt; {
+  const n = 20;
+  const value = memoized(n);
+  document.querySelector('#out').textContent = 'Result: ' + value;
+});</textarea>
+            </div>
+            <div class="ac-pg__actions">
+              <button class="ac-btn ac-btn--sm" data-pg-run><i class="bi bi-play-fill"></i> Run</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-pg-reset><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+              <span class="ac-pg__hint">Click twice: “computing…” appears once</span>
+            </div>
+            <iframe class="ac-pg__output" data-pg-output sandbox="allow-scripts" title="Memoisation playground"></iframe>
+            <pre class="ac-pg__console" data-ac-pg-console></pre>
+          </div>
+
+          <h3 id="l3-memo-profile">6. Measure before optimising</h3>
+          <ol class="ac-steps">
+            <li>Open React DevTools → Profiler and record the interaction.</li>
+            <li>Find the component with high render time or many wasted renders.</li>
+            <li>Check whether its props are actually stable.</li>
+            <li>Apply <code>memo</code> plus <code>useCallback</code> only to the hot path.</li>
+            <li>Record again and compare. Keep the change only if it measurably helps.</li>
+          </ol>
+
+          <h3 id="l3-memo-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Wrapping everything in <code>memo</code>, then breaking it with inline props.</li>
+            <li><code>useMemo</code> on cheap expressions — more code, no gain.</li>
+            <li>Using <code>useMemo</code> for side effects.</li>
+            <li>Assuming <code>useCallback</code> stops the component itself from rendering.</li>
+            <li>Missing dependencies to “make it stable”, causing stale values.</li>
+          </ul>
+
+          <h3 id="l3-memo-best">8. Best practices</h3>
+          <ul>
+            <li>Fix state placement first: unmemoised code with correct structure often beats memoised spaghetti.</li>
+            <li>Pass primitives, or stable references, into memoised children.</li>
+            <li>Keep expensive work outside render when possible (server, worker, cache).</li>
+            <li>React Compiler can automate much of this in React 19 — write clean code and let it help.</li>
+          </ul>
+
+          <h3 id="l3-memo-interview">9. Interview questions</h3>
+          <p><strong>Q: Does useMemo guarantee the value stays cached?</strong><br>A: No. It is a performance hint; React may discard the cache. Never rely on it for correctness.</p>
+          <p><strong>Q: Difference between useMemo and useCallback?</strong><br>A: <code>useMemo</code> caches a value; <code>useCallback</code> caches a function. Both take a dependency array.</p>
+          <p><strong>Q: Why is my memoised child still rendering?</strong><br>A: A prop is recreated each render — inline object, array or arrow function — or it reads a context that changed.</p>
+
+          <h3 id="l3-memo-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Render 2,000 rows with a search box. Profile it. Add <code>useMemo</code> for filtering and <code>memo</code> + <code>useCallback</code> for rows, then profile again and report the difference.
+          </div>
+          <p><strong>Expected output:</strong> typing stays responsive and the Profiler shows fewer row renders. If nothing improves, the bottleneck is elsewhere — say so with data.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l3-memoization">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">1. What does React.memo compare by default?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Shallow prop equality</button>
+                <button class="ac-option" data-opt="b">Deep equality</button>
+                <button class="ac-option" data-opt="c">Rendered HTML</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Nested objects need stable references or a custom comparator.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. When is useCallback useful?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Always — every function should use it</button>
+                <button class="ac-option" data-opt="b">Only for async functions</button>
+                <button class="ac-option" data-opt="c">When the function identity matters to a memoised child or effect</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Otherwise it adds noise without benefit.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 3 ================= -->
+        <article class="ac-lesson" id="l3-advanced-hooks" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 3 · Expert hooks &amp; patterns · Lesson 3</div>
+            <h2>Layout, transition &amp; external-store hooks</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 3 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l3-advanced-hooks"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l3-advanced-hooks"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l3-hooks-layout">1. useLayoutEffect</h3>
+          <p>Runs synchronously after DOM mutations but before the browser paints. Use it to measure layout and update the DOM before the user sees a flicker. Everything else belongs in <code>useEffect</code>.</p>
+          <pre><code data-lang="jsx">function Tooltip({ targetRef, children }) {
+  const [top, setTop] = useState(0);
+
+  useLayoutEffect(() =&gt; {
+    const rect = targetRef.current.getBoundingClientRect();
+    setTop(rect.bottom + 8);
+  }, [targetRef]);
+
+  return &lt;div style={{ position: 'fixed', top }}&gt;{children}&lt;/div&gt;;
+}</code></pre>
+          <p>On the server <code>useLayoutEffect</code> warns because there is no layout. Guard with a client check or use the isomorphic variant from your framework.</p>
+
+          <h3 id="l3-hooks-transition">2. useTransition &amp; useDeferredValue</h3>
+          <p>Mark non-urgent updates as transitions so typing stays responsive while a heavy list re-renders.</p>
+          <pre><code data-lang="jsx">const [query, setQuery] = useState('');
+const [isPending, startTransition] = useTransition();
+
+function onChange(e) {
+  const next = e.target.value;
+  setQuery(next);                       // urgent: keeps the input in sync
+  startTransition(() =&gt; setFilter(next)); // non-urgent: can be interrupted
+}
+
+// or defer a derived value
+const deferred = useDeferredValue(query);</code></pre>
+          <p>Show a subtle pending state (“Searching…”) and keep the previous results visible. Do not wrap network requests in transitions — they do not make requests faster.</p>
+
+          <h3 id="l3-hooks-external">3. useSyncExternalStore</h3>
+          <p>The correct way to subscribe React to a store outside React — browser APIs, custom stores, third-party state. It prevents tearing in concurrent rendering.</p>
+          <pre><code data-lang="jsx">function useOnline() {
+  return useSyncExternalStore(
+    (notify) =&gt; {
+      window.addEventListener('online', notify);
+      window.addEventListener('offline', notify);
+      return () =&gt; {
+        window.removeEventListener('online', notify);
+        window.removeEventListener('offline', notify);
+      };
+    },
+    () =&gt; navigator.onLine,
+    () =&gt; true
+  );
+}</code></pre>
+
+          <h3 id="l3-hooks-id">4. useId</h3>
+          <p>Generates a stable, unique id for accessibility attributes. Never use it for list keys.</p>
+          <pre><code data-lang="jsx">function Field({ label }) {
+  const id = useId();
+  return (
+    &lt;&gt;
+      &lt;label htmlFor={id}&gt;{label}&lt;/label&gt;
+      &lt;input id={id} aria-describedby={id + '-hint'} /&gt;
+      &lt;p id={id + '-hint'}&gt;Use your work email.&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+          <h3 id="l3-hooks-event">5. useEffectEvent</h3>
+          <p>React 19.2 adds <code>useEffectEvent</code> for logic that belongs in an effect but needs the latest props and state without re-subscribing.</p>
+          <pre><code data-lang="jsx">const onConnected = useEffectEvent(() =&gt; {
+  log('connected as ' + user.name);
+});
+
+useEffect(() =&gt; {
+  const socket = connect(roomId);
+  socket.on('connected', onConnected);
+  return () =&gt; socket.close();
+}, [roomId]); // user.name is fresh; the subscription is stable</code></pre>
+          <p>Effect events are not a way to skip dependencies for regular effects — they are for event handlers called <em>from</em> an effect.</p>
+
+          <h3 id="l3-hooks-real">6. Real-world combination</h3>
+          <p>A command palette: <code>useDeferredValue</code> for the result list, <code>useId</code> for the combobox wiring, <code>useSyncExternalStore</code> for the shortcut registry, and <code>useLayoutEffect</code> to position the panel.</p>
+
+          <h3 id="l3-hooks-steps">7. Step-by-step: make search feel instant</h3>
+          <ol class="ac-steps">
+            <li>Keep the input value in urgent state.</li>
+            <li>Derive the expensive result from a deferred value.</li>
+            <li>Dim the stale list while <code>deferred !== query</code>.</li>
+            <li>Measure with the Profiler; if typing still lags, reduce work per row.</li>
+            <li>Never debounce instead of deferring when the work is local rendering.</li>
+          </ol>
+
+          <h3 id="l3-hooks-mistakes">8. Common mistakes</h3>
+          <ul>
+            <li>Using <code>useLayoutEffect</code> for data fetching.</li>
+            <li>Wrapping fetches in <code>startTransition</code> and expecting speed.</li>
+            <li>Passing a store snapshot object that changes identity every read.</li>
+            <li>Using <code>useId</code> as a key or in a list.</li>
+            <li>Reading layout in render instead of in a layout effect.</li>
+          </ul>
+
+          <h3 id="l3-hooks-best">9. Best practices</h3>
+          <ul>
+            <li>Prefer <code>useEffect</code>; escalate to layout only for measurement.</li>
+            <li>Keep transitions for state updates that produce heavy UI.</li>
+            <li>Subscribe with a stable <code>subscribe</code> function.</li>
+            <li>Always provide a server snapshot to <code>useSyncExternalStore</code> when SSR is possible.</li>
+          </ul>
+
+          <h3 id="l3-hooks-interview">10. Interview questions</h3>
+          <p><strong>Q: useLayoutEffect vs useEffect?</strong><br>A: Layout runs before paint and blocks it; effect runs after paint. Layout is for measurement, effect for everything else.</p>
+          <p><strong>Q: What is a transition?</strong><br>A: A non-urgent update that React can interrupt or discard to keep urgent input responsive.</p>
+          <p><strong>Q: Why useSyncExternalStore instead of useEffect + useState?</strong><br>A: It avoids tearing and handles concurrent rendering correctly.</p>
+
+          <h3 id="l3-hooks-exercise">11. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Build a fuzzy search over 5,000 rows. Use <code>useDeferredValue</code>, show a pending hint, and add a network-status badge powered by <code>useSyncExternalStore</code>.
+          </div>
+          <p><strong>Expected output:</strong> typing never blocks; the list updates a frame later with a visible hint; the badge flips when you toggle offline mode in DevTools.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l3-advanced-hooks">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which hook runs before the browser paints?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">useEffect</button>
+                <button class="ac-option" data-opt="b">useLayoutEffect</button>
+                <button class="ac-option" data-opt="c">useDeferredValue</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> It blocks paint, so use it sparingly for measurements.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. What should a transition wrap?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">fetch calls</button>
+                <button class="ac-option" data-opt="b">event listeners</button>
+                <button class="ac-option" data-opt="c">a state update that renders heavy UI</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Transitions schedule render priority, not network speed.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 4 ================= -->
+        <article class="ac-lesson" id="l3-refs-boundaries" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 3 · Expert hooks &amp; patterns · Lesson 4</div>
+            <h2>Refs in React 19, errors &amp; portals</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 24 min</span>
+              <span class="ac-pill">Lesson 4 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l3-refs-boundaries"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l3-refs-boundaries"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l3-refs-api">1. Ref cleanup and the ref prop</h3>
+          <p>React 19 lets a ref callback return a cleanup function, which runs when the element unmounts or the ref changes. This replaces the old “store the node and clean up later” dance.</p>
+          <pre><code data-lang="jsx">function Chart({ data }) {
+  return (
+    &lt;div
+      ref={(node) =&gt; {
+        if (!node) return;
+        const chart = mountChart(node, data);
+        return () =&gt; chart.destroy();
+      }}
+    /&gt;
+  );
+}</code></pre>
+          <p><code>ref</code> is now a normal prop on function components, so custom components can accept it without <code>forwardRef</code>.</p>
+
+          <h3 id="l3-refs-imperative">2. useImperativeHandle</h3>
+          <pre><code data-lang="jsx">const Player = ({ ref }) =&gt; {
+  const videoRef = useRef(null);
+
+  useImperativeHandle(ref, () =&gt; ({
+    play: () =&gt; videoRef.current.play(),
+    pause: () =&gt; videoRef.current.pause()
+  }), []);
+
+  return &lt;video ref={videoRef} src="/clip.mp4" /&gt;;
+};</code></pre>
+          <p>Expose the smallest possible surface. If a parent needs to read data, pass it as a prop instead of exposing internals.</p>
+
+          <h3 id="l3-refs-errors">3. Error boundaries</h3>
+          <p>An error boundary catches render, lifecycle and constructor errors in its subtree and shows a fallback. It does <strong>not</strong> catch event handlers, async code, or errors in the boundary itself.</p>
+          <pre><code data-lang="jsx">class ErrorBoundary extends Component {
+  state = { error: null };
+
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+
+  componentDidCatch(error, info) {
+    reportToServer(error, info.componentStack);
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        &lt;div role="alert"&gt;
+          &lt;h2&gt;Something went wrong&lt;/h2&gt;
+          &lt;button onClick={() =&gt; this.setState({ error: null })}&gt;Try again&lt;/button&gt;
+        &lt;/div&gt;
+      );
+    }
+    return this.props.children;
+  }
+}</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Still a class</span>
+            Error boundaries remain the one place a class component is required. There is no hook equivalent yet. Put them around routes and risky widgets, not around every button.
+          </div>
+
+          <h3 id="l3-refs-portals">4. Portals</h3>
+          <pre><code data-lang="jsx">function Modal({ open, onClose, children }) {
+  if (!open) return null;
+  return createPortal(
+    &lt;div className="overlay" role="dialog" aria-modal="true"&gt;
+      &lt;div className="modal"&gt;{children}&lt;/div&gt;
+      &lt;button onClick={onClose}&gt;Close&lt;/button&gt;
+    &lt;/div&gt;,
+    document.body
+  );
+}</code></pre>
+          <p>Portals escape overflow and stacking contexts while keeping React's event bubbling and context. Remember focus trapping, <code>Escape</code> handling and restoring focus — or use a tested dialog primitive.</p>
+
+          <h3 id="l3-refs-real">5. Real-world composition</h3>
+          <p>An editor page wraps each panel in an error boundary, renders dialogs through a portal, and exposes an imperative <code>focus()</code> on the search field for a keyboard shortcut.</p>
+
+          <h3 id="l3-refs-steps">6. Step-by-step: contain a crashing widget</h3>
+          <ol class="ac-steps">
+            <li>Identify a subtree whose failure should not blank the page.</li>
+            <li>Wrap it in a boundary with a useful fallback.</li>
+            <li>Report the error with component stack to your monitoring tool.</li>
+            <li>Add a retry that resets the boundary state.</li>
+            <li>Test by throwing conditionally in development.</li>
+          </ol>
+
+          <h3 id="l3-refs-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Expecting a boundary to catch event handler errors — use try/catch there.</li>
+            <li>Retrying forever in a render loop.</li>
+            <li>Rendering a modal without focus management.</li>
+            <li>Exposing the whole DOM node via <code>useImperativeHandle</code>.</li>
+            <li>Reading <code>ref.current</code> during render.</li>
+          </ul>
+
+          <h3 id="l3-refs-best">8. Best practices</h3>
+          <ul>
+            <li>Boundaries at route and panel level, with product-quality fallbacks.</li>
+            <li>Log the error once; avoid duplicate reports from the fallback.</li>
+            <li>Prefer declarative props over imperative handles.</li>
+            <li>Portal only when you need to escape clipping or stacking.</li>
+          </ul>
+
+          <h3 id="l3-refs-interview">9. Interview questions</h3>
+          <p><strong>Q: What can an error boundary catch?</strong><br>A: Errors during rendering, in lifecycle methods and in constructors below it. Not event handlers, timers or async callbacks.</p>
+          <p><strong>Q: Do portals break context?</strong><br>A: No. Context and event bubbling follow the React tree, not the DOM tree.</p>
+          <p><strong>Q: Why is forwardRef no longer needed?</strong><br>A: In React 19 <code>ref</code> is passed as a regular prop to function components.</p>
+
+          <h3 id="l3-refs-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Build a “danger zone” panel that throws when a flag is set, wrap it in a boundary with a retry, and render a portal-based confirmation dialog with Escape-to-close and focus restoration.
+          </div>
+          <p><strong>Expected output:</strong> the panel failure shows the fallback while the rest of the page keeps working; the dialog is announced, traps focus, and returns focus to the trigger.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l3-refs-boundaries">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">1. Which error does a boundary NOT catch?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">An error thrown in an onClick handler</button>
+                <button class="ac-option" data-opt="b">An error thrown during render</button>
+                <button class="ac-option" data-opt="c">An error in a child lifecycle method</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Handle event errors with try/catch and report them yourself.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. What does a portal preserve?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">CSS inheritance from the target node</button>
+                <button class="ac-option" data-opt="b">Nothing</button>
+                <button class="ac-option" data-opt="c">React context and event bubbling</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Only the DOM position changes.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 5 ================= -->
+        <article class="ac-lesson" id="l3-patterns-suspense" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 3 · Expert hooks &amp; patterns · Lesson 5</div>
+            <h2>Suspense, code splitting &amp; component patterns</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 5 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l3-patterns-suspense"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l3-patterns-suspense"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l3-patterns-lazy">1. Code splitting with lazy + Suspense</h3>
+          <pre><code data-lang="jsx">import { lazy, Suspense } from 'react';
+
+const Settings = lazy(() =&gt; import('./Settings.jsx'));
+
+export function App() {
+  return (
+    &lt;Suspense fallback={&lt;Skeleton /&gt;}&gt;
+      &lt;Settings /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+          <p>Split at route boundaries and heavy widgets (charts, editors). Do not split every small component — each chunk is a network request.</p>
+
+          <h3 id="l3-patterns-suspense-basics">2. Suspense, precisely</h3>
+          <p><code>Suspense</code> shows a fallback while a child is not ready. With <code>lazy</code> the trigger is the code chunk. With framework data loading or a Suspense-aware cache the trigger is data. Plain <code>useEffect</code> fetching does <em>not</em> suspend.</p>
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">React vs framework</span>
+            Streaming SSR, Server Components and route-level loaders are <strong>framework features</strong> (Next.js, Remix/React Router). React provides <code>Suspense</code>; the framework wires it to routing and data.
+          </div>
+
+          <h3 id="l3-patterns-composition">3. Composition patterns</h3>
+          <p><strong>Compound components</strong> share implicit state through context:</p>
+          <pre><code data-lang="jsx">const TabsCtx = createContext(null);
+
+function Tabs({ defaultValue, children }) {
+  const [value, setValue] = useState(defaultValue);
+  return &lt;TabsCtx value={{ value, setValue }}&gt;{children}&lt;/TabsCtx&gt;;
+}
+
+Tabs.List = function TabList({ children }) {
+  return &lt;div role="tablist"&gt;{children}&lt;/div&gt;;
+};
+
+Tabs.Tab = function Tab({ value, children }) {
+  const ctx = useContext(TabsCtx);
+  return (
+    &lt;button role="tab" aria-selected={ctx.value === value} onClick={() =&gt; ctx.setValue(value)}&gt;
+      {children}
+    &lt;/button&gt;
+  );
+};</code></pre>
+          <p><strong>Render props</strong> and <strong>slots</strong> (props that accept JSX) handle the cases where children need data from the parent:</p>
+          <pre><code data-lang="jsx">&lt;DataTable
+  rows={rows}
+  renderRow={(row) =&gt; &lt;Row key={row.id} row={row} /&gt;}
+  empty={&lt;EmptyState /&gt;}
+/&gt;</code></pre>
+
+          <h3 id="l3-patterns-headless">4. Headless components</h3>
+          <p>A headless component owns behaviour and accessibility but no markup: it returns state and prop getters. You style it yourself. This is how modern libraries stay flexible.</p>
+          <pre><code data-lang="jsx">function useToggle(initial = false) {
+  const [on, setOn] = useState(initial);
+  return {
+    on,
+    buttonProps: { 'aria-pressed': on, onClick: () =&gt; setOn((v) =&gt; !v) },
+    label: on ? 'On' : 'Off'
+  };
+}</code></pre>
+
+          <h3 id="l3-patterns-real">5. Real-world example: analytics dashboard</h3>
+          <p>The shell loads instantly. Each chart is lazy, wrapped in its own Suspense boundary, and inside an error boundary. A slow chart shows a skeleton without blocking the rest of the page.</p>
+
+          <h3 id="l3-patterns-steps">6. Step-by-step: split a route</h3>
+          <ol class="ac-steps">
+            <li>Run a bundle analyser and find the largest route chunk.</li>
+            <li>Convert the route component to <code>lazy(() =&gt; import(...))</code>.</li>
+            <li>Wrap the router outlet in <code>Suspense</code> with a layout-shaped skeleton.</li>
+            <li>Add an error boundary around the same region.</li>
+            <li>Verify with the network panel that the chunk loads on navigation only.</li>
+          </ol>
+
+          <h3 id="l3-patterns-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Wrapping the whole app in one Suspense boundary, so everything waits.</li>
+            <li>Using <code>lazy</code> inside a component body, creating a new component each render.</li>
+            <li>Expecting <code>useEffect</code> data to suspend.</li>
+            <li>Building compound components without keyboard support.</li>
+            <li>Over-abstracting: a pattern is justified by repetition, not by taste.</li>
+          </ul>
+
+          <h3 id="l3-patterns-best">8. Best practices</h3>
+          <ul>
+            <li>Place boundaries where a fallback still looks like the final layout.</li>
+            <li>Split by route first, then by heavy interaction.</li>
+            <li>Keep compound component context private to the module.</li>
+            <li>Prefer slots over a dozen boolean props.</li>
+            <li>Document each pattern with one real usage example.</li>
+          </ul>
+
+          <h3 id="l3-patterns-interview">9. Interview questions</h3>
+          <p><strong>Q: Does Suspense fetch data by itself?</strong><br>A: No. It renders a fallback while a child suspends. Something must throw a promise — <code>lazy</code>, a framework loader or a Suspense-aware cache.</p>
+          <p><strong>Q: When is code splitting a bad idea?</strong><br>A: When it adds a round trip for a component needed on first paint, or splits tiny modules into many requests.</p>
+          <p><strong>Q: Compound components vs render props?</strong><br>A: Compound components for shared implicit state and markup flexibility; render props when the parent must supply rendering that depends on child data.</p>
+
+          <h3 id="l3-patterns-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Build a <code>Tabs</code> compound component with full keyboard support (arrow keys, Home/End), then lazily load a heavy “Reports” tab inside its own Suspense and error boundary.
+          </div>
+          <p><strong>Expected output:</strong> tabs work with keyboard only, ARIA attributes are correct, and the Reports chunk downloads only when that tab is opened.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l3-patterns-suspense">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. What makes a component suspend?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Any useEffect fetch</button>
+                <button class="ac-option" data-opt="b">A thrown promise from lazy or a Suspense-aware source</button>
+                <button class="ac-option" data-opt="c">A slow render</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Suspense reacts to thrown promises, not to ordinary async code.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. Where should Suspense boundaries go?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Around regions that can wait independently</button>
+                <button class="ac-option" data-opt="b">Only once, at the app root</button>
+                <button class="ac-option" data-opt="c">Inside every component</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Independent boundaries keep fast content visible.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Level 3 complete</span>
+          You can architect state, justify performance work with measurements, and compose flexible components. Next: <a href="level-4-professional.html">Level 4 — routing, global state, server state and typed architecture</a>.
+        </div>
+
+        <footer class="ac-foot">
+          <span>React 19 Academy · Level 3</span>
+          <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="level-2-core.html">Level 2</a></span>
+        </footer>
+      </main>
+
+      <aside class="ac-toc" data-ac-toc aria-label="On this lesson"></aside>
+    </div>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Prep — React 19 Academy</title>
+<meta name="description" content="React interview preparation: fundamentals, hooks, rendering and performance, React 19, architecture and TypeScript, output puzzles and take-home scenarios.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open menu"><i class="bi bi-list"></i></button>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Practice</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Interview Prep</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <main>
+      <section class="ac-hero">
+        <span class="ac-hero__eyebrow"><i class="bi bi-chat-square-text"></i> Practice</span>
+        <h1>Interview Prep</h1>
+        <p>Answers you can defend, not definitions to memorise. Each question includes the short answer, the follow-up an interviewer usually asks, and the trap to avoid.</p>
+        <div class="ac-hero__meta">
+          <span class="ac-chip ac-chip--acc"><i class="bi bi-question-circle"></i> 31 questions</span>
+          <span class="ac-chip">6 categories</span>
+          <span class="ac-chip">Output puzzles included</span>
+        </div>
+      </section>
+
+      <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+        <span class="ac-callout__label">How to practise</span>
+        Answer out loud before opening the panel. If your answer is shorter than two sentences or you cannot name a trade-off, revisit the linked lesson. Interviewers hire reasoning, not recall.
+      </div>
+
+      <div class="ac-hero__meta" style="margin:1.2rem 0 1.6rem" role="group" aria-label="Filter questions by category">
+        <button class="ac-chip ac-chip--acc" data-iq-filter="all" aria-pressed="true">All</button>
+        <button class="ac-chip" data-iq-filter="fundamentals" aria-pressed="false">Fundamentals</button>
+        <button class="ac-chip" data-iq-filter="hooks" aria-pressed="false">Hooks</button>
+        <button class="ac-chip" data-iq-filter="rendering" aria-pressed="false">Rendering &amp; performance</button>
+        <button class="ac-chip" data-iq-filter="react19" aria-pressed="false">React 19</button>
+        <button class="ac-chip" data-iq-filter="architecture" aria-pressed="false">Architecture</button>
+        <button class="ac-chip" data-iq-filter="output" aria-pressed="false">Output puzzles</button>
+      </div>
+
+      <!-- FUNDAMENTALS -->
+      <article class="ac-lesson" data-iq-item data-cat="fundamentals">
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Fundamentals</div>
+          <h2>Core model questions</h2>
+        </div>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>1. Is React a library or a framework?</strong></summary>
+          <p>React is a library for the view layer. It renders UI from state, but routing, data fetching, build tooling and server runtime come from other packages or a framework such as Next.js or React Router. Saying “library” is only useful if you can name what is missing.</p>
+          <p><em>Follow-up:</em> what does a framework add? File-based routing, data loaders, caching, server rendering and deployment conventions.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>2. What is the virtual DOM and why is it useful?</strong></summary>
+          <p>It is an in-memory element tree React diffs against the previous render to compute minimal DOM mutations. Its value is declarative updates and cross-platform rendering, not automatic speed. Slow components remain slow.</p>
+          <p><em>Trap:</em> claiming React is faster than hand-written DOM code in all cases.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>3. What triggers a re-render?</strong></summary>
+          <p>State changing in the component, its parent rendering, or a context it reads changing. Props changing is a consequence of a parent render. Refs and plain variables do not trigger renders.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>4. Why are keys required, and why not the index?</strong></summary>
+          <p>Keys match elements between renders so DOM nodes and local state stay with the right item. Indexes change on insert, delete or reorder, so React reuses the wrong node — visible as wrong input values or lost focus.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>5. Controlled vs uncontrolled components?</strong></summary>
+          <p>Controlled: React owns the value through state and <code>onChange</code>. Uncontrolled: the DOM owns it, read via a ref or on submit. Controlled for validation and dependent fields; uncontrolled for simple file inputs or third-party widgets.</p>
+        </details>
+      </article>
+
+      <!-- HOOKS -->
+      <article class="ac-lesson" data-iq-item data-cat="hooks">
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Hooks</div>
+          <h2>Hooks and effects</h2>
+        </div>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>6. What are the rules of hooks and why do they exist?</strong></summary>
+          <p>Call hooks only at the top level of a component or custom hook, never conditionally. React stores hook state by call order; a conditional hook shifts the order and corrupts state.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>7. useEffect vs useLayoutEffect?</strong></summary>
+          <p>Layout runs synchronously before paint and blocks it; effect runs after paint. Use layout for measurement and pre-paint DOM corrections, effect for subscriptions, timers and network work.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>8. Why does an effect run twice in development?</strong></summary>
+          <p>StrictMode mounts, runs effects, unmounts and re-mounts to expose missing cleanup. Production runs once. A double-run bug is a cleanup bug.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>9. How do you avoid stale closures in effects?</strong></summary>
+          <p>Include the values the effect reads in its dependency array, use functional state updates, or use <code>useEffectEvent</code> (React 19.2) for callbacks that need the latest props without re-subscribing.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>10. useMemo vs useCallback vs React.memo?</strong></summary>
+          <p><code>useMemo</code> caches a value, <code>useCallback</code> caches a function, <code>memo</code> skips a component when props are shallow-equal. All are performance hints; none guarantee correctness.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>11. When is lifting state the wrong move?</strong></summary>
+          <p>When it pushes state so high that unrelated screens re-render, or when the state is really server cache or URL state. Lift to the closest common parent; use context for depth, a query cache for server data.</p>
+        </details>
+      </article>
+
+      <!-- RENDERING -->
+      <article class="ac-lesson" data-iq-item data-cat="rendering">
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Rendering &amp; performance</div>
+          <h2>Performance questions</h2>
+        </div>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>12. How do you diagnose a slow React page?</strong></summary>
+          <p>Set an interaction budget, record with React DevTools Profiler and the Performance panel, find the largest commit and what re-rendered, then attack the dominant cost: data volume, DOM size, render work or network waterfall. Re-measure after each change.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>13. Why is my memoised component still re-rendering?</strong></summary>
+          <p>A prop is recreated on every render (inline object, array or arrow function), it reads a context that changed, or its parent passes a new reference. Stable props and correct context splitting fix it.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>14. What is concurrent rendering?</strong></summary>
+          <p>React can prepare multiple UI versions, interrupt low-priority work and prioritise urgent updates such as typing. It requires pure render functions because render may pause and restart.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>15. When would you virtualise a list?</strong></summary>
+          <p>When rendering all rows creates thousands of DOM nodes and long tasks — typically beyond a few hundred visible rows. Virtualisation renders only the viewport plus overscan, at the cost of variable-height complexity and find-in-page limitations.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>16. How do you find a memory leak?</strong></summary>
+          <p>Repeat mount/unmount cycles, take heap snapshots, and compare retained objects and detached DOM nodes. Then audit intervals, listeners, observers and subscriptions for missing cleanup.</p>
+        </details>
+      </article>
+
+      <!-- REACT 19 -->
+      <article class="ac-lesson" data-iq-item data-cat="react19">
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> React 19</div>
+          <h2>Modern React questions</h2>
+        </div>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>17. What are Actions?</strong></summary>
+          <p>Async functions passed to a form's <code>action</code> or started in a transition. React manages pending state, errors and form reset. With a framework, the same action can execute on the server.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>18. What does useActionState give you?</strong></summary>
+          <p>The current action state, a wrapped action to pass to the form, and a pending flag. It replaces manual error and loading state for form submissions.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>19. Are Server Components part of React or Next.js?</strong></summary>
+          <p>The component primitive is React's, but routing, bundling, the server runtime and the request protocol come from a framework. In a plain Vite SPA you do not have Server Components.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>20. How do you secure a Server Action?</strong></summary>
+          <p>Treat it as a public endpoint: authenticate, authorise against the resource owner, validate the payload with a schema, rate-limit, and never trust prices or ids from the client.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>21. What does the React Compiler change?</strong></summary>
+          <p>It inserts memoisation at build time when code follows React's rules, reducing manual <code>useMemo</code> and <code>useCallback</code>. It does not fix expensive algorithms, impure render or bad data flow.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>22. Why is forwardRef no longer needed?</strong></summary>
+          <p>In React 19, <code>ref</code> is a regular prop on function components, and ref callbacks may return cleanup functions. <code>forwardRef</code> still works but is no longer required.</p>
+        </details>
+      </article>
+
+      <!-- ARCHITECTURE -->
+      <article class="ac-lesson" data-iq-item data-cat="architecture">
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Architecture</div>
+          <h2>Architecture and trade-offs</h2>
+        </div>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>23. Redux Toolkit, Zustand or context — how do you choose?</strong></summary>
+          <p>Context for low-frequency shared values, Zustand for small focused stores with selector subscriptions, RTK when you need a single auditable store, DevTools and team conventions. Server data belongs in a query cache, not any of them.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>24. How do you structure a large React app?</strong></summary>
+          <p>Feature folders with a public surface, a shared UI layer, a single HTTP client, and clear boundaries: features do not import each other's internals. Shared code moves up only after a second real use.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>25. How do you test a React app?</strong></summary>
+          <p>Many fast unit tests for pure logic, behaviour tests for components with Testing Library, a few integration tests with a real router and mocked network, and one or two Playwright journeys for critical flows.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>26. How do you handle authentication safely?</strong></summary>
+          <p>Prefer httpOnly, secure, SameSite cookies for sessions. Guards only control rendering; the API enforces authorisation. Restore the session before rendering protected routes, and refresh with a single-flight queue.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--why">
+          <summary><strong>27. How do you make a React app accessible?</strong></summary>
+          <p>Semantic elements, labelled inputs, visible focus, logical headings, sufficient contrast, live regions for async results, keyboard-complete dialogs, and automated axe checks plus manual keyboard and screen-reader testing.</p>
+        </details>
+      </article>
+
+      <!-- OUTPUT -->
+      <article class="ac-lesson" data-iq-item data-cat="output">
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Output puzzles</div>
+          <h2>What does this print?</h2>
+        </div>
+
+        <details class="ac-callout ac-callout--mistake">
+          <summary><strong>28. Three setCount calls</strong></summary>
+<pre><code data-lang="jsx">function App() {
+  const [count, setCount] = useState(0);
+  function onClick() {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);
+  }
+  return &lt;button onClick={onClick}&gt;{count}&lt;/button&gt;;
+}</code></pre>
+          <p><strong>Answer:</strong> after one click the button shows <strong>1</strong>. All three calls read the same snapshot and the last write wins. Use the updater form to get 3.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--mistake">
+          <summary><strong>29. The zero that renders</strong></summary>
+<pre><code data-lang="jsx">const [items, setItems] = useState([]);
+return &lt;p&gt;{items.length &amp;&amp; &lt;Badge count={items.length} /&gt;}&lt;/p&gt;;</code></pre>
+          <p><strong>Answer:</strong> it renders <strong>0</strong>, because <code>0 &amp;&amp; …</code> evaluates to <code>0</code> and React renders the number. Use <code>items.length &gt; 0 &amp;&amp; …</code> or a ternary.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--mistake">
+          <summary><strong>30. The stale interval</strong></summary>
+<pre><code data-lang="jsx">function Timer() {
+  const [count, setCount] = useState(0);
+  useEffect(() =&gt; {
+    const id = setInterval(() =&gt; setCount(count + 1), 1000);
+    return () =&gt; clearInterval(id);
+  }, []);
+  return &lt;p&gt;{count}&lt;/p&gt;;
+}</code></pre>
+          <p><strong>Answer:</strong> it sticks at <strong>1</strong>. The interval closure captured <code>count</code> from the first render, so every tick sets <code>0 + 1</code>. Fix with <code>setCount((c) =&gt; c + 1)</code> and keep the empty dependency array.</p>
+        </details>
+
+        <details class="ac-callout ac-callout--mistake">
+          <summary><strong>31. Object state mutation</strong></summary>
+<pre><code data-lang="jsx">const [user, setUser] = useState({ name: 'Ada' });
+function rename() {
+  user.name = 'Grace';
+  setUser(user);
+}</code></pre>
+          <p><strong>Answer:</strong> it often <strong>does not re-render</strong>, because the object reference is unchanged. Copy: <code>setUser({ ...user, name: 'Grace' })</code>.</p>
+        </details>
+      </article>
+
+      <!-- TAKE HOME -->
+      <article class="ac-lesson" id="iq-takehome" data-ac-lesson>
+        <div class="ac-lesson__head">
+          <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Scenario</div>
+          <h2>Take-home: “Build a dashboard in 48 hours”</h2>
+        </div>
+        <h3 id="iq-takehome-plan">What interviewers actually score</h3>
+        <ol class="ac-steps">
+          <li>Does it run with one command and a README that matches reality?</li>
+          <li>Are loading, empty, error and success states present?</li>
+          <li>Is state in sensible places, with no duplicated sources of truth?</li>
+          <li>Is the UI usable with a keyboard and on a narrow screen?</li>
+          <li>Are there a few meaningful tests, not a wall of snapshots?</li>
+          <li>Can the candidate explain every trade-off they made?</li>
+        </ol>
+        <h3 id="iq-takehome-plan-b">A plan that fits 48 hours</h3>
+        <ul>
+          <li><strong>Hour 0–2:</strong> read the brief, write assumptions, choose scope, sketch the data model.</li>
+          <li><strong>Hour 2–8:</strong> shell, routing, API layer, one vertical slice end to end.</li>
+          <li><strong>Hour 8–20:</strong> remaining features with states; commit in small steps.</li>
+          <li><strong>Hour 20–28:</strong> tests for critical behaviour, accessibility pass, responsive pass.</li>
+          <li><strong>Hour 28–32:</strong> README, screenshots, deploy, rollback check, final review.</li>
+        </ul>
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Say this in the review</span>
+          “I chose X because of Y, and I would change it if Z.” That sentence is worth more than another feature.
+        </div>
+      </article>
+
+      <div class="ac-callout ac-callout--best">
+        <span class="ac-callout__label">Keep going</span>
+        Build one project from the <a href="projects.html">Projects Lab</a>, then explain it out loud in five minutes without notes. That is the real interview rehearsal.
+      </div>
+
+      <footer class="ac-foot">
+        <span>React 19 Academy · Interview Prep</span>
+        <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="projects.html">Projects</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-iq-filter]');
+  var items = document.querySelectorAll('[data-iq-item]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-iq-filter');
+      buttons.forEach(function (b) {
+        b.classList.toggle('ac-chip--acc', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      items.forEach(function (item) {
+        item.hidden = cat !== 'all' && item.getAttribute('data-cat') !== cat;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
