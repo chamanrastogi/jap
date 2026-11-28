@@ -2017,6 +2017,219 @@ export default config;</code></pre>
           instead.
         </p>
 
+        <h3 id="security-headers">Security headers</h3>
+        <p class="lead-sm">
+          Use <code>headers()</code> in <code>next.config.ts</code> to add response
+          headers for a path. Return an array of <code>{ source, headers }</code>
+          rules; <code>/:path*</code> covers every route, while
+          <code>/api/:path*</code> scopes headers to endpoints.
+        </p>
+
+        <pre><code>import type { NextConfig } from "next";
+
+const securityHeaders = [
+  {
+    key: "X-Frame-Options",
+    value: "SAMEORIGIN"          // clickjacking; CSP frame-ancestors is newer
+  },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+  },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin"
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload"
+  }
+];
+
+const config: NextConfig = {
+  poweredByHeader: false,        // hides x-powered-by
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  }
+};
+
+export default config;</code></pre>
+
+        <div class="table-responsive mt-2">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Header</th>
+                <th>Example value</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>X-Frame-Options</code></td>
+                <td><code>SAMEORIGIN</code></td>
+                <td>
+                  Blocks framing from other sites. Use <code>DENY</code> to block
+                  all framing. Superseded by CSP <code>frame-ancestors</code>,
+                  but still useful for older browsers.
+                </td>
+              </tr>
+              <tr>
+                <td><code>Permissions-Policy</code></td>
+                <td><code>camera=()</code></td>
+                <td>
+                  Controls browser features and APIs. Empty allowlists disable
+                  them; see
+                  <a href="#permissions-policy-syntax">syntax below</a>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>X-Content-Type-Options</code></td>
+                <td><code>nosniff</code></td>
+                <td>
+                  Stops MIME sniffing; <code>nosniff</code> is the only valid
+                  value.
+                </td>
+              </tr>
+              <tr>
+                <td><code>Referrer-Policy</code></td>
+                <td><code>strict-origin-when-cross-origin</code></td>
+                <td>
+                  Sends the full URL on same-origin, origin only cross-origin,
+                  and nothing when downgrading HTTPS to HTTP. The docs example
+                  uses <code>origin-when-cross-origin</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>Strict-Transport-Security</code></td>
+                <td><code>max-age=63072000</code></td>
+                <td>
+                  Forces HTTPS for two years. Add <code>includeSubDomains</code>
+                  and <code>preload</code> only when every subdomain is ready.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="permissions-policy-syntax">Permissions-Policy syntax</h3>
+        <p class="note">
+          The official docs describe this header as a way to control which
+          browser features and APIs the page may use; it was previously named
+          <code>Feature-Policy</code>. Each directive is
+          <code>feature=allowlist</code>. An empty list <code>()</code> disables
+          the feature, <code>(self)</code> allows the same origin, and a quoted
+          origin such as <code>"https://example.com"</code> allows that site.
+          Avoid <code>*</code>, which allows every origin.
+        </p>
+        <div class="table-responsive mt-2">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Directive</th>
+                <th>Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>camera=()</code></td>
+                <td>Blocks camera access in the document and its frames.</td>
+              </tr>
+              <tr>
+                <td><code>microphone=()</code></td>
+                <td>Blocks microphone access.</td>
+              </tr>
+              <tr>
+                <td><code>geolocation=()</code></td>
+                <td>Blocks the Geolocation API.</td>
+              </tr>
+              <tr>
+                <td><code>browsing-topics=()</code></td>
+                <td>Opts out of the Topics API.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre class="mt-2"><code>// Example from the Next.js headers documentation
+{
+  key: "Permissions-Policy",
+  value: "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+}</code></pre>
+        <p class="note mt-2">
+          Keep the header in the shared <code>securityHeaders</code> array so it
+          applies to every route. If one route needs a feature, add a later rule
+          with <code>source: "/that-route"</code>; later rules override earlier
+          ones.
+        </p>
+
+        <h3>Content Security Policy</h3>
+        <p class="note">
+          A simple CSP can live in the same array. Next.js generates some inline
+          scripts and styles, so the no-nonce version needs
+          <code>'unsafe-inline'</code>; development also needs
+          <code>'unsafe-eval'</code>. A strict nonce-based CSP must be generated
+          in <code>proxy.ts</code>, which makes pages dynamic and is incompatible
+          with Partial Prerendering. Experimental <code>experimental.sri</code>
+          keeps static generation by hashing assets at build time.
+        </p>
+
+        <pre><code>const isDev = process.env.NODE_ENV === "development";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "font-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests"
+].join("; ");
+
+// Add to the securityHeaders array above:
+{ key: "Content-Security-Policy", value: csp }</code></pre>
+
+        <div class="two-col mt-3">
+          <div class="rule-card">
+            <h6>Matching and order</h6>
+            <p>
+              Patterns support <code>:param</code>, <code>*</code>,
+              <code>+</code> and <code>?</code>. Rules are checked before
+              static files and <code>/public</code>. If two rules set the same
+              key, the later rule wins. Use <code>has</code> or
+              <code>missing</code> to match a header, cookie, host or query
+              value.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Static export</h6>
+            <p>
+              <code>headers()</code> is not applied with
+              <code>output: "export"</code>. Set these headers in the host or
+              CDN config for a static site.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Immutable assets</h6>
+            <p>
+              Next.js sets <code>Cache-Control</code> on hashed files under
+              <code>_next/static</code>; those values cannot be overridden
+              here.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Check the response</h6>
+            <p>
+              Run the dev or production server and inspect the real headers:
+              <code>curl -I http://localhost:3000</code>. Browser devtools show
+              the same values on the Network tab.
+            </p>
+          </div>
+        </div>
+
         <h3>Other files at the root</h3>
         <div class="table-responsive">
           <table class="table table-hover cmd-table">
@@ -3055,9 +3268,9 @@ CMD ["pnpm", "start"]</code></pre>
           <div class="col-md-6">
             <p class="fw-bold mb-1">Next.js setup &amp; folder structure</p>
             <p class="small text-secondary mb-0">
-              App Router, routing rules, RSC boundaries, mutations, caching and
-              route handlers. Based on the official Next.js App Router docs;
-              check them for version-specific changes.
+              App Router, routing rules, RSC boundaries, mutations, security
+              headers, caching and route handlers. Based on the official Next.js
+              App Router docs; check them for version-specific changes.
             </p>
           </div>
           <div class="col-md-6 text-md-end">
