@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 2: React Core Concepts — React 19 Academy</title>
+<meta name="description" content="React 19 state, batching, immutability, controlled forms and validation, effects and cleanup, fetching APIs with Fetch and Axios, refs, context, custom hooks and lifting state.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-level="2" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open lesson menu"><i class="bi bi-list"></i></button>
+<div class="ac-readbar" aria-hidden="true"><span></span></div>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Level 2 of 6</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Level 2 · React Core Concepts</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <div class="ac-layout">
+      <main>
+
+        <section class="ac-hero">
+          <span class="ac-hero__eyebrow"><i class="bi bi-2-circle"></i> Level 2 · Intermediate</span>
+          <h1>React Core Concepts</h1>
+          <p>State, effects and data are what you use every day. This level teaches the rules behind them so you stop guessing why a component re-renders — or why it doesn't.</p>
+          <div class="ac-hero__meta">
+            <span class="ac-chip ac-chip--acc"><i class="bi bi-clock"></i> 10–12 hours</span>
+            <span class="ac-chip">5 lessons</span>
+            <span class="ac-chip">Requires Level 1</span>
+            <span class="ac-chip">HTML, CSS, JSX</span>
+          </div>
+        </section>
+
+        <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+          <span class="ac-callout__label">Level outcome</span>
+          <strong>You will be able to:</strong> model state correctly, update it immutably, build validated forms, run and clean up effects, fetch data with loading and error states, reach the DOM with refs, share state with context, and extract custom hooks.
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <article class="ac-lesson" id="l2-state" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 2 · State &amp; forms · Lesson 1</div>
+            <h2>State, batching &amp; immutability</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 1 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l2-state"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l2-state"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l2-state-what">1. What state is</h3>
+          <p>State is memory that belongs to a component instance. Changing it asks React to render that component again. It is not a variable: assigning to it directly changes nothing on screen.</p>
+          <pre><code data-lang="jsx">const [count, setCount] = useState(0);
+// count is a snapshot for THIS render.
+// setCount schedules a new render with a new snapshot.
+
+setCount(count + 1);   // fine in an event handler
+count = count + 1;     // wrong: no render, and React may warn</code></pre>
+
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">Why it works this way</span>
+            Each render owns a <strong>snapshot</strong> of state and props. Event handlers created during that render close over that snapshot. This is why stale values appear in timers and async callbacks — and why functional updates exist.
+          </div>
+
+          <h3 id="l2-state-batching">2. Batching and functional updates</h3>
+          <p>React groups updates that happen in the same event into one render. Reading <code>count</code> twice in one handler therefore reads the same value.</p>
+          <pre><code data-lang="jsx">function handleClick() {
+  setCount(count + 1); // queued with count = 0
+  setCount(count + 1); // queued with count = 0 again
+  setCount(count + 1); // result after render: 1, not 3
+}
+
+function handleClickFixed() {
+  setCount((c) =&gt; c + 1);
+  setCount((c) =&gt; c + 1);
+  setCount((c) =&gt; c + 1); // result: 3
+}</code></pre>
+          <p>Rule of thumb: if the next value depends on the previous one, use the updater form. Objects and arrays need the same treatment:</p>
+          <pre><code data-lang="jsx">// Object state
+setUser((u) =&gt; ({ ...u, name: 'Grace' }));
+
+// Array state
+setTodos((todos) =&gt; [...todos, newTodo]);
+setTodos((todos) =&gt; todos.filter((t) =&gt; t.id !== id));
+setTodos((todos) =&gt; todos.map((t) =&gt; t.id === id ? { ...t, done: !t.done } : t));</code></pre>
+
+          <h3 id="l2-state-immutable">3. Immutability, precisely</h3>
+          <p>React compares state by reference. If you mutate the same object and pass it back, the reference is unchanged and React may skip the render. Copy every level you change:</p>
+          <pre><code data-lang="js">const next = {
+  ...state,
+  profile: { ...state.profile, city: 'Pune' }
+};
+
+const nextList = state.items.map((item) =&gt;
+  item.id === id ? { ...item, tags: [...item.tags, 'new'] } : item
+);</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Common mistake</span>
+            <code>todos.push(x); setTodos(todos)</code> mutates and re-sets the same array. Use <code>setTodos([...todos, x])</code>.
+          </div>
+
+          <h3 id="l2-state-derived">4. Derived state vs stored state</h3>
+          <p>If a value can be computed from existing state or props, compute it during render. Storing it creates two sources of truth that drift apart.</p>
+          <pre><code data-lang="jsx">// Bad: duplicated state
+const [items, setItems] = useState([]);
+const [count, setCount] = useState(0); // must be updated in every handler
+
+// Good: derived
+const [items, setItems] = useState([]);
+const count = items.length;
+const total = items.reduce((sum, i) =&gt; sum + i.price, 0);</code></pre>
+
+          <h3 id="l2-state-real">5. Real-world example: filters</h3>
+          <p>A table keeps <code>rows</code>, <code>query</code> and <code>sort</code> in state, then derives the visible rows. Only three values are stored; everything else is computed.</p>
+          <pre><code data-lang="jsx">const [rows] = useState(seed);
+const [query, setQuery] = useState('');
+const [sort, setSort] = useState('name');
+
+const visible = rows
+  .filter((r) =&gt; r.name.toLowerCase().includes(query.toLowerCase()))
+  .sort((a, b) =&gt; sort === 'name' ? a.name.localeCompare(b.name) : b.total - a.total);</code></pre>
+
+          <h3 id="l2-state-steps">6. Step-by-step: fix a stale counter</h3>
+          <ol class="ac-steps">
+            <li>Reproduce: click “+3” once and see the value increase by one.</li>
+            <li>Find three <code>setCount(count + 1)</code> calls in one handler.</li>
+            <li>Replace them with <code>setCount((c) =&gt; c + 1)</code>.</li>
+            <li>Verify: one click now adds three.</li>
+            <li>Add a test or a manual check so the bug cannot return.</li>
+          </ol>
+
+          <h3 id="l2-state-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Reading state immediately after setting it — the new value arrives next render.</li>
+            <li>Storing props in state and never syncing them.</li>
+            <li>Using one boolean per field instead of an object with a clear shape.</li>
+            <li>Putting state in a parent when only one child needs it.</li>
+            <li>Declaring state inside conditionals or loops.</li>
+          </ul>
+
+          <h3 id="l2-state-best">8. Best practices</h3>
+          <ul>
+            <li>Choose the minimal state: ids not objects, inputs not previews.</li>
+            <li>Group values that always change together; split values that change at different rates.</li>
+            <li>Prefer a reducer when transitions have names or many fields.</li>
+            <li>Lift state only when two components genuinely need the same value.</li>
+          </ul>
+
+          <h3 id="l2-state-interview">9. Interview questions</h3>
+          <p><strong>Q: Why doesn't <code>setCount(count + 1)</code> three times add three?</strong><br>A: All three read the same render snapshot; React batches them and the last write wins. Use the functional updater.</p>
+          <p><strong>Q: Is <code>useState</code> synchronous?</strong><br>A: No. It schedules a render. The value updates before the next render, not on the next line.</p>
+          <p><strong>Q: Why is immutability required?</strong><br>A: React uses reference equality for bailouts and memoisation; mutation hides the change.</p>
+
+          <h3 id="l2-state-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 15 minutes</span>
+            Build a cart with <code>items</code>, an add button and a “+2 twice” button that must increase quantity by 4 using functional updates. Derive the total.
+          </div>
+          <p><strong>Expected output:</strong> clicking “+2 twice” increases quantity by 4, and the derived total updates without a stored copy.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l2-state">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. What does <code>setItems(items.push(x))</code> do?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Adds the item and re-renders</button>
+                <button class="ac-option" data-opt="b">Throws an error</button>
+                <button class="ac-option" data-opt="c">Mutates the array and sets a number</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> <code>push</code> returns the new length; use a copied array instead.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. When must you use a functional update?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">When the next value depends on the previous one</button>
+                <button class="ac-option" data-opt="b">Only for numbers</button>
+                <button class="ac-option" data-opt="c">Never — direct values are always fine</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> It protects against stale snapshots and batching.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 2 ================= -->
+        <article class="ac-lesson" id="l2-forms" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 2 · State &amp; forms · Lesson 2</div>
+            <h2>Controlled forms &amp; validation</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 22 min</span>
+              <span class="ac-pill">Lesson 2 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l2-forms"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l2-forms"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l2-forms-controlled">1. Controlled vs uncontrolled</h3>
+          <p>In a controlled field, React owns the value: <code>value</code> comes from state and <code>onChange</code> writes it back. In an uncontrolled field the DOM owns it and you read it with a ref or on submit. Controlled is the default for anything that validates as you type.</p>
+          <pre><code data-lang="jsx">const [email, setEmail] = useState('');
+
+&lt;input
+  type="email"
+  value={email}
+  onChange={(e) =&gt; setEmail(e.target.value)}
+  aria-invalid={Boolean(error)}
+/&gt;</code></pre>
+
+          <h3 id="l2-forms-object">2. One object for the whole form</h3>
+          <p>A single state object keeps related fields together and makes reset easy.</p>
+          <pre><code data-lang="jsx">const [form, setForm] = useState({ name: '', email: '', role: 'user' });
+
+function change(e) {
+  const { name, value } = e.target;
+  setForm((f) =&gt; ({ ...f, [name]: value }));
+}
+
+function reset() {
+  setForm({ name: '', email: '', role: 'user' });
+}</code></pre>
+          <div class="ac-callout ac-callout--best">
+            <span class="ac-callout__label">Tip</span>
+            Give every input a <code>name</code> that matches the state key. One handler then serves the whole form.
+          </div>
+
+          <h3 id="l2-forms-validation">3. Validation that helps humans</h3>
+          <p>Validate on blur, re-validate on change once a field has an error, and always validate again on submit. Keep messages specific and attach them to the field with <code>aria-describedby</code>.</p>
+          <pre><code data-lang="jsx">function validate(form) {
+  const errors = {};
+  if (form.name.trim().length &lt; 2) errors.name = 'Enter at least 2 characters.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) errors.email = 'Enter a valid email.';
+  return errors;
+}
+
+function submit(e) {
+  e.preventDefault();
+  const next = validate(form);
+  setErrors(next);
+  if (Object.keys(next).length &gt; 0) return;
+  onSubmit(form);
+}</code></pre>
+
+          <h3 id="l2-forms-submit">4. Submit state and duplicate requests</h3>
+          <p>Disable the button while submitting and show a message. This is both UX and a guard against double posts.</p>
+          <pre><code data-lang="jsx">const [status, setStatus] = useState('idle'); // idle | saving | error | done
+
+async function submit(e) {
+  e.preventDefault();
+  if (status === 'saving') return;
+  setStatus('saving');
+  try {
+    await api.save(form);
+    setStatus('done');
+  } catch (err) {
+    setStatus('error');
+  }
+}</code></pre>
+
+          <h3 id="l2-forms-real">5. Real-world example: signup form</h3>
+          <p>A signup form has four fields, field-level errors, a server error region and a success screen. The rules live in one <code>validate</code> function so they can be tested without rendering.</p>
+
+          <h3 id="l2-forms-steps">6. Step-by-step</h3>
+          <ol class="ac-steps">
+            <li>Model the fields as one object with safe defaults.</li>
+            <li>Add a single <code>onChange</code> that spreads and overwrites by <code>name</code>.</li>
+            <li>Write <code>validate(form)</code> returning an errors object.</li>
+            <li>Show errors only after blur or submit.</li>
+            <li>Disable submit while saving and render a summary error.</li>
+            <li>Reset state on success and move focus to the confirmation.</li>
+          </ol>
+
+          <h3 id="l2-forms-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li><code>value</code> without <code>onChange</code> — the field becomes read-only.</li>
+            <li>Using <code>defaultValue</code> and expecting state to track typing.</li>
+            <li>Validating only on submit, so users learn errors late.</li>
+            <li>Clearing the password on every failed submit.</li>
+            <li>Using placeholder text as the label.</li>
+          </ul>
+
+          <h3 id="l2-forms-best">8. Best practices</h3>
+          <ul>
+            <li>Every input gets a visible <code>&lt;label htmlFor&gt;</code>.</li>
+            <li>Use the right <code>type</code>, <code>autoComplete</code> and <code>inputMode</code>.</li>
+            <li>Never trust client validation — repeat it on the server.</li>
+            <li>Keep <code>validate</code> pure so it can be unit tested.</li>
+            <li>Announce errors with <code>aria-live</code> for screen readers.</li>
+          </ul>
+
+          <h3 id="l2-forms-interview">9. Interview questions</h3>
+          <p><strong>Q: Controlled vs uncontrolled — when do you choose</strong><br>A: Controlled when the UI must react to every change (validation, dependent fields, formatting). Uncontrolled for simple file inputs or when integrating non-React widgets.</p>
+          <p><strong>Q: Why does an input lose focus?</strong><br>A: Usually because a component is defined inside another component's render, so its type changes every render and React remounts it.</p>
+          <p><strong>Q: How do you avoid double submits?</strong><br>A: Disable while pending, guard by status in the handler, and make the server endpoint idempotent.</p>
+
+          <h3 id="l2-forms-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 20 minutes</span>
+            Build a checkout form with name, email, card number and a “same as billing” checkbox. Format the card number in groups of four, validate on submit, and show a success panel.
+          </div>
+          <p><strong>Expected output:</strong> invalid submits show per-field messages and focus the first invalid field; a valid submit shows “Order confirmed” and clears the form.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l2-forms">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. What happens with <code>&lt;input value={x} /&gt;</code> and no <code>onChange</code>?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">It works normally</button>
+                <button class="ac-option" data-opt="b">It becomes read-only</button>
+                <button class="ac-option" data-opt="c">It resets on each key</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> React keeps forcing the value from state, so typing is discarded.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. Where should validation rules live?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">In a pure function shared by the form and tests</button>
+                <button class="ac-option" data-opt="b">Inline in every input's JSX</button>
+                <button class="ac-option" data-opt="c">Only in CSS</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Pure rules are testable and reusable; server-side rules still apply.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 3 ================= -->
+        <article class="ac-lesson" id="l2-effects" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 2 · Effects &amp; data · Lesson 3</div>
+            <h2>Lifecycle, effects &amp; cleanup</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 24 min</span>
+              <span class="ac-pill">Lesson 3 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l2-effects"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l2-effects"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l2-effects-what">1. What an effect is for</h3>
+          <p><code>useEffect</code> synchronises your component with something <strong>outside React</strong>: the network, timers, subscriptions, <code>document.title</code>, third-party widgets. It is not for deriving data — that belongs in render.</p>
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">Mental model</span>
+            An effect says: “after paint, make the outside world match this state, and undo it when the inputs change or the component unmounts.”
+          </div>
+
+          <h3 id="l2-effects-deps">2. The dependency array</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Deps</th><th>Runs</th><th>Typical use</th></tr></thead>
+              <tbody>
+                <tr><td>none</td><td>After every render</td><td>Rare; usually a bug or a measurement</td></tr>
+                <tr><td><code>[]</code></td><td>Once after mount</td><td>Initial fetch, global listener</td></tr>
+                <tr><td><code>[id]</code></td><td>Mount and when <code>id</code> changes</td><td>Fetch by id, subscribe to a room</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code data-lang="jsx">useEffect(() =&gt; {
+  let cancelled = false;
+
+  async function load() {
+    try {
+      const data = await getUser(userId);
+      if (!cancelled) setUser(data);
+    } catch (err) {
+      if (!cancelled) setError(err.message);
+    }
+  }
+
+  load();
+  return () =&gt; { cancelled = true; };
+}, [userId]);</code></pre>
+
+          <h3 id="l2-effects-cleanup">3. Cleanup is not optional</h3>
+          <p>Every subscription, timer and listener needs a matching teardown. The cleanup runs before the effect re-runs and on unmount.</p>
+          <pre><code data-lang="jsx">useEffect(() =&gt; {
+  const id = setInterval(() =&gt; setTick((t) =&gt; t + 1), 1000);
+  return () =&gt; clearInterval(id);
+}, []);
+
+useEffect(() =&gt; {
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  window.addEventListener('keydown', onKey);
+  return () =&gt; window.removeEventListener('keydown', onKey);
+}, [close]);</code></pre>
+
+          <h3 id="l2-effects-strict">4. Why effects run twice in development</h3>
+          <p><code>&lt;StrictMode&gt;</code> mounts, runs effects, unmounts and re-mounts in development. That is deliberate: it exposes missing cleanup. In production the double run does not happen. If your effect breaks under it, the effect is not idempotent — fix the effect, not StrictMode.</p>
+
+          <h3 id="l2-effects-playground">5. Try it: interval with cleanup</h3>
+          <p>This sandbox runs the same pattern in plain JavaScript: start an interval, log ticks, and stop it. Reset the sandbox to run again.</p>
+          <div class="ac-playground" data-ac-playground>
+            <div class="ac-pg__bar">
+              <button class="ac-pg__tab active" data-pg-tab="html">HTML</button>
+              <button class="ac-pg__tab" data-pg-tab="css">CSS</button>
+              <button class="ac-pg__tab" data-pg-tab="js">JS</button>
+            </div>
+            <div class="ac-pg__editors active" data-pg-editors="html">
+              <textarea data-pg-editor="html">&lt;p&gt;Ticks: &lt;strong id="ticks"&gt;0&lt;/strong&gt;&lt;/p&gt;
+&lt;button id="stop"&gt;Stop&lt;/button&gt;</textarea>
+            </div>
+            <div class="ac-pg__editors" data-pg-editors="css">
+              <textarea data-pg-editor="css">body { font-family: system-ui, sans-serif; }</textarea>
+            </div>
+            <div class="ac-pg__editors" data-pg-editors="js">
+              <textarea data-pg-editor="js">let ticks = 0;
+const out = document.querySelector('#ticks');
+const id = setInterval(() =&gt; {
+  ticks += 1;
+  out.textContent = ticks;
+  console.log('tick', ticks);
+}, 1000);
+
+// cleanup, like the function returned from useEffect
+document.querySelector('#stop').addEventListener('click', () =&gt; {
+  clearInterval(id);
+  console.log('cleaned up');
+});</textarea>
+            </div>
+            <div class="ac-pg__actions">
+              <button class="ac-btn ac-btn--sm" data-pg-run><i class="bi bi-play-fill"></i> Run</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-pg-reset><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+              <span class="ac-pg__hint">Expected: a tick per second, then “cleaned up”</span>
+            </div>
+            <iframe class="ac-pg__output" data-pg-output sandbox="allow-scripts" title="Effect cleanup playground"></iframe>
+            <pre class="ac-pg__console" data-ac-pg-console></pre>
+          </div>
+
+          <h3 id="l2-effects-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Fetching in an effect when a data library or the framework loader is the better tool.</li>
+            <li>Missing cleanup, so intervals and listeners pile up.</li>
+            <li>Using an effect to compute derived state.</li>
+            <li>Passing a new object or function as a dependency on every render.</li>
+            <li>Calling an async function directly: <code>useEffect(async () =&gt; {})</code> returns a Promise and React ignores it.</li>
+          </ul>
+
+          <h3 id="l2-effects-best">7. Best practices</h3>
+          <ul>
+            <li>Keep effects small and single-purpose.</li>
+            <li>Guard async results with a cancellation flag or <code>AbortController</code>.</li>
+            <li>Prefer event handlers over effects for user actions.</li>
+            <li>Extract repeated effect logic into a custom hook.</li>
+            <li>Use <code>useEffectEvent</code> (React 19.2) for stable callbacks that read the latest props without re-subscribing.</li>
+          </ul>
+
+          <h3 id="l2-effects-interview">8. Interview questions</h3>
+          <p><strong>Q: Does <code>useEffect</code> run before or after paint?</strong><br>A: After paint, asynchronously. <code>useLayoutEffect</code> runs before paint and blocks it — use it only for measurements.</p>
+          <p><strong>Q: How do you cancel a fetch?</strong><br>A: Pass an <code>AbortController</code> signal to <code>fetch</code> and abort it in cleanup, or ignore stale results with a flag.</p>
+          <p><strong>Q: Why does my effect loop forever?</strong><br>A: It sets state that is also in its dependency array, or it depends on a value recreated every render.</p>
+
+          <h3 id="l2-effects-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 20 minutes</span>
+            Build a clock component that updates every second and shows the document title as the time. Clean up the interval on unmount. Add a toggle to mount and unmount it inside StrictMode.
+          </div>
+          <p><strong>Expected output:</strong> one interval per mounted clock, the title updates, and the console shows no updates after unmount.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l2-effects">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. When does the cleanup function run?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Only on unmount</button>
+                <button class="ac-option" data-opt="b">Before every render, always</button>
+                <button class="ac-option" data-opt="c">Before the effect re-runs and on unmount</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> It tears down the previous effect before the next one starts.</div>
+            </div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">2. Why does an effect run twice in development?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A React bug</button>
+                <button class="ac-option" data-opt="b">StrictMode intentionally re-mounts to expose missing cleanup</button>
+                <button class="ac-option" data-opt="c">Because dependencies are empty</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Production runs once; write effects that survive the double mount.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 4 ================= -->
+        <article class="ac-lesson" id="l2-api" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 2 · Effects &amp; data · Lesson 4</div>
+            <h2>API integration with Fetch &amp; Axios</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 4 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l2-api"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l2-api"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l2-api-states">1. Four UI states, always</h3>
+          <p>Any request has four outcomes: loading, success, empty and error. Design all four before writing the call. Most “broken” pages are just missing states.</p>
+          <pre><code data-lang="jsx">function Users() {
+  const [status, setStatus] = useState('loading'); // loading | success | error
+  const [users, setUsers] = useState([]);
+  const [error, setError] = useState('');
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    fetch('/api/users', { signal: controller.signal })
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) =&gt; { setUsers(data); setStatus('success'); })
+      .catch((err) =&gt; {
+        if (err.name === 'AbortError') return;
+        setError(err.message);
+        setStatus('error');
+      });
+
+    return () =&gt; controller.abort();
+  }, []);
+
+  if (status === 'loading') return &lt;Spinner /&gt;;
+  if (status === 'error') return &lt;ErrorBox message={error} onRetry={reload} /&gt;;
+  if (users.length === 0) return &lt;p&gt;No users yet.&lt;/p&gt;;
+
+  return &lt;UserTable users={users} /&gt;;
+}</code></pre>
+
+          <h3 id="l2-api-fetch-axios">2. Fetch vs Axios</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th></th><th>fetch</th><th>axios</th></tr></thead>
+              <tbody>
+                <tr><td>Install</td><td>Built in</td><td>Dependency (~30 kB)</td></tr>
+                <tr><td>HTTP errors</td><td>Must check <code>res.ok</code></td><td>Rejects on 4xx/5xx</td></tr>
+                <tr><td>JSON</td><td>Call <code>res.json()</code></td><td>Automatic</td></tr>
+                <tr><td>Timeout</td><td><code>AbortSignal.timeout()</code></td><td><code>timeout</code> option</td></tr>
+                <tr><td>Interceptors</td><td>Wrap manually</td><td>Built in</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code data-lang="js">import axios from 'axios';
+
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL, timeout: 10000 });
+
+api.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+api.interceptors.response.use(
+  (res) =&gt; res,
+  (error) =&gt; {
+    if (error.response?.status === 401) window.dispatchEvent(new Event('session-expired'));
+    return Promise.reject(error);
+  }
+);
+
+export async function getUsers(signal) {
+  const { data } = await api.get('/users', { signal });
+  return data;
+}</code></pre>
+
+          <h3 id="l2-api-service">3. Keep network code out of components</h3>
+          <p>Components should render. Put URLs, headers and transformation in a service module so you can test and change them in one place.</p>
+          <pre><code data-lang="js">// src/services/users.js
+export async function listUsers({ page = 1, signal } = {}) {
+  const res = await fetch(`/api/users?page=${page}`, { signal });
+  if (!res.ok) throw new Error('Could not load users');
+  const json = await res.json();
+  return { items: json.items, next: json.next };
+}</code></pre>
+
+          <h3 id="l2-api-real">4. Real-world concerns</h3>
+          <ul>
+            <li><strong>Race conditions:</strong> a slow first request can overwrite a fast second one — abort or key the result.</li>
+            <li><strong>Retries:</strong> retry idempotent GETs with backoff, never a POST blindly.</li>
+            <li><strong>Secrets:</strong> anything in <code>VITE_*</code> ships to the browser. Keep keys on the server.</li>
+            <li><strong>Caching:</strong> at this level, refetch on mount is fine. Level 4 replaces it with TanStack Query.</li>
+          </ul>
+
+          <h3 id="l2-api-steps">5. Step-by-step: load a list</h3>
+          <ol class="ac-steps">
+            <li>Define the response shape from the API docs.</li>
+            <li>Add status, data and error state.</li>
+            <li>Fetch inside an effect with an abort signal.</li>
+            <li>Render loading, error, empty and success branches.</li>
+            <li>Add a retry button that re-runs the request.</li>
+            <li>Extract the request into a service function.</li>
+          </ol>
+
+          <h3 id="l2-api-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Forgetting <code>res.ok</code> — a 404 resolves as success with fetch.</li>
+            <li>Setting state after unmount without a guard.</li>
+            <li>Putting a token in client code or in <code>localStorage</code> without discussing XSS.</li>
+            <li>Ignoring empty results.</li>
+            <li>Firing a request on every keystroke without debounce.</li>
+          </ul>
+
+          <h3 id="l2-api-best">7. Best practices</h3>
+          <ul>
+            <li>Centralise base URLs and auth headers.</li>
+            <li>Set a timeout on every request.</li>
+            <li>Type or validate the response at the boundary.</li>
+            <li>Show a retry for transient failures.</li>
+            <li>Use TanStack Query once caching and invalidation matter.</li>
+          </ul>
+
+          <h3 id="l2-api-interview">8. Interview questions</h3>
+          <p><strong>Q: Why does fetch not reject on 500?</strong><br>A: It only rejects on network failure. Check <code>response.ok</code> or the status yourself.</p>
+          <p><strong>Q: How do you prevent a race condition in search?</strong><br>A: Abort the previous request, debounce input, or ignore responses that do not match the latest query.</p>
+          <p><strong>Q: Where should API keys live?</strong><br>A: Server-side. Client env vars are public.</p>
+
+          <h3 id="l2-api-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Build a user search that queries an API after a 300 ms debounce, aborts the previous request, and renders loading, empty, error and success states.
+          </div>
+          <p><strong>Expected output:</strong> typing quickly results in one request for the final value; the UI never shows stale users for a new query.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l2-api">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which response is a fetch success you must handle manually?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A network failure</button>
+                <button class="ac-option" data-opt="b">A 404 response</button>
+                <button class="ac-option" data-opt="c">An aborted request</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> 4xx resolves; check <code>res.ok</code>.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. What is the cleanest guard against stale responses?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A longer timeout</button>
+                <button class="ac-option" data-opt="b">Disabling the search input</button>
+                <button class="ac-option" data-opt="c">Abort the previous request or compare query keys</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Cancellation or key comparison keeps only the latest result.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 5 ================= -->
+        <article class="ac-lesson" id="l2-refs-hooks" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 2 · Effects &amp; data · Lesson 5</div>
+            <h2>Refs, context, custom hooks &amp; lifting state</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--intermediate">Intermediate</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 5 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l2-refs-hooks"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l2-refs-hooks"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l2-refs-use">1. Refs: values and DOM nodes</h3>
+          <p>A ref does not trigger a render. Use it for DOM access, timers and values you need across renders but do not display.</p>
+          <pre><code data-lang="jsx">function SearchBox() {
+  const inputRef = useRef(null);
+
+  return (
+    &lt;&gt;
+      &lt;input ref={inputRef} placeholder="Search" /&gt;
+      &lt;button onClick={() =&gt; inputRef.current?.focus()}&gt;Focus&lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+          <p>In React 19, <code>ref</code> is a regular prop for function components, so <code>forwardRef</code> is no longer required when you pass a ref down.</p>
+          <pre><code data-lang="jsx">function TextField({ label, ref, ...props }) {
+  return (
+    &lt;label&gt;
+      {label}
+      &lt;input ref={ref} {...props} /&gt;
+    &lt;/label&gt;
+  );
+}</code></pre>
+
+          <h3 id="l2-refs-context">2. Context without the pain</h3>
+          <p>Context passes a value through the tree without prop drilling. It is not a state manager: the provider must still hold state.</p>
+          <pre><code data-lang="jsx">const ThemeContext = createContext(null);
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState('light');
+  const value = useMemo(() =&gt; ({ theme, setTheme }), [theme]);
+  return &lt;ThemeContext.Provider value={value}&gt;{children}&lt;/ThemeContext.Provider&gt;;
+}
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
+  return ctx;
+}</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Performance</span>
+            Every consumer re-renders when the context value changes. Keep the value small and memoise it when it is an object or function.
+          </div>
+          <p>React 19 also lets you render <code>&lt;Context&gt;</code> directly as a provider: <code>&lt;ThemeContext value={value}&gt;</code>.</p>
+
+          <h3 id="l2-refs-custom">3. Custom hooks</h3>
+          <p>A custom hook is a function starting with <code>use</code> that calls other hooks. It shares <em>logic</em>, not state — each call gets its own state.</p>
+          <pre><code data-lang="jsx">export function useLocalStorage(key, initial) {
+  const [value, setValue] = useState(() =&gt; {
+    try { return JSON.parse(localStorage.getItem(key)) ?? initial; }
+    catch { return initial; }
+  });
+
+  useEffect(() =&gt; {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }, [key, value]);
+
+  return [value, setValue];
+}
+
+// usage
+const [draft, setDraft] = useLocalStorage('draft', '');
+</code></pre>
+
+          <h3 id="l2-refs-lift">4. Lifting state up</h3>
+          <p>When two siblings must agree, move the state to their closest common parent and pass values down plus callbacks up. This keeps one source of truth.</p>
+          <pre><code data-lang="jsx">function Parent() {
+  const [selected, setSelected] = useState(null);
+  return (
+    &lt;&gt;
+      &lt;List selected={selected} onSelect={setSelected} /&gt;
+      &lt;Detail id={selected} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+          <p>If the state must reach a very deep or unrelated branch, context is the alternative. If it is server data, neither — use a query cache.</p>
+
+          <h3 id="l2-refs-real">5. Real-world composition</h3>
+          <p>A design system exposes <code>useDisclosure()</code> for modals, <code>useLocalStorage()</code> for preferences and a <code>ToastProvider</code> for notifications. Each hook owns one concern; screens compose them.</p>
+
+          <h3 id="l2-refs-steps">6. Step-by-step: extract a hook</h3>
+          <ol class="ac-steps">
+            <li>Notice duplicated logic across two components.</li>
+            <li>Copy the state and effects into a function named <code>useX</code>.</li>
+            <li>Return only what callers need.</li>
+            <li>Replace both usages and delete the original code.</li>
+            <li>Add a test for the hook with <code>renderHook</code>.</li>
+          </ol>
+
+          <h3 id="l2-refs-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Reading <code>ref.current</code> during render.</li>
+            <li>Using a ref to hold something that should be rendered.</li>
+            <li>Creating a provider value inline so every consumer re-renders.</li>
+            <li>Calling a custom hook conditionally.</li>
+            <li>Lifting state so high that unrelated screens re-render.</li>
+          </ul>
+
+          <h3 id="l2-refs-best">8. Best practices</h3>
+          <ul>
+            <li>One hook, one concern; name it after what it returns.</li>
+            <li>Throw a clear error when a context is missing.</li>
+            <li>Keep refs for imperative escape hatches.</li>
+            <li>Prefer composition (children) over deep prop chains.</li>
+          </ul>
+
+          <h3 id="l2-refs-interview">9. Interview questions</h3>
+          <p><strong>Q: Does changing a ref re-render?</strong><br>A: No. If the UI must change, use state.</p>
+          <p><strong>Q: Is context a state manager?</strong><br>A: No. It transports a value. State still lives in a component or an external store.</p>
+          <p><strong>Q: What are the rules of hooks?</strong><br>A: Only at the top level of a component or hook, and only in React functions. Never inside conditions, loops or nested functions.</p>
+
+          <h3 id="l2-refs-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Extract <code>useFetch(url)</code> returning <code>{ data, error, loading, refetch }</code>, then use it in two components. Add a <code>ThemeProvider</code> with a toggle and consume it in a header badge.
+          </div>
+          <p><strong>Expected output:</strong> both components share the hook logic but keep independent data; the toggle updates every consumer in one render pass.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l2-refs-hooks">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">1. Which update re-renders a component?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Setting state</button>
+                <button class="ac-option" data-opt="b">Changing ref.current</button>
+                <button class="ac-option" data-opt="c">Mutating a prop</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Refs and props are not render triggers.</div>
+            </div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">2. Do two components using the same custom hook share state?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Yes, always</button>
+                <button class="ac-option" data-opt="b">No, each call has its own state</button>
+                <button class="ac-option" data-opt="c">Only if the hook uses context</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Hooks share logic; state is per call site.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Level 2 complete</span>
+          You can now manage state, forms, effects and data. Next: <a href="level-3-advanced.html">Level 3 — reducers, performance, boundaries and patterns</a>.
+        </div>
+
+        <footer class="ac-foot">
+          <span>React 19 Academy · Level 2</span>
+          <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="level-1-fundamentals.html">Level 1</a></span>
+        </footer>
+      </main>
+
+      <aside class="ac-toc" data-ac-toc aria-label="On this lesson"></aside>
+    </div>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

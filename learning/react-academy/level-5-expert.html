@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 5: React 19 &amp; Expert Concepts — React 19 Academy</title>
+<meta name="description" content="React 19 expert concepts: Actions, useActionState, useFormStatus, useOptimistic, Server and Client Components, Server Actions, React Compiler, concurrent rendering, streaming, Suspense and performance architecture.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-level="5" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open lesson menu"><i class="bi bi-list"></i></button>
+<div class="ac-readbar" aria-hidden="true"><span></span></div>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Level 5 of 6</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Level 5 · React 19 &amp; Expert Concepts</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <div class="ac-layout">
+      <main>
+
+        <section class="ac-hero">
+          <span class="ac-hero__eyebrow"><i class="bi bi-5-circle"></i> Level 5 · Expert</span>
+          <h1>React 19 &amp; Expert Concepts</h1>
+          <p>What changed in React 19, what is React and what is Next.js, and how the modern renderer actually schedules work. Read this level with the React 19 release notes open.</p>
+          <div class="ac-hero__meta">
+            <span class="ac-chip ac-chip--acc"><i class="bi bi-clock"></i> 10–12 hours</span>
+            <span class="ac-chip">4 lessons</span>
+            <span class="ac-chip">Requires Level 4</span>
+            <span class="ac-chip">React 19.2 · framework-aware</span>
+          </div>
+        </section>
+
+        <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+          <span class="ac-callout__label">Level outcome</span>
+          <strong>You will be able to:</strong> build forms with Actions and optimistic UI, explain the Server/Client Component boundary and where Server Actions run, reason about the compiler and concurrent rendering, and diagnose performance and memory problems in a large app.
+        </div>
+
+        <div class="ac-callout ac-callout--mistake">
+          <span class="ac-callout__label">React vs Next.js — read first</span>
+          <strong>React</strong> provides components, hooks, Suspense, Actions, Server Components as a primitive and the compiler. <strong>Next.js</strong> provides routing, caching, the bundler integration, server runtime and the <code>"use server"</code> endpoint that makes Server Actions callable. Anything about file-system routes, <code>revalidatePath</code>, route handlers or <code>next/*</code> imports is Next.js, not React.
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <article class="ac-lesson" id="l5-actions" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 5 · React 19 · Lesson 1</div>
+            <h2>Actions, useActionState &amp; useOptimistic</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 1 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l5-actions"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l5-actions"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l5-actions-what">1. What an Action is</h3>
+          <p>An Action is an async function passed to a form's <code>action</code> prop or started with <code>startTransition</code>. React manages the pending state, error handling and form reset for you.</p>
+          <pre><code data-lang="jsx">async function updateName(formData) {
+  const name = formData.get('name');
+  await api.updateProfile({ name });
+}
+
+function ProfileForm() {
+  return (
+    &lt;form action={updateName}&gt;
+      &lt;input name="name" required /&gt;
+      &lt;SubmitButton /&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">Why it matters</span>
+            Before Actions, every form repeated the same three pieces: a pending boolean, a try/catch and a reset. Actions move that boilerplate into the renderer, and they work with Server Functions when a framework provides a server.
+          </div>
+
+          <h3 id="l5-actions-formstatus">2. Pending UI with useFormStatus</h3>
+          <pre><code data-lang="jsx">import { useFormStatus } from 'react-dom';
+
+function SubmitButton() {
+  const { pending, data } = useFormStatus();
+  return (
+    &lt;button type="submit" disabled={pending}&gt;
+      {pending ? 'Saving…' : 'Save'}
+    &lt;/button&gt;
+  );
+}</code></pre>
+          <p><code>useFormStatus</code> reads the nearest parent <code>&lt;form&gt;</code>. It must be called from a component rendered <em>inside</em> that form — not in the component that renders the form.</p>
+
+          <h3 id="l5-actions-state">3. useActionState</h3>
+          <pre><code data-lang="jsx">import { useActionState } from 'react';
+
+async function invite(prevState, formData) {
+  const email = String(formData.get('email') ?? '');
+  if (!email.includes('@')) return { error: 'Enter a valid email', email };
+
+  try {
+    await api.invite(email);
+    return { ok: true, email: '' };
+  } catch (e) {
+    return { error: e.message, email };
+  }
+}
+
+function InviteForm() {
+  const [state, formAction, pending] = useActionState(invite, { email: '' });
+
+  return (
+    &lt;form action={formAction}&gt;
+      &lt;input name="email" defaultValue={state.email} /&gt;
+      {state.error &amp;&amp; &lt;p role="alert"&gt;{state.error}&lt;/p&gt;}
+      {state.ok &amp;&amp; &lt;p role="status"&gt;Invite sent.&lt;/p&gt;}
+      &lt;button disabled={pending}&gt;Send&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+          <p>The action receives the previous state and the submitted <code>FormData</code>, and returns the next state. No separate <code>useState</code> for errors or loading.</p>
+
+          <h3 id="l5-actions-optimistic">4. useOptimistic</h3>
+          <pre><code data-lang="jsx">import { useOptimistic } from 'react';
+
+function Messages({ messages, send }) {
+  const [optimistic, addOptimistic] = useOptimistic(
+    messages,
+    (current, text) =&gt; [...current, { id: 'temp', text, sending: true }]
+  );
+
+  async function action(formData) {
+    const text = String(formData.get('text'));
+    addOptimistic(text);
+    await send(text);       // real request
+  }
+
+  return (
+    &lt;&gt;
+      &lt;ul&gt;
+        {optimistic.map((m) =&gt; &lt;li key={m.id} aria-busy={m.sending}&gt;{m.text}&lt;/li&gt;)}
+      &lt;/ul&gt;
+      &lt;form action={action}&gt;
+        &lt;input name="text" /&gt;
+        &lt;button&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+          <p>The optimistic value only exists during the action. When the action finishes, React re-renders with the real server state — no manual rollback bookkeeping.</p>
+
+          <h3 id="l5-actions-real">5. Real-world: like button</h3>
+          <p>A like button increments immediately, disables repeat clicks while pending, and shows the authoritative count when the request resolves. If the request fails, the optimistic entry disappears and an error toast explains why.</p>
+
+          <h3 id="l5-actions-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Using <code>onSubmit</code> with <code>preventDefault</code> and calling it “an Action” — that is still an event handler.</li>
+            <li>Calling <code>useFormStatus</code> in the same component that renders the form.</li>
+            <li>Forgetting that <code>formData.get</code> returns <code>string | File | null</code>.</li>
+            <li>Using optimistic UI for money or inventory without reconciliation rules.</li>
+            <li>Passing a plain client function to a Server Action without the framework directive.</li>
+          </ul>
+
+          <h3 id="l5-actions-best">7. Best practices</h3>
+          <ul>
+            <li>Return a serialisable state object: <code>{ ok, error, fieldErrors }</code>.</li>
+            <li>Keep the previous input value on error so users do not retype.</li>
+            <li>Announce results with <code>role="status"</code> or <code>role="alert"</code>.</li>
+            <li>Validate again on the server; client validation is UX.</li>
+            <li>Disable the submit control while pending, not the whole page.</li>
+          </ul>
+
+          <h3 id="l5-actions-interview">8. Interview questions</h3>
+          <p><strong>Q: How is an Action different from an onSubmit handler?</strong><br>A: Actions integrate with React's transition and form lifecycle: pending state, error boundaries, reset and optimistic updates, including when the function runs on the server.</p>
+          <p><strong>Q: What does useActionState return?</strong><br>A: The current state, a wrapped action for the form, and a pending boolean.</p>
+          <p><strong>Q: When is optimistic UI inappropriate?</strong><br>A: When the server may reject or transform the value in ways users must see before committing — payments, inventory, permissions.</p>
+
+          <h3 id="l5-actions-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Convert a controlled “add comment” form to <code>useActionState</code> with inline validation, then add <code>useOptimistic</code> so the comment appears instantly and disappears if the request fails.
+          </div>
+          <p><strong>Expected output:</strong> the button shows a pending label, invalid input keeps the typed value with an alert, and a failed request removes the optimistic comment with an error message.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l5-actions">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Where must useFormStatus be called?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">In the component that renders the form</button>
+                <button class="ac-option" data-opt="b">In a child component inside the form</button>
+                <button class="ac-option" data-opt="c">At the app root</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> It reads the nearest parent form context.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. What does useOptimistic do when the action settles?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Keeps the optimistic value forever</button>
+                <button class="ac-option" data-opt="b">Throws the update away without rendering</button>
+                <button class="ac-option" data-opt="c">Re-renders with the real state</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> The optimistic layer exists only for the duration of the action.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 2 ================= -->
+        <article class="ac-lesson" id="l5-rsc" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 5 · React 19 · Lesson 2</div>
+            <h2>Server &amp; Client Components, Server Actions</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 2 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l5-rsc"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l5-rsc"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l5-rsc-two-worlds">1. Two component environments</h3>
+          <p>In a framework that supports Server Components, components run in one of two environments:</p>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th></th><th>Server Component</th><th>Client Component</th></tr></thead>
+              <tbody>
+                <tr><td>Runs</td><td>On the server (and at build)</td><td>On the server for HTML, then in the browser</td></tr>
+                <tr><td>Directive</td><td>None (default in RSC frameworks)</td><td><code>"use client"</code></td></tr>
+                <tr><td>Hooks / state</td><td>No</td><td>Yes</td></tr>
+                <tr><td>Database / secrets</td><td>Yes</td><td>Never</td></tr>
+                <tr><td>Browser APIs</td><td>No</td><td>Yes</td></tr>
+                <tr><td>Shipped JS</td><td>None for the component</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The boundary is the <code>"use client"</code> directive, not the folder. Client components can render server components only if those are passed as <code>children</code> or props from above.</p>
+
+          <h3 id="l5-rsc-example">2. A server page with a client island</h3>
+          <pre><code data-lang="jsx">// app/orders/page.jsx — Server Component (Next.js App Router)
+import { db } from '@/lib/db';
+import { OrderFilters } from './order-filters';
+
+export default async function OrdersPage() {
+  const orders = await db.order.findMany({ orderBy: { createdAt: 'desc' } });
+
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;Orders&lt;/h1&gt;
+      &lt;OrderFilters /&gt;              {/* client island */}
+      &lt;ul&gt;
+        {orders.map((o) =&gt; &lt;li key={o.id}&gt;{o.reference} — {o.total}&lt;/li&gt;)}
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+          <pre><code data-lang="jsx">// app/orders/order-filters.jsx
+'use client';
+
+import { useRouter, useSearchParams } from 'next/navigation';
+
+export function OrderFilters() {
+  const router = useRouter();
+  const params = useSearchParams();
+  return (
+    &lt;select
+      defaultValue={params.get('status') ?? 'all'}
+      onChange={(e) =&gt; router.push(`/orders?status=${e.target.value}`)}
+    &gt;
+      &lt;option value="all"&gt;All&lt;/option&gt;
+      &lt;option value="open"&gt;Open&lt;/option&gt;
+    &lt;/select&gt;
+  );
+}</code></pre>
+          <p><code>useRouter</code> and <code>useSearchParams</code> here are <strong>Next.js</strong> hooks. A plain React SPA would use React Router equivalents.</p>
+
+          <h3 id="l5-rsc-actions">3. Server Actions</h3>
+          <pre><code data-lang="jsx">// app/orders/actions.js
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { db } from '@/lib/db';
+import { requireUser } from '@/lib/auth';
+
+export async function cancelOrder(orderId) {
+  const user = await requireUser();                 // authorise every call
+  await db.order.updateMany({
+    where: { id: orderId, userId: user.id },       // scope to the user
+    data: { status: 'cancelled' }
+  });
+  revalidatePath('/orders');
+}</code></pre>
+          <pre><code data-lang="jsx">'use client';
+import { useTransition } from 'react';
+import { cancelOrder } from './actions';
+
+export function CancelButton({ id }) {
+  const [pending, start] = useTransition();
+  return (
+    &lt;button
+      disabled={pending}
+      onClick={() =&gt; start(async () =&gt; { await cancelOrder(id); })}
+    &gt;
+      {pending ? 'Cancelling…' : 'Cancel order'}
+    &lt;/button&gt;
+  );
+}</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Security</span>
+            A Server Action is a public endpoint. It must authenticate, authorise, validate input and rate-limit. Never trust an id or a price sent from the client.
+          </div>
+
+          <h3 id="l5-rsc-when">4. Choosing the boundary</h3>
+          <ul>
+            <li>Start with server components for data-heavy pages.</li>
+            <li>Push <code>"use client"</code> down to interactive leaves: menus, forms, charts, drag handles.</li>
+            <li>Keep serialisable props across the boundary — no functions, class instances or Dates you did not intend to serialise.</li>
+            <li>Do not import a client component into a server module and expect server-only secrets to stay hidden from it.</li>
+          </ul>
+
+          <h3 id="l5-rsc-real">5. Real-world architecture</h3>
+          <p>A product page renders data on the server, adds a small client “add to cart” island, and streams reviews in a Suspense boundary. The client bundle contains the cart, not the database query code.</p>
+
+          <h3 id="l5-rsc-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Adding <code>"use client"</code> at the top of the whole app, eliminating the benefit.</li>
+            <li>Passing a function or a database object across the boundary.</li>
+            <li>Using browser globals in a server component.</li>
+            <li>Assuming Server Components exist in a plain Vite SPA — they require framework support.</li>
+            <li>Forgetting authorisation inside a Server Action.</li>
+          </ul>
+
+          <h3 id="l5-rsc-best">7. Best practices</h3>
+          <ul>
+            <li>Keep server-only modules in files that cannot be imported by client code.</li>
+            <li>Validate every action payload with a schema.</li>
+            <li>Return minimal, serialisable results.</li>
+            <li>Revalidate precisely, not the entire site.</li>
+            <li>Measure the client bundle after each boundary change.</li>
+          </ul>
+
+          <h3 id="l5-rsc-interview">8. Interview questions</h3>
+          <p><strong>Q: Are Server Components a React-only feature?</strong><br>A: The primitive is React's, but you need a framework (Next.js, React Router RSC support, Waku) to route, bundle and serve them.</p>
+          <p><strong>Q: Can a client component import a server component?</strong><br>A: No. Pass server-rendered output down as <code>children</code> or props from a server parent.</p>
+          <p><strong>Q: What makes a Server Action safe?</strong><br>A: Nothing inherent. Treat it as an untrusted HTTP endpoint and authorise inside it.</p>
+
+          <h3 id="l5-rsc-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            In a Next.js App Router project, build an orders page that fetches on the server, adds a client filter island, and a Server Action that cancels one order with ownership checks. Log the client bundle size before and after.
+          </div>
+          <p><strong>Expected output:</strong> the orders HTML arrives server-rendered, the filter is interactive, cancelling another user's order fails, and the client bundle excludes the database module.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l5-rsc">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. Which can a Server Component use?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">useState</button>
+                <button class="ac-option" data-opt="b">localStorage</button>
+                <button class="ac-option" data-opt="c">Direct database access</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> No hooks or browser APIs on the server.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. What is a Server Action, from a security view?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A public endpoint that must authorise every call</button>
+                <button class="ac-option" data-opt="b">A private function only the UI can reach</button>
+                <button class="ac-option" data-opt="c">A replacement for a database</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Anyone can invoke the endpoint; validate and authorise inside it.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 3 ================= -->
+        <article class="ac-lesson" id="l5-compiler-concurrency" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 5 · Rendering at scale · Lesson 3</div>
+            <h2>Compiler, concurrency, streaming &amp; Suspense</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 3 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l5-compiler-concurrency"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l5-compiler-concurrency"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l5-compiler-what">1. React Compiler</h3>
+          <p>The compiler analyses components at build time and inserts memoisation automatically. It understands the rules of React: pure render, no mutation of props or state, hooks called unconditionally.</p>
+          <pre><code data-lang="js">// You write this
+function Row({ item, onSelect }) {
+  const label = item.name.toUpperCase();
+  return &lt;button onClick={() =&gt; onSelect(item.id)}&gt;{label}&lt;/button&gt;;
+}
+
+// The compiler can memoise `label` and the handler without useMemo/useCallback</code></pre>
+          <p>Enable it through the framework or the Babel/SWC plugin. It is not a licence to write expensive render code; it removes repetitive memoisation, not algorithmic cost.</p>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Opt-outs are a smell</span>
+            <code>"use no memo"</code> exists for escape hatches. Frequent use usually means a component mutates props or state during render.
+          </div>
+
+          <h3 id="l5-concurrency-render">2. Concurrent rendering</h3>
+          <p>React can prepare multiple versions of the UI and interrupt low-priority work. Two rules follow:</p>
+          <ul>
+            <li><strong>Render must be pure.</strong> It can run, pause and run again. Side effects in render will duplicate.</li>
+            <li><strong>Updates have priority.</strong> Typing is urgent; filtering a large list is a transition.</li>
+          </ul>
+          <pre><code data-lang="jsx">const [isPending, startTransition] = useTransition();
+
+function onSearch(e) {
+  setInput(e.target.value);                  // urgent
+  startTransition(() =&gt; setQuery(e.target.value)); // interruptible
+}</code></pre>
+
+          <h3 id="l5-concurrency-stream">3. Streaming and Suspense</h3>
+          <pre><code data-lang="jsx">import { Suspense } from 'react';
+
+export default function Page() {
+  return (
+    &lt;main&gt;
+      &lt;Header /&gt;
+      &lt;Suspense fallback={&lt;ReviewsSkeleton /&gt;}&gt;
+        &lt;Reviews /&gt;          {/* streams when ready */}
+      &lt;/Suspense&gt;
+      &lt;Footer /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+          <p>With streaming SSR the shell is sent first and slow boundaries fill in later. This is a framework integration: Next.js streams automatically; a Vite SPA has no server render to stream.</p>
+
+          <h3 id="l5-concurrency-transitions">4. Transitions in practice</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Tool</th><th>Use for</th><th>Not for</th></tr></thead>
+              <tbody>
+                <tr><td><code>useTransition</code></td><td>State updates that render heavy UI</td><td>Network speed</td></tr>
+                <tr><td><code>useDeferredValue</code></td><td>Deferring a derived value</td><td>Debouncing input</td></tr>
+                <tr><td><code>Suspense</code></td><td>Placeholder while a child is not ready</td><td>Ordinary effect fetching</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="l5-concurrency-real">5. Real-world example</h3>
+          <p>A dashboard streams KPI cards immediately, then a heavy chart boundary, then an activity feed. Navigating between tabs keeps the previous tab visible while the next one prepares, so the app never flashes blank.</p>
+
+          <h3 id="l5-concurrency-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Side effects in render, which double under concurrency and StrictMode.</li>
+            <li>Marking every update as a transition, so urgent feedback lags.</li>
+            <li>Expecting the compiler to fix slow algorithms.</li>
+            <li>Using one Suspense boundary for the whole page.</li>
+            <li>Confusing streaming SSR with client-side fetching.</li>
+          </ul>
+
+          <h3 id="l5-concurrency-best">7. Best practices</h3>
+          <ul>
+            <li>Keep components pure and props immutable; the compiler depends on it.</li>
+            <li>Measure interaction latency before and after transitions.</li>
+            <li>Design skeletons that match final layout to avoid shift.</li>
+            <li>Place boundaries around independent slow regions.</li>
+            <li>Remove manual memoisation gradually, verifying with the Profiler.</li>
+          </ul>
+
+          <h3 id="l5-concurrency-interview">8. Interview questions</h3>
+          <p><strong>Q: Does the React Compiler make useMemo unnecessary?</strong><br>A: Mostly for automatic memoisation of values and callbacks. Manual memoisation still matters for reference-sensitive APIs and for code the compiler cannot prove safe.</p>
+          <p><strong>Q: What does concurrent rendering guarantee?</strong><br>A: That urgent updates are not blocked by non-urgent work. It does not guarantee less total work.</p>
+          <p><strong>Q: Why can render run twice?</strong><br>A: Concurrent rendering may start, interrupt and restart a render; StrictMode deliberately does it in development.</p>
+
+          <h3 id="l5-concurrency-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Build a 10,000-row table with a search field. Measure typing latency. Add <code>useDeferredValue</code> and a pending hint, then enable the compiler in a branch and compare the Profiler output.
+          </div>
+          <p><strong>Expected output:</strong> typing stays under ~16 ms per keystroke after deferral, the list dims while catching up, and the compiler removes manual <code>useMemo</code> without regressing render counts.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l5-compiler-concurrency">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. What does the React Compiler do?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Compiles JSX to HTML at runtime</button>
+                <button class="ac-option" data-opt="b">Inserts memoisation at build time</button>
+                <button class="ac-option" data-opt="c">Replaces the virtual DOM</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> It removes repetitive manual memoisation when your code follows React's rules.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. What must remain true under concurrent rendering?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Effects run before paint</button>
+                <button class="ac-option" data-opt="b">Every component renders once per update</button>
+                <button class="ac-option" data-opt="c">Render stays pure</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Renders can pause and restart, so side effects in render duplicate.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 4 ================= -->
+        <article class="ac-lesson" id="l5-performance-architecture" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 5 · Rendering at scale · Lesson 4</div>
+            <h2>Profiling, memory leaks &amp; large apps</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 4 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l5-performance-architecture"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l5-performance-architecture"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l5-perf-method">1. A repeatable method</h3>
+          <ol class="ac-steps">
+            <li>Define the interaction and a budget (for example, input &lt; 100 ms).</li>
+            <li>Record with React DevTools Profiler and the browser Performance panel.</li>
+            <li>Identify the largest commit and the components that re-rendered.</li>
+            <li>Attack the biggest cause: data size, render cost or network waterfall.</li>
+            <li>Re-measure. Keep the change only if the budget improves.</li>
+          </ol>
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">Order of impact</span>
+            Reduce work → render less → ship less → memoise. Most wins come from fewer rows, better pagination and moving work off the client, not from <code>useMemo</code>.
+          </div>
+
+          <h3 id="l5-perf-renders">2. Common render costs</h3>
+          <ul>
+            <li>Rendering thousands of DOM nodes — virtualise the list.</li>
+            <li>Recreating large objects or parsing JSON during render.</li>
+            <li>Context values changing on every keystroke.</li>
+            <li>State placed too high, so typing re-renders the whole page.</li>
+            <li>Expensive charts re-initialising on every data identity change.</li>
+          </ul>
+          <pre><code data-lang="jsx">// Virtualise instead of rendering everything
+import { useVirtualizer } from '@tanstack/react-virtual';
+
+const rowVirtualizer = useVirtualizer({
+  count: rows.length,
+  getScrollElement: () =&gt; parentRef.current,
+  estimateSize: () =&gt; 36,
+  overscan: 8
+});</code></pre>
+
+          <h3 id="l5-perf-memory">3. Memory leaks</h3>
+          <p>A leak is a listener, timer or subscription that outlives the component and keeps its closure — and often a large data structure — alive.</p>
+          <pre><code data-lang="jsx">useEffect(() =&gt; {
+  const controller = new AbortController();
+  const id = setInterval(poll, 5000);
+  const observer = new ResizeObserver(measure);
+  observer.observe(nodeRef.current);
+
+  return () =&gt; {
+    controller.abort();
+    clearInterval(id);
+    observer.disconnect();
+  };
+}, []);</code></pre>
+          <p>In Chrome DevTools: take a heap snapshot, interact, take another, and compare retained objects. Detached DOM nodes that keep growing point at a missing cleanup.</p>
+
+          <h3 id="l5-perf-network">4. Network and bundle</h3>
+          <ul>
+            <li>Split by route; prefetch the likely next route on hover.</li>
+            <li>Compress and cache static assets with hashed filenames.</li>
+            <li>Inline critical CSS, defer the rest.</li>
+            <li>Audit the bundle with a visualiser; replace heavy dependencies.</li>
+            <li>Use <code>content-visibility</code> for long off-screen sections.</li>
+          </ul>
+
+          <h3 id="l5-perf-real">5. Real-world example</h3>
+          <p>An admin table with 20,000 rows moved from “render all and filter” to server pagination plus virtualised rows. The main-thread long tasks disappeared, and the bundle lost a chart library that was only used on one route.</p>
+
+          <h3 id="l5-perf-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Optimising without a measurement.</li>
+            <li>Memoising a component whose props are new objects every render.</li>
+            <li>Ignoring layout shift and input latency while chasing “fast renders”.</li>
+            <li>Leaving intervals running after unmount.</li>
+            <li>Adding a state library to fix a data-fetching problem.</li>
+          </ul>
+
+          <h3 id="l5-perf-best">7. Best practices</h3>
+          <ul>
+            <li>Set budgets in CI (bundle size, LCP, INP).</li>
+            <li>Keep the critical path server-rendered or static.</li>
+            <li>Virtualise lists past a few hundred rows.</li>
+            <li>Clean up every effect that touches the outside world.</li>
+            <li>Document known hot spots so future changes do not regress them.</li>
+          </ul>
+
+          <h3 id="l5-perf-interview">8. Interview questions</h3>
+          <p><strong>Q: How do you find a memory leak in React?</strong><br>A: Heap snapshots before and after repeated mount/unmount cycles, plus checking listeners, timers and subscriptions for cleanup.</p>
+          <p><strong>Q: When is memoisation the wrong first move?</strong><br>A: When the cost is data volume or DOM size; rendering less beats caching more.</p>
+          <p><strong>Q: What is INP and why does it matter?</strong><br>A: Interaction to Next Paint measures responsiveness. A fast first paint still feels broken if clicks take 400 ms to show feedback.</p>
+
+          <h3 id="l5-perf-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 35 minutes</span>
+            Profile a slow list in your own project. Record before/after metrics, virtualise or paginate it, fix one leak, and write a short note explaining which change produced the largest gain.
+          </div>
+          <p><strong>Expected output:</strong> a before/after table with render time and interaction latency, and a clear statement of the dominant cost.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l5-performance-architecture">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">1. What is the best first step for a slow page?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Measure with the Profiler and set a budget</button>
+                <button class="ac-option" data-opt="b">Wrap everything in memo</button>
+                <button class="ac-option" data-opt="c">Add a state library</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Measurement tells you which cost dominates.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. Which is a likely memory leak?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A useState value</button>
+                <button class="ac-option" data-opt="b">A memoised callback</button>
+                <button class="ac-option" data-opt="c">An interval without clearInterval in cleanup</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> The timer keeps the component closure alive.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Level 5 complete</span>
+          You can separate React from framework features and reason about modern rendering. Next: <a href="level-6-production.html">Level 6 — testing, debugging, accessibility and deployment</a>.
+        </div>
+
+        <footer class="ac-foot">
+          <span>React 19 Academy · Level 5</span>
+          <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="level-4-professional.html">Level 4</a></span>
+        </footer>
+      </main>
+
+      <aside class="ac-toc" data-ac-toc aria-label="On this lesson"></aside>
+    </div>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

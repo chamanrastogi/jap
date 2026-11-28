@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 4: Professional React — React 19 Academy</title>
+<meta name="description" content="Professional React 19: React Router v7 with guards, Redux Toolkit and Zustand, TanStack Query and API services, React Hook Form with Zod and TypeScript, folder architecture, env vars and security.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-level="4" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open lesson menu"><i class="bi bi-list"></i></button>
+<div class="ac-readbar" aria-hidden="true"><span></span></div>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Level 4 of 6</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Level 4 · Professional React</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <div class="ac-layout">
+      <main>
+
+        <section class="ac-hero">
+          <span class="ac-hero__eyebrow"><i class="bi bi-4-circle"></i> Level 4 · Advanced</span>
+          <h1>Professional React</h1>
+          <p>Applications, not demos. Routing and access control, global and server state, typed forms, a folder structure that survives growth, and the security rules every React developer must know.</p>
+          <div class="ac-hero__meta">
+            <span class="ac-chip ac-chip--acc"><i class="bi bi-clock"></i> 14–16 hours</span>
+            <span class="ac-chip">5 lessons</span>
+            <span class="ac-chip">Requires Level 3</span>
+            <span class="ac-chip">TypeScript recommended</span>
+          </div>
+        </section>
+
+        <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+          <span class="ac-callout__label">Level outcome</span>
+          <strong>You will be able to:</strong> build nested routes with guards, choose between Redux Toolkit and Zustand with reasons, cache server data with TanStack Query, validate typed forms with Zod, and organise a feature-based codebase with safe configuration.
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <article class="ac-lesson" id="l4-routing-auth" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 4 · Navigation &amp; access · Lesson 1</div>
+            <h2>React Router v7, nested routes &amp; auth guards</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 30 min</span>
+              <span class="ac-pill">Lesson 1 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l4-routing-auth"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l4-routing-auth"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l4-routing-setup">1. Router setup</h3>
+          <p>React Router is a library, not part of React. Routes map URLs to components; nested routes give you shared layouts and per-section guards.</p>
+          <pre><code data-lang="jsx">import { createBrowserRouter, RouterProvider } from 'react-router';
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: &lt;AppLayout /&gt;,
+    errorElement: &lt;RouteError /&gt;,
+    children: [
+      { index: true, element: &lt;Home /&gt; },
+      { path: 'pricing', element: &lt;Pricing /&gt; },
+      {
+        path: 'app',
+        element: &lt;RequireAuth&gt;&lt;AppLayout /&gt;&lt;/RequireAuth&gt;,
+        children: [
+          { index: true, element: &lt;Dashboard /&gt; },
+          { path: 'orders/:orderId', element: &lt;OrderDetail /&gt; }
+        ]
+      },
+      { path: '*', element: &lt;NotFound /&gt; }
+    ]
+  }
+]);
+
+createRoot(document.getElementById('root')).render(&lt;RouterProvider router={router} /&gt;);</code></pre>
+
+          <h3 id="l4-routing-nested">2. Layouts, outlets and params</h3>
+          <pre><code data-lang="jsx">import { Outlet, NavLink, useParams, useSearchParams } from 'react-router';
+
+function AppLayout() {
+  return (
+    &lt;&gt;
+      &lt;header&gt;
+        &lt;NavLink to="/app" end&gt;Dashboard&lt;/NavLink&gt;
+        &lt;NavLink to="/app/orders"&gt;Orders&lt;/NavLink&gt;
+      &lt;/header&gt;
+      &lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+function OrderDetail() {
+  const { orderId } = useParams();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') ?? 'summary';
+  return &lt;Tabs value={tab} onChange={(t) =&gt; setParams({ tab: t })}&gt;…&lt;/Tabs&gt;;
+}</code></pre>
+          <p><code>NavLink</code> adds an <code>active</code> class for styling and sets <code>aria-current</code>. Use <code>end</code> so the parent route does not stay active on child paths.</p>
+
+          <h3 id="l4-routing-guards">3. Auth guards that do not flash</h3>
+          <p>A guard protects a subtree. While the session is being restored you must render a loader, not the login page — otherwise users are bounced on every refresh.</p>
+          <pre><code data-lang="jsx">function RequireAuth({ children }) {
+  const { user, initialising } = useAuth();
+  const location = useLocation();
+
+  if (initialising) return &lt;FullPageSpinner /&gt;;
+  if (!user) return &lt;Navigate to="/login" replace state={{ from: location.pathname }} /&gt;;
+  return children;
+}
+
+function Login() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from ?? '/app';
+
+  async function onSubmit(values) {
+    await signIn(values);
+    navigate(from, { replace: true });
+  }
+  // ...
+}</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Security</span>
+            Route guards are UX, not security. Every protected API must authorise the request server-side. A user can call your endpoints directly.
+          </div>
+
+          <h3 id="l4-routing-data">4. Loaders and actions</h3>
+          <p>React Router v7 can fetch before rendering, so components receive data instead of managing loading state:</p>
+          <pre><code data-lang="jsx">export async function orderLoader({ params }) {
+  const order = await getOrder(params.orderId);
+  if (!order) throw new Response('Not found', { status: 404 });
+  return order;
+}
+
+{ path: 'orders/:orderId', element: &lt;OrderDetail /&gt;, loader: orderLoader }
+
+// in the component
+const order = useLoaderData();</code></pre>
+          <p>Loaders are a router feature. Next.js uses Server Components and <code>fetch</code> caching instead; do not mix the mental models.</p>
+
+          <h3 id="l4-routing-real">5. Real-world structure</h3>
+          <p>Public marketing routes render instantly. <code>/app/*</code> sits behind the guard and a shared shell. Each feature owns its routes file, and a single 404 plus a route-level error element handle the unhappy paths.</p>
+
+          <h3 id="l4-routing-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Using <code>window.location.href</code> instead of <code>navigate</code> — full reload, lost state.</li>
+            <li>Guards that render login before the session check finishes.</li>
+            <li>Missing <code>replace</code> when redirecting after login, trapping Back.</li>
+            <li>Storing auth tokens in a way that XSS can read, without discussing the trade-off.</li>
+            <li>No 404 or error element, so a bad URL shows a blank page.</li>
+          </ul>
+
+          <h3 id="l4-routing-best">7. Best practices</h3>
+          <ul>
+            <li>Keep route definitions in one place per feature.</li>
+            <li>Redirect unauthenticated users with the intended path in <code>state</code>.</li>
+            <li>Render a route skeleton that matches the final layout.</li>
+            <li>Add a <code>ScrollRestoration</code> for long pages.</li>
+            <li>Validate deep-link params before fetching.</li>
+          </ul>
+
+          <h3 id="l4-routing-interview">8. Interview questions</h3>
+          <p><strong>Q: Client-side guard vs server authorisation?</strong><br>A: The guard prevents rendering; the server enforces. Only the server is a security boundary.</p>
+          <p><strong>Q: Why nested routes?</strong><br>A: They share layout and error boundaries, keep URLs hierarchical, and let a parent guard protect every child.</p>
+          <p><strong>Q: Loader vs useEffect fetch?</strong><br>A: A loader starts before render, avoids a loading flash, and centralises error handling; an effect fetches after mount.</p>
+
+          <h3 id="l4-routing-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Create public, auth and admin route groups. Add a guard that waits for session restore, remember the intended URL, and add a 404 plus an error element that shows the status code.
+          </div>
+          <p><strong>Expected output:</strong> refreshing a deep protected URL shows a spinner then the page, never the login flash; unknown URLs show 404 inside the layout.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l4-routing-auth">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. What should a guard render while the session is restoring?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">The login page</button>
+                <button class="ac-option" data-opt="b">Nothing</button>
+                <button class="ac-option" data-opt="c">A loading state</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Rendering login early causes a redirect flash and loses the destination.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. Is a client route guard a security control?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">No — the server must authorise</button>
+                <button class="ac-option" data-opt="b">Yes, it blocks API access</button>
+                <button class="ac-option" data-opt="c">Only in production</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Guards only control what the browser renders.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 2 ================= -->
+        <article class="ac-lesson" id="l4-state-management" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 4 · Navigation &amp; access · Lesson 2</div>
+            <h2>Redux Toolkit, Zustand &amp; global state</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 2 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l4-state-management"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l4-state-management"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l4-state-kinds">1. Four kinds of state</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Kind</th><th>Example</th><th>Tool</th></tr></thead>
+              <tbody>
+                <tr><td>Local UI</td><td>Modal open, input text</td><td><code>useState</code></td></tr>
+                <tr><td>Shared UI</td><td>Theme, sidebar, cart badge</td><td>Context or Zustand</td></tr>
+                <tr><td>Server</td><td>Orders, users, profile</td><td>TanStack Query</td></tr>
+                <tr><td>URL</td><td>Filters, page, tab</td><td>Router search params</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Most “we need Redux” problems are server state or URL state. Choose the smallest tool that fits.</p>
+
+          <h3 id="l4-state-rtk">2. Redux Toolkit</h3>
+          <pre><code data-lang="js">// features/cart/cartSlice.js
+import { createSlice } from '@reduxjs/toolkit';
+
+const cartSlice = createSlice({
+  name: 'cart',
+  initialState: { items: [] },
+  reducers: {
+    addItem(state, action) {
+      const existing = state.items.find((i) =&gt; i.id === action.payload.id);
+      if (existing) existing.qty += 1;          // Immer makes this safe
+      else state.items.push({ ...action.payload, qty: 1 });
+    },
+    removeItem(state, action) {
+      state.items = state.items.filter((i) =&gt; i.id !== action.payload);
+    }
+  }
+});
+
+export const { addItem, removeItem } = cartSlice.actions;
+export const selectCount = (state) =&gt; state.cart.items.reduce((n, i) =&gt; n + i.qty, 0);
+export default cartSlice.reducer;</code></pre>
+          <pre><code data-lang="js">// app/store.js
+import { configureStore } from '@reduxjs/toolkit';
+import cart from '../features/cart/cartSlice';
+
+export const store = configureStore({ reducer: { cart } });</code></pre>
+          <p>RTK uses Immer, so reducers may “mutate” a draft safely. It also includes thunks, DevTools and sensible defaults. Use it when you need a single auditable store, time-travel debugging, or a large team convention.</p>
+
+          <h3 id="l4-state-zustand">3. Zustand</h3>
+          <pre><code data-lang="js">import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+export const useCart = create(persist((set, get) =&gt; ({
+  items: [],
+  add: (product) =&gt; set((s) =&gt; {
+    const existing = s.items.find((i) =&gt; i.id === product.id);
+    return {
+      items: existing
+        ? s.items.map((i) =&gt; i.id === product.id ? { ...i, qty: i.qty + 1 } : i)
+        : [...s.items, { ...product, qty: 1 }]
+    };
+  }),
+  total: () =&gt; get().items.reduce((n, i) =&gt; n + i.price * i.qty, 0)
+}), { name: 'cart' }));</code></pre>
+          <p>Zustand is a hook with a store. Selectors keep re-renders narrow and there is no provider. It suits small teams and focused stores.</p>
+          <div class="ac-callout ac-callout--best">
+            <span class="ac-callout__label">Selection matters</span>
+            <code>const items = useCart((s) =&gt; s.items)</code> re-renders when <code>items</code> changes. Selecting the whole store re-renders on every change.
+          </div>
+
+          <h3 id="l4-state-choose">4. Choosing</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Need</th><th>Redux Toolkit</th><th>Zustand</th></tr></thead>
+              <tbody>
+                <tr><td>Boilerplate</td><td>More, but structured</td><td>Minimal</td></tr>
+                <tr><td>DevTools / time travel</td><td>Excellent</td><td>Good with middleware</td></tr>
+                <tr><td>Large team conventions</td><td>Strong</td><td>You define them</td></tr>
+                <tr><td>Code splitting stores</td><td>Possible, more work</td><td>Natural</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="l4-state-real">5. Real-world example</h3>
+          <p>A shop keeps the cart in Zustand (persisted), server products in TanStack Query, filters in the URL, and modal state local. Nothing is duplicated, and each tool has one job.</p>
+
+          <h3 id="l4-state-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Putting server data in Redux and hand-writing cache invalidation.</li>
+            <li>Selecting the entire store and re-rendering everything.</li>
+            <li>Using context for high-frequency updates.</li>
+            <li>Storing derived totals instead of computing them.</li>
+            <li>One global store for a single screen.</li>
+          </ul>
+
+          <h3 id="l4-state-best">7. Best practices</h3>
+          <ul>
+            <li>Keep global state small: session, preferences, cart.</li>
+            <li>Colocate slices with features.</li>
+            <li>Select the narrowest slice you need.</li>
+            <li>Reset user-scoped stores on logout.</li>
+            <li>Persist only what must survive a refresh.</li>
+          </ul>
+
+          <h3 id="l4-state-interview">8. Interview questions</h3>
+          <p><strong>Q: When is Redux the wrong choice?</strong><br>A: When the “global” data is really server cache or local UI state.</p>
+          <p><strong>Q: How does Zustand avoid provider hell?</strong><br>A: The store lives outside React and components subscribe through a hook.</p>
+          <p><strong>Q: Why are selectors important?</strong><br>A: They limit subscriptions to the values a component actually uses.</p>
+
+          <h3 id="l4-state-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Implement a cart twice — once with RTK, once with Zustand — with add, remove, quantity and derived total. Write down which felt clearer and why.
+          </div>
+          <p><strong>Expected output:</strong> both versions behave identically; the comparison notes mention boilerplate, selector ergonomics and testability.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l4-state-management">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Where does a product list from the API belong?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Redux, always</button>
+                <button class="ac-option" data-opt="b">A server-state cache such as TanStack Query</button>
+                <button class="ac-option" data-opt="c">A ref</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Server data needs caching, revalidation and request deduplication.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. Why select a slice instead of the whole Zustand store?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Selectors are required by the API</button>
+                <button class="ac-option" data-opt="b">It reduces bundle size</button>
+                <button class="ac-option" data-opt="c">It limits re-renders to relevant changes</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Narrow subscriptions are the main performance lever.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 3 ================= -->
+        <article class="ac-lesson" id="l4-server-state" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 4 · Data, types &amp; architecture · Lesson 3</div>
+            <h2>TanStack Query, API services &amp; interceptors</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 3 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l4-server-state"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l4-server-state"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l4-server-query">1. Queries</h3>
+          <pre><code data-lang="jsx">import { useQuery } from '@tanstack/react-query';
+
+function useOrders(status) {
+  return useQuery({
+    queryKey: ['orders', { status }],
+    queryFn: ({ signal }) =&gt; listOrders({ status, signal }),
+    staleTime: 30_000,
+    retry: 1
+  });
+}
+
+function Orders({ status }) {
+  const { data, isPending, isError, error, refetch } = useOrders(status);
+  if (isPending) return &lt;Skeleton /&gt;;
+  if (isError) return &lt;ErrorBox message={error.message} onRetry={refetch} /&gt;;
+  return &lt;OrderTable rows={data} /&gt;;
+}</code></pre>
+          <p>The query key is the cache address. Include every input that changes the result. <code>staleTime</code> says how long data is fresh; <code>gcTime</code> how long unused data stays in memory.</p>
+
+          <h3 id="l4-server-mutations">2. Mutations and invalidation</h3>
+          <pre><code data-lang="jsx">const queryClient = useQueryClient();
+
+const createOrder = useMutation({
+  mutationFn: (draft) =&gt; api.post('/orders', draft),
+  onSuccess: (order) =&gt; {
+    queryClient.invalidateQueries({ queryKey: ['orders'] });
+    queryClient.setQueryData(['order', order.id], order);
+  }
+});
+
+// createOrder.mutate(draft)
+// createOrder.isPending, createOrder.isError</code></pre>
+          <p>Prefer invalidate over hand-patching lists. Optimistic updates are available (`onMutate` + rollback) but add complexity — use them for obvious instant actions such as “like” or “remove”.</p>
+
+          <h3 id="l4-server-service">3. A service layer with interceptors</h3>
+          <pre><code data-lang="js">const client = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+  timeout: 15000
+});
+
+client.interceptors.request.use((config) =&gt; {
+  const token = getAccessToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+let refreshing = null;
+client.interceptors.response.use(
+  (res) =&gt; res,
+  async (error) =&gt; {
+    const original = error.config;
+    if (error.response?.status === 401 &amp;&amp; !original._retry) {
+      original._retry = true;
+      refreshing = refreshing ?? refreshSession();
+      await refreshing;
+      refreshing = null;
+      return client(original);
+    }
+    return Promise.reject(error);
+  }
+);</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Infinite loop</span>
+            A refresh call that itself returns 401 must not enter the refresh branch. Exclude the refresh endpoint and cap retries.
+          </div>
+
+          <h3 id="l4-server-real">4. Real-world data flow</h3>
+          <p>Router renders the page, the page calls a query hook, the hook calls a typed service function, Axios adds auth and retries once, and the cache feeds every component that asks for the same key. One request, many consumers.</p>
+
+          <h3 id="l4-server-mistakes">5. Common mistakes</h3>
+          <ul>
+            <li>Query keys missing a filter, so two screens share wrong data.</li>
+            <li>Copying query data into local state and breaking updates.</li>
+            <li>Invalidating everything after each mutation.</li>
+            <li>No timeout, so a hung request keeps the spinner forever.</li>
+            <li>Storing secrets in the client bundle.</li>
+          </ul>
+
+          <h3 id="l4-server-best">6. Best practices</h3>
+          <ul>
+            <li>One query key factory per feature.</li>
+            <li>Keep <code>staleTime</code> realistic; default refetching is aggressive.</li>
+            <li>Show cached data while revalidating.</li>
+            <li>Centralise error normalisation in the service layer.</li>
+            <li>Use <code>AbortSignal</code> from the query function.</li>
+          </ul>
+
+          <h3 id="l4-server-interview">7. Interview questions</h3>
+          <p><strong>Q: TanStack Query vs Redux?</strong><br>A: Query owns server cache and request lifecycle. Redux owns client state. They compose rather than compete.</p>
+          <p><strong>Q: What does staleTime control?</strong><br>A: How long cached data is considered fresh. Fresh data is served without a network request.</p>
+          <p><strong>Q: How do you avoid duplicate requests?</strong><br>A: Share query keys; the library deduplicates concurrent fetches for the same key.</p>
+
+          <h3 id="l4-server-exercise">8. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Add queries for a list and a detail page, then a mutation that creates an item. Invalidate only the affected list and prefill the detail cache. Verify with the network panel that the list does not refetch on every navigation.
+          </div>
+          <p><strong>Expected output:</strong> one list request per stale window; after creating, the list refetches once and the new detail renders without a second request.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l4-server-state">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">1. What is the cache address in TanStack Query?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">The query key</button>
+                <button class="ac-option" data-opt="b">The component name</button>
+                <button class="ac-option" data-opt="c">The URL pathname</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Keys must include every input that changes the result.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. After a successful mutation, what is the safest default?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Reload the whole page</button>
+                <button class="ac-option" data-opt="b">Copy the response into local state</button>
+                <button class="ac-option" data-opt="c">Invalidate the affected queries</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Invalidation keeps one source of truth.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 4 ================= -->
+        <article class="ac-lesson" id="l4-forms-ts" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 4 · Data, types &amp; architecture · Lesson 4</div>
+            <h2>React Hook Form, Zod &amp; TypeScript generics</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 30 min</span>
+              <span class="ac-pill">Lesson 4 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l4-forms-ts"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l4-forms-ts"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l4-forms-rhf">1. React Hook Form in practice</h3>
+          <p>RHF keeps field state in refs and re-renders only what changes. For a large form that is a measurable win over a controlled field per input.</p>
+          <pre><code data-lang="tsx">import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.string().email('Enter a valid email'),
+  password: z.string().min(12, 'Use at least 12 characters'),
+  role: z.enum(['user', 'admin'])
+});
+
+type FormValues = z.infer&lt;typeof schema&gt;;
+
+export function InviteForm({ onInvite }: { onInvite: (v: FormValues) =&gt; Promise&lt;void&gt; }) {
+  const { register, handleSubmit, formState: { errors, isSubmitting } } =
+    useForm&lt;FormValues&gt;({ resolver: zodResolver(schema), defaultValues: { role: 'user' } });
+
+  return (
+    &lt;form onSubmit={handleSubmit(onInvite)} noValidate&gt;
+      &lt;label htmlFor="email"&gt;Email&lt;/label&gt;
+      &lt;input id="email" type="email" {...register('email')} aria-invalid={!!errors.email} /&gt;
+      {errors.email &amp;&amp; &lt;p role="alert"&gt;{errors.email.message}&lt;/p&gt;}
+
+      &lt;label htmlFor="role"&gt;Role&lt;/label&gt;
+      &lt;select id="role" {...register('role')}&gt;
+        &lt;option value="user"&gt;User&lt;/option&gt;
+        &lt;option value="admin"&gt;Admin&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;button type="submit" disabled={isSubmitting}&gt;Send invite&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+          <h3 id="l4-forms-zod">2. One schema, two guarantees</h3>
+          <p><code>z.infer</code> derives the TypeScript type from the schema, so validation and types cannot drift. Share the same schema with the server when it is also TypeScript.</p>
+          <pre><code data-lang="ts">export const orderSchema = z.object({
+  customer: z.string().min(2),
+  lines: z.array(z.object({
+    sku: z.string(),
+    qty: z.number().int().positive()
+  })).min(1, 'Add at least one line')
+});
+
+export type Order = z.infer&lt;typeof orderSchema&gt;;
+export const parseOrder = (input: unknown) =&gt; orderSchema.parse(input);</code></pre>
+
+          <h3 id="l4-forms-generics">3. Generics for reusable components</h3>
+          <pre><code data-lang="tsx">type Option&lt;T&gt; = { value: T; label: string };
+
+type SelectProps&lt;T&gt; = {
+  options: Option&lt;T&gt;[];
+  value: T | null;
+  onChange: (value: T) =&gt; void;
+  getKey?: (value: T) =&gt; string;
+};
+
+export function Select&lt;T&gt;({ options, value, onChange, getKey = String }: SelectProps&lt;T&gt;) {
+  return (
+    &lt;select
+      value={value === null ? '' : getKey(value)}
+      onChange={(e) =&gt; {
+        const next = options.find((o) =&gt; getKey(o.value) === e.target.value);
+        if (next) onChange(next.value);
+      }}
+    &gt;
+      {options.map((o) =&gt; &lt;option key={getKey(o.value)} value={getKey(o.value)}&gt;{o.label}&lt;/option&gt;)}
+    &lt;/select&gt;
+  );
+}</code></pre>
+          <p>Generic components keep a single implementation while preserving exact prop types. Define the type parameter once and let inference do the work.</p>
+
+          <h3 id="l4-forms-errors">4. Server errors and field focus</h3>
+          <pre><code data-lang="tsx">const submit = handleSubmit(async (values) =&gt; {
+  try {
+    await onInvite(values);
+  } catch (err) {
+    if (isFieldError(err)) setError(err.field, { message: err.message }, { shouldFocus: true });
+    else setFormError('Could not send the invite. Try again.');
+  }
+});</code></pre>
+
+          <h3 id="l4-forms-real">5. Real-world example</h3>
+          <p>A checkout form with 18 fields uses RHF, a Zod schema per step, and a server error mapper. Only the invalid field re-renders; the submit button reflects <code>isSubmitting</code>.</p>
+
+          <h3 id="l4-forms-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Duplicating a TypeScript type and a schema by hand.</li>
+            <li>Using <code>any</code> for form values.</li>
+            <li>Forgetting <code>defaultValues</code> and getting uncontrolled warnings.</li>
+            <li>Validating only in the schema and not on the server.</li>
+            <li>Not focusing or announcing the first error.</li>
+          </ul>
+
+          <h3 id="l4-forms-best">7. Best practices</h3>
+          <ul>
+            <li>Derive types from schemas with <code>z.infer</code>.</li>
+            <li>Keep schemas in the feature folder and share with the server when possible.</li>
+            <li>Map server field errors into RHF with <code>setError</code>.</li>
+            <li>Show messages inline and in an <code>aria-live</code> summary.</li>
+            <li>Test the schema separately from the component.</li>
+          </ul>
+
+          <h3 id="l4-forms-interview">8. Interview questions</h3>
+          <p><strong>Q: Why use RHF instead of controlled inputs?</strong><br>A: Fewer re-renders on large forms and less boilerplate, with validation still declarative.</p>
+          <p><strong>Q: How do you keep types and validation in sync?</strong><br>A: Define the schema once and infer the type.</p>
+          <p><strong>Q: Where should validation live?</strong><br>A: Client-side for UX, server-side for trust. Share the schema where the stack allows.</p>
+
+          <h3 id="l4-forms-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 35 minutes</span>
+            Build a three-step signup with RHF and Zod: account, company, review. Persist draft values, validate each step, and map a simulated server error to the email field.
+          </div>
+          <p><strong>Expected output:</strong> Next is blocked on invalid steps, the review step shows typed values, and the simulated server rejection focuses the email field with its message.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l4-forms-ts">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. How do you derive a TS type from a Zod schema?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">z.typeOf(schema)</button>
+                <button class="ac-option" data-opt="b">z.infer&lt;typeof schema&gt;</button>
+                <button class="ac-option" data-opt="c">schema.toType()</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> One definition, no drift.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. What does React Hook Form optimise?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Re-renders by keeping field state in refs</button>
+                <button class="ac-option" data-opt="b">Bundle size only</button>
+                <button class="ac-option" data-opt="c">Server validation</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> The schema still handles validation rules.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 5 ================= -->
+        <article class="ac-lesson" id="l4-architecture-security" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 4 · Data, types &amp; architecture · Lesson 5</div>
+            <h2>Folder architecture, env vars &amp; security</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--advanced">Advanced</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 24 min</span>
+              <span class="ac-pill">Lesson 5 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l4-architecture-security"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l4-architecture-security"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l4-arch-feature">1. Feature-first folders</h3>
+          <pre><code data-lang="text">src/
+  app/            # providers, router, store, global styles
+  assets/
+  components/     # truly shared UI (Button, Modal, Table)
+  features/
+    orders/
+      api.ts        # queries + mutations
+      components/   # OrderTable, OrderFilters
+      hooks/        # useOrders, useOrderFilters
+      schema.ts     # zod schemas + types
+      routes.tsx    # route definitions
+      index.ts      # public surface
+  lib/            # http client, formatting, storage
+  routes/         # top-level route tree
+  test/           # setup, factories</code></pre>
+          <p>Rules that keep it maintainable: features may import from <code>lib</code> and <code>components</code>, never from another feature's internals; shared code moves up only after a second real use.</p>
+
+          <h3 id="l4-arch-env">2. Environment variables</h3>
+          <pre><code data-lang="bash"># .env.local (never committed)
+VITE_API_URL=https://api.example.com
+VITE_ANALYTICS_KEY=public-write-only-key
+# NOT safe: VITE_STRIPE_SECRET=sk_live_...</code></pre>
+          <p>Vite only exposes variables prefixed with <code>VITE_</code>, and they are embedded in the bundle in plain text. Anything secret must stay on the server or behind a serverless function.</p>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Leak check</span>
+            Search the built <code>dist/</code> folder for <code>sk_</code>, <code>secret</code> and tokens before every release. “It was only in an env var” is not protection.
+          </div>
+
+          <h3 id="l4-arch-security">3. Security rules for React apps</h3>
+          <ul>
+            <li><strong>XSS:</strong> React escapes interpolated text. <code>dangerouslySetInnerHTML</code> bypasses that — sanitise with DOMPurify and prefer Markdown rendering that produces React elements.</li>
+            <li><strong>URLs:</strong> validate <code>href</code> values; reject <code>javascript:</code> schemes. Add <code>rel="noopener noreferrer"</code> to external links.</li>
+            <li><strong>Tokens:</strong> <code>localStorage</code> is readable by any injected script. Prefer httpOnly, secure, SameSite cookies for sessions; if you must use bearer tokens in memory, accept the trade-off explicitly.</li>
+            <li><strong>Authorisation:</strong> hide UI for convenience, enforce on the server for real.</li>
+            <li><strong>Dependencies:</strong> run <code>npm audit</code>, pin lockfiles, review postinstall scripts.</li>
+            <li><strong>Secrets:</strong> no API keys in client code, ever.</li>
+          </ul>
+          <pre><code data-lang="jsx">// Sanitise before injecting HTML
+import DOMPurify from 'dompurify';
+
+function Article({ html }) {
+  return &lt;div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} /&gt;;
+}
+
+// Reject unsafe link schemes
+function SafeLink({ href, children }) {
+  const safe = /^(https?:|mailto:|\/)/i.test(href);
+  if (!safe) return &lt;span&gt;{children}&lt;/span&gt;;
+  const external = /^https?:/i.test(href);
+  return &lt;a href={href} rel={external ? 'noopener noreferrer' : undefined}&gt;{children}&lt;/a&gt;;
+}</code></pre>
+
+          <h3 id="l4-arch-real">4. Real-world review checklist</h3>
+          <ol class="ac-steps">
+            <li>Can every module name its owner feature?</li>
+            <li>Is there exactly one HTTP client with auth and error handling?</li>
+            <li>Are server types validated at the boundary?</li>
+            <li>Do env vars contain only public values?</li>
+            <li>Is authorisation enforced by the API, not just the UI?</li>
+            <li>Does the build fail on a missing required env var?</li>
+          </ol>
+
+          <h3 id="l4-arch-mistakes">5. Common mistakes</h3>
+          <ul>
+            <li>A <code>utils/</code> folder that becomes a junk drawer.</li>
+            <li>Deep relative imports (<code>../../../</code>) everywhere.</li>
+            <li>Committing <code>.env</code> files.</li>
+            <li>Rendering user HTML without sanitising.</li>
+            <li>Assuming a hidden button is an access control.</li>
+          </ul>
+
+          <h3 id="l4-arch-best">6. Best practices</h3>
+          <ul>
+            <li>One public <code>index.ts</code> per feature.</li>
+            <li>Add path aliases (<code>@/features/orders</code>) in the build config.</li>
+            <li>Fail fast when required configuration is missing.</li>
+            <li>Write an ADR for structural decisions that will outlive the sprint.</li>
+            <li>Run a dependency and secret scan in CI.</li>
+          </ul>
+
+          <h3 id="l4-arch-interview">7. Interview questions</h3>
+          <p><strong>Q: Why feature folders over type folders?</strong><br>A: Everything needed to change a feature sits together, so changes stay local and ownership is obvious.</p>
+          <p><strong>Q: Are client env vars secret?</strong><br>A: No. They are bundled and readable by anyone. Only the server can hold secrets.</p>
+          <p><strong>Q: Does React prevent XSS?</strong><br>A: It escapes text by default, but <code>dangerouslySetInnerHTML</code>, unsafe URLs and third-party scripts can reintroduce it.</p>
+
+          <h3 id="l4-arch-exercise">8. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 25 minutes</span>
+            Restructure a flat <code>src/components</code> project into features. Add a typed HTTP client, a required-env check at boot, and sanitise one HTML-rendering component.
+          </div>
+          <p><strong>Expected output:</strong> no cross-feature internal imports, a clear boot error when <code>VITE_API_URL</code> is missing, and the article renders sanitised HTML.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l4-architecture-security">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. Which value is safe to expose through VITE_ variables?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A database password</button>
+                <button class="ac-option" data-opt="b">A payment secret key</button>
+                <button class="ac-option" data-opt="c">The public API base URL</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Everything prefixed with VITE_ ships to the browser.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. Is hiding a button sufficient authorisation?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">No — the API must enforce it</button>
+                <button class="ac-option" data-opt="b">Yes, if the route is guarded</button>
+                <button class="ac-option" data-opt="c">Yes, in production builds</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Clients can call endpoints directly.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Level 4 complete</span>
+          You can now ship a real application with routes, access control, cached data and typed forms. Next: <a href="level-5-expert.html">Level 5 — React 19 Actions, Server Components and expert performance</a>.
+        </div>
+
+        <footer class="ac-foot">
+          <span>React 19 Academy · Level 4</span>
+          <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="level-3-advanced.html">Level 3</a></span>
+        </footer>
+      </main>
+
+      <aside class="ac-toc" data-ac-toc aria-label="On this lesson"></aside>
+    </div>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

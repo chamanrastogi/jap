@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 6: Testing, Deployment &amp; Production — React 19 Academy</title>
+<meta name="description" content="React 19 production skills: Vitest and React Testing Library, integration tests and Playwright, DevTools and production monitoring, accessibility, SEO, builds and CI/CD deployment.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-level="6" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open lesson menu"><i class="bi bi-list"></i></button>
+<div class="ac-readbar" aria-hidden="true"><span></span></div>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Level 6 of 6</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Level 6 · Testing, Deployment &amp; Production</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <div class="ac-layout">
+      <main>
+
+        <section class="ac-hero">
+          <span class="ac-hero__eyebrow"><i class="bi bi-6-circle"></i> Level 6 · Expert</span>
+          <h1>Testing, Deployment &amp; Production</h1>
+          <p>The last mile is the part users judge. Test behaviour instead of implementation, debug what production actually throws, and ship with accessibility, performance and CI in place.</p>
+          <div class="ac-hero__meta">
+            <span class="ac-chip ac-chip--acc"><i class="bi bi-clock"></i> 10–12 hours</span>
+            <span class="ac-chip">4 lessons</span>
+            <span class="ac-chip">Requires Level 5</span>
+            <span class="ac-chip">Node 20+</span>
+          </div>
+        </section>
+
+        <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+          <span class="ac-callout__label">Level outcome</span>
+          <strong>You will be able to:</strong> test components and hooks with Vitest and Testing Library, write a Playwright journey, diagnose errors from monitoring data, meet the accessibility basics, configure SEO and deploy through CI with confidence.
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <article class="ac-lesson" id="l6-testing-unit" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 6 · Quality · Lesson 1</div>
+            <h2>Vitest &amp; React Testing Library</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 28 min</span>
+              <span class="ac-pill">Lesson 1 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l6-testing-unit"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l6-testing-unit"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l6-unit-setup">1. Setup</h3>
+          <pre><code data-lang="bash">npm i -D vitest @testing-library/react @testing-library/user-event @testing-library/jest-dom jsdom</code></pre>
+          <pre><code data-lang="js">// vitest.config.js
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/test/setup.js'
+  }
+});</code></pre>
+
+          <h3 id="l6-unit-behaviour">2. Test behaviour, not implementation</h3>
+          <pre><code data-lang="jsx">import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, vi } from 'vitest';
+import { InviteForm } from './InviteForm';
+
+it('shows an error for an invalid email and does not submit', async () =&gt; {
+  const user = userEvent.setup();
+  const onInvite = vi.fn();
+
+  render(&lt;InviteForm onInvite={onInvite} /&gt;);
+
+  await user.type(screen.getByLabelText(/email/i), 'not-an-email');
+  await user.click(screen.getByRole('button', { name: /send invite/i }));
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(/valid email/i);
+  expect(onInvite).not.toHaveBeenCalled();
+});</code></pre>
+          <p>Queries go through roles, labels and text — the same things a user perceives. Avoid <code>container.querySelector('.btn')</code>: it couples the test to styling and breaks on refactor.</p>
+
+          <h3 id="l6-unit-async">3. Async rules</h3>
+          <ul>
+            <li>Use <code>findBy*</code> for elements that appear after an await.</li>
+            <li>Use <code>waitFor</code> only when there is no better query.</li>
+            <li>Never use fixed <code>sleep</code>; use fake timers when you control time.</li>
+            <li>Wrap state updates that happen outside events in <code>act</code> only when Testing Library cannot.</li>
+          </ul>
+          <pre><code data-lang="jsx">it('loads orders and renders a row', async () =&gt; {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () =&gt; [{ id: 1, reference: 'A-1' }]
+  }));
+
+  render(&lt;Orders /&gt;);
+  expect(screen.getByText(/loading/i)).toBeInTheDocument();
+  expect(await screen.findByText('A-1')).toBeInTheDocument();
+});</code></pre>
+
+          <h3 id="l6-unit-hooks">4. Testing hooks and reducers</h3>
+          <pre><code data-lang="jsx">import { renderHook, act } from '@testing-library/react';
+import { useCounter } from './useCounter';
+
+it('increments by the step', () =&gt; {
+  const { result } = renderHook(() =&gt; useCounter(10));
+  act(() =&gt; result.current.increment());
+  expect(result.current.count).toBe(11);
+});
+
+it('moves an item between columns', () =&gt; {
+  const next = boardReducer(state, { type: 'move', id: 'a', to: 'done' });
+  expect(next.columns.done).toContain('a');
+  expect(next.columns.todo).not.toContain('a');
+});</code></pre>
+          <p>Reducers are pure, so they need no renderer at all — the cheapest and fastest tests you can write.</p>
+
+          <h3 id="l6-unit-real">5. What to test</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Layer</th><th>Test</th><th>Tools</th></tr></thead>
+              <tbody>
+                <tr><td>Pure functions, reducers, schemas</td><td>Many, fast</td><td>Vitest</td></tr>
+                <tr><td>Components and hooks</td><td>Behaviour and edge states</td><td>RTL + user-event</td></tr>
+                <tr><td>Pages with routing and data</td><td>A few realistic journeys</td><td>RTL + MSW</td></tr>
+                <tr><td>Critical flows</td><td>One or two per journey</td><td>Playwright</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="l6-unit-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Testing internal state instead of visible output.</li>
+            <li>Snapshotting whole pages — noisy and ignored.</li>
+            <li>Mocking everything, so the test proves nothing.</li>
+            <li>Using <code>getByTestId</code> when a role or label exists.</li>
+            <li>Tests that pass alone and fail together because state leaks.</li>
+          </ul>
+
+          <h3 id="l6-unit-best">7. Best practices</h3>
+          <ul>
+            <li>One behaviour per test, named as a sentence.</li>
+            <li>Render the smallest component that owns the behaviour.</li>
+            <li>Prefer MSW over ad-hoc fetch mocks.</li>
+            <li>Clean up mocks and timers in <code>afterEach</code>.</li>
+            <li>Run the suite in CI on every pull request.</li>
+          </ul>
+
+          <h3 id="l6-unit-interview">8. Interview questions</h3>
+          <p><strong>Q: Why React Testing Library instead of Enzyme?</strong><br>A: It tests from the user's perspective and works with modern React; Enzyme relied on internals that no longer exist.</p>
+          <p><strong>Q: How do you test a component that fetches?</strong><br>A: Mock the network (MSW), assert the loading state, then await the rendered result.</p>
+          <p><strong>Q: What is a flaky test usually caused by?</strong><br>A: Timing assumptions and shared state — not by React itself.</p>
+
+          <h3 id="l6-unit-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Write tests for a todo list: adding, toggling, deleting, empty state and a failed request. Include one reducer test and one hook test.
+          </div>
+          <p><strong>Expected output:</strong> six focused tests that fail if the behaviour regresses and pass without network access.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l6-testing-unit">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which query is preferred?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">container.querySelector('.save')</button>
+                <button class="ac-option" data-opt="b">screen.getByRole('button', { name: /save/i })</button>
+                <button class="ac-option" data-opt="c">getByTestId('save')</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Role and name reflect what users interact with.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. How do you assert content that appears after a request?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">await screen.findByText(...)</button>
+                <button class="ac-option" data-opt="b">screen.getByText(...)</button>
+                <button class="ac-option" data-opt="c">A fixed 3-second sleep</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> <code>findBy</code> waits without arbitrary timeouts.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 2 ================= -->
+        <article class="ac-lesson" id="l6-testing-e2e" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 6 · Quality · Lesson 2</div>
+            <h2>Integration tests &amp; Playwright</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 2 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l6-testing-e2e"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l6-testing-e2e"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l6-e2e-when">1. What an end-to-end test is for</h3>
+          <p>E2E proves that routing, auth, API and UI work together in a real browser. Keep the number small: sign in, complete the core task, see the result. Everything else belongs lower in the pyramid.</p>
+          <pre><code data-lang="bash">npm i -D @playwright/test
+npx playwright install --with-deps</code></pre>
+          <pre><code data-lang="js">// playwright.config.js
+export default {
+  testDir: './e2e',
+  use: { baseURL: 'http://localhost:5173', trace: 'on-first-retry' },
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:5173',
+    reuseExistingServer: !process.env.CI
+  }
+};</code></pre>
+
+          <h3 id="l6-e2e-test">2. A real journey</h3>
+          <pre><code data-lang="js">import { test, expect } from '@playwright/test';
+
+test('user can create an order', async ({ page }) =&gt; {
+  await page.goto('/login');
+  await page.getByLabel('Email').fill('buyer@example.com');
+  await page.getByLabel('Password').fill('correct-horse-battery');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+
+  await expect(page).toHaveURL(/\/app/);
+
+  await page.getByRole('link', { name: 'Orders' }).click();
+  await page.getByRole('button', { name: 'New order' }).click();
+  await page.getByLabel('Reference').fill('PO-1042');
+  await page.getByRole('button', { name: 'Create' }).click();
+
+  await expect(page.getByRole('row', { name: /PO-1042/ })).toBeVisible();
+});</code></pre>
+          <div class="ac-callout ac-callout--best">
+            <span class="ac-callout__label">Selectors</span>
+            Prefer role and label locators. Add <code>data-testid</code> only for elements with no accessible identity, such as a canvas or a drag handle.
+          </div>
+
+          <h3 id="l6-e2e-setup">3. Deterministic test data</h3>
+          <pre><code data-lang="js">test.beforeEach(async ({ request }) =&gt; {
+  await request.post('/api/test/reset');            // guarded test-only endpoint
+  await request.post('/api/test/seed', { data: seedOrders });
+});</code></pre>
+          <p>Never depend on data another test created. Reset through an API or a dedicated database per worker. Auth can be stored once with <code>storageState</code> so tests skip the login UI.</p>
+
+          <h3 id="l6-e2e-integration">4. Integration tests without a browser</h3>
+          <p>Render a page with its real router, real form logic and MSW-backed network. You get most of the confidence of E2E at unit-test speed.</p>
+          <pre><code data-lang="jsx">render(
+  &lt;QueryClientProvider client={testClient}&gt;
+    &lt;MemoryRouter initialEntries={['/orders']}&gt;
+      &lt;AppRoutes /&gt;
+    &lt;/MemoryRouter&gt;
+  &lt;/QueryClientProvider&gt;
+);</code></pre>
+
+          <h3 id="l6-e2e-real">5. Real-world CI</h3>
+          <p>Run unit and integration tests on every push. Run Playwright on pull requests against a preview deployment, with traces uploaded on failure. Keep the suite under ten minutes; if it grows past that, shard it.</p>
+
+          <h3 id="l6-e2e-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Testing every small component through the browser.</li>
+            <li>Fixed waits instead of web-first assertions.</li>
+            <li>Sharing seeded data across tests, creating order dependence.</li>
+            <li>No trace or screenshot on failure, so debugging is guesswork.</li>
+            <li>Ignoring flakiness — it destroys trust in the suite.</li>
+          </ul>
+
+          <h3 id="l6-e2e-best">7. Best practices</h3>
+          <ul>
+            <li>One test, one journey, one assertion theme.</li>
+            <li>Use <code>expect(locator)</code> auto-waiting assertions.</li>
+            <li>Seed through APIs, not the UI.</li>
+            <li>Run in the same browser versions your users have.</li>
+            <li>Quarantine flaky tests immediately; fix or delete them.</li>
+          </ul>
+
+          <h3 id="l6-e2e-interview">8. Interview questions</h3>
+          <p><strong>Q: Why not test everything end-to-end?</strong><br>A: Cost, speed and flakiness. E2E is slow and brittle; the pyramid keeps most coverage fast.</p>
+          <p><strong>Q: How do you make E2E tests reliable?</strong><br>A: Deterministic data, accessible selectors, auto-waiting assertions and isolated environments.</p>
+          <p><strong>Q: What do you do with a flaky test?</strong><br>A: Treat it as a bug: capture a trace, find the race, fix the cause. Do not retry blindly.</p>
+
+          <h3 id="l6-e2e-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Write one Playwright journey for your app's core task plus one integration test with a memory router. Add a trace-on-failure config and run both in CI mode.
+          </div>
+          <p><strong>Expected output:</strong> both pass from a clean database, and a deliberately broken selector produces a trace you can open.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l6-testing-e2e">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. Which locator should you try first in Playwright?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">CSS class</button>
+                <button class="ac-option" data-opt="b">XPath</button>
+                <button class="ac-option" data-opt="c">Role or label</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> It mirrors user perception and survives refactors.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. How should test data be prepared?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Reset and seed through an API per test</button>
+                <button class="ac-option" data-opt="b">Reuse whatever the previous test created</button>
+                <button class="ac-option" data-opt="c">Click through the UI to create it</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Deterministic setup removes order dependence.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 3 ================= -->
+        <article class="ac-lesson" id="l6-debug-monitor" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 6 · Quality · Lesson 3</div>
+            <h2>DevTools, monitoring &amp; production debugging</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 24 min</span>
+              <span class="ac-pill">Lesson 3 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l6-debug-monitor"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l6-debug-monitor"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l6-debug-devtools">1. React DevTools first</h3>
+          <ul>
+            <li><strong>Components:</strong> inspect props, state, context and the owner chain.</li>
+            <li><strong>Profiler:</strong> record interactions, read commit durations and “why did this render”.</li>
+            <li><strong>Highlight updates:</strong> see exactly which nodes re-render while you type.</li>
+          </ul>
+          <p>Reproduce with the smallest interaction possible, then inspect from the leaf upward. Most “React is slow” reports end at a parent that re-renders everything because state sits too high.</p>
+
+          <h3 id="l6-debug-errors">2. Reading a production error</h3>
+          <pre><code data-lang="text">TypeError: Cannot read properties of undefined (reading 'name')
+    at OrderRow (OrderRow.jsx:14:22)
+    at OrderTable (OrderTable.jsx:31:18)</code></pre>
+          <p>Ask three questions: which data shape is undefined, what made it undefined now, and why did no test catch it. Then add the guard, the type, and the test.</p>
+          <pre><code data-lang="jsx">// Defensive rendering for external data
+function OrderRow({ order }) {
+  if (!order) return &lt;tr&gt;&lt;td colSpan={4}&gt;Order unavailable.&lt;/td&gt;&lt;/tr&gt;;
+  return &lt;tr&gt;&lt;td&gt;{order.customer?.name ?? 'Unknown'}&lt;/td&gt;&lt;/tr&gt;;
+}</code></pre>
+
+          <h3 id="l6-debug-monitoring">3. Monitoring that answers questions</h3>
+          <pre><code data-lang="jsx">// app-level boundary reporting
+componentDidCatch(error, info) {
+  report({
+    message: error.message,
+    stack: error.stack,
+    componentStack: info.componentStack,
+    route: location.pathname,
+    release: import.meta.env.VITE_RELEASE
+  });
+}</code></pre>
+          <pre><code data-lang="js">window.addEventListener('unhandledrejection', (event) =&gt; {
+  report({ message: String(event.reason), route: location.pathname });
+});</code></pre>
+          <p>Track releases, source maps uploaded privately, and one alert per symptom — not per occurrence. A dashboard nobody reads is not monitoring.</p>
+
+          <h3 id="l6-debug-real">4. A debugging story</h3>
+          <p>Checkout failed only for returning users. DevTools showed a stale cart id; the query key did not include the user id, so the cache served the previous user's cart. Fix: include the user in the key, clear caches on logout, and add a test that switches users.</p>
+
+          <h3 id="l6-debug-mistakes">5. Common mistakes</h3>
+          <ul>
+            <li>Only <code>console.log</code>, never the Profiler.</li>
+            <li>Minified stacks with no source maps in the error tool.</li>
+            <li>Reporting every error without release or route context.</li>
+            <li>Hiding errors behind a generic toast and losing the cause.</li>
+            <li>Fixing the symptom without adding a regression test.</li>
+          </ul>
+
+          <h3 id="l6-debug-best">6. Best practices</h3>
+          <ul>
+            <li>Add an error boundary at the route level and report from it.</li>
+            <li>Include release, route and user tier in every report.</li>
+            <li>Upload source maps privately to the error service.</li>
+            <li>Use feature flags to contain risky releases.</li>
+            <li>Turn every production bug into a test.</li>
+          </ul>
+
+          <h3 id="l6-debug-interview">7. Interview questions</h3>
+          <p><strong>Q: How do you debug “it works locally”?</strong><br>A: Compare environment configuration, cached data, auth state and release version. Reproduce with production-like data.</p>
+          <p><strong>Q: What belongs in an error report?</strong><br>A: Message, stack, component stack, route, release, and enough context to reproduce — never secrets or full personal data.</p>
+          <p><strong>Q: When is a boundary not enough?</strong><br>A: For async errors and event handlers; those need explicit reporting.</p>
+
+          <h3 id="l6-debug-exercise">8. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 20 minutes</span>
+            Add a route-level error boundary with a retry, report the component stack, and simulate a failure with a feature flag. Then fix the root cause and add a test.
+          </div>
+          <p><strong>Expected output:</strong> the fallback renders only for the broken route, the report includes route and release, and the regression test fails on the old code.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l6-debug-monitor">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which tool shows why a component re-rendered?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">The network panel</button>
+                <button class="ac-option" data-opt="b">React DevTools Profiler</button>
+                <button class="ac-option" data-opt="c">The CSS inspector</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> It records commits and render causes.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. What makes an error report actionable?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A screenshot of the console</button>
+                <button class="ac-option" data-opt="b">Only the error message</button>
+                <button class="ac-option" data-opt="c">Stack, component stack, route and release</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Context lets you reproduce and correlate with a deploy.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 4 ================= -->
+        <article class="ac-lesson" id="l6-a11y-seo-deploy" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 6 · Ship it · Lesson 4</div>
+            <h2>Accessibility, SEO, builds &amp; CI/CD</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--expert">Expert</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 30 min</span>
+              <span class="ac-pill">Lesson 4 of 4</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l6-a11y-seo-deploy"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l6-a11y-seo-deploy"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l6-a11y-basics">1. Accessibility that costs almost nothing</h3>
+          <ul>
+            <li>Use semantic elements: <code>button</code> for actions, <code>a</code> for navigation, <code>form</code> for submits.</li>
+            <li>Label every input with a real <code>&lt;label htmlFor&gt;</code>.</li>
+            <li>Keep a visible focus style — never <code>outline: none</code> without a replacement.</li>
+            <li>Maintain logical heading order and one <code>h1</code> per page.</li>
+            <li>Ensure 4.5:1 text contrast (3:1 for large text).</li>
+            <li>Announce async results with <code>aria-live</code> or <code>role="status"</code>.</li>
+          </ul>
+          <pre><code data-lang="jsx">function SaveButton({ pending }) {
+  return (
+    &lt;button type="submit" disabled={pending} aria-busy={pending}&gt;
+      {pending ? 'Saving…' : 'Save changes'}
+    &lt;/button&gt;
+  );
+}
+// a status region elsewhere:
+&lt;p role="status" className="sr-only"&gt;{pending ? 'Saving changes' : 'Saved'}&lt;/p&gt;</code></pre>
+
+          <h3 id="l6-a11y-test">2. Automated checks</h3>
+          <pre><code data-lang="js">// vitest + jest-axe
+import { axe } from 'jest-axe';
+
+it('has no obvious accessibility violations', async () =&gt; {
+  const { container } = render(&lt;InviteForm onInvite={vi.fn()} /&gt;);
+  expect(await axe(container)).toHaveNoViolations();
+});</code></pre>
+          <p>Automation catches roughly a third of issues. Also test keyboard-only: Tab order, Enter/Space activation, Escape to close, focus return after dialogs.</p>
+
+          <h3 id="l6-seo-meta">3. SEO for a client-rendered app</h3>
+          <pre><code data-lang="html">&lt;title&gt;Orders — Acme&lt;/title&gt;
+&lt;meta name="description" content="Track and manage every order in one place."&gt;
+&lt;link rel="canonical" href="https://acme.example/orders"&gt;
+&lt;meta property="og:title" content="Orders — Acme"&gt;
+&lt;meta property="og:image" content="https://acme.example/og/orders.png"&gt;</code></pre>
+          <p>A plain SPA serves one HTML shell. Crawlers that execute JavaScript can index it, but link previews and many bots read only the initial HTML. If search and sharing matter, use SSG/SSR through a framework and generate per-route tags.</p>
+          <pre><code data-lang="jsx">// React 19 hoists metadata rendered anywhere in the tree
+function OrderPage({ order }) {
+  return (
+    &lt;&gt;
+      &lt;title&gt;{order.reference} — Acme&lt;/title&gt;
+      &lt;meta name="description" content={`Status: ${order.status}`} /&gt;
+      &lt;main&gt;…&lt;/main&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+          <h3 id="l6-deploy-build">4. Production builds</h3>
+          <pre><code data-lang="bash">npm run build          # hashed assets in dist/
+npm run preview        # serve the build locally
+# SPA hosts need a history fallback: every unknown path -&gt; index.html</code></pre>
+          <ul>
+            <li>Set long cache headers on hashed assets, short on HTML.</li>
+            <li>Compress with Brotli; serve over HTTPS.</li>
+            <li>Configure the history fallback, or deep links 404.</li>
+            <li>Verify the build with the production env, not local defaults.</li>
+            <li>Add a health check and a rollback path.</li>
+          </ul>
+
+          <h3 id="l6-deploy-ci">5. CI/CD pipeline</h3>
+          <pre><code data-lang="yaml">name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test -- --run
+      - run: npm run build
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-traces, path: test-results }</code></pre>
+          <p>Deploy only after all gates pass. Preview environments for pull requests catch integration problems before users do.</p>
+
+          <h3 id="l6-deploy-real">6. Release checklist</h3>
+          <ol class="ac-steps">
+            <li>Tests, lint, types and build pass in CI.</li>
+            <li>Environment variables are present and contain no secrets.</li>
+            <li>History fallback, 404 route and error boundary exist.</li>
+            <li>Lighthouse and axe checks meet the agreed thresholds.</li>
+            <li>Source maps are uploaded privately; release tag recorded.</li>
+            <li>A rollback plan and an owner are named.</li>
+          </ol>
+
+          <h3 id="l6-deploy-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li>Shipping without a history fallback, so refreshes 404.</li>
+            <li>Deploying from a laptop instead of CI.</li>
+            <li>Ignoring contrast and keyboard traps.</li>
+            <li>Expecting client-side rendering to produce rich link previews.</li>
+            <li>No monitoring or rollback after release.</li>
+          </ul>
+
+          <h3 id="l6-deploy-best">8. Best practices</h3>
+          <ul>
+            <li>Automate every gate you care about.</li>
+            <li>Keep the build reproducible with <code>npm ci</code>.</li>
+            <li>Test with a screen reader at least once per feature.</li>
+            <li>Generate per-route metadata at build or request time.</li>
+            <li>Deploy small, observe, then continue.</li>
+          </ul>
+
+          <h3 id="l6-deploy-interview">9. Interview questions</h3>
+          <p><strong>Q: Why do deep links 404 on a static host?</strong><br>A: The server looks for a file that does not exist. Configure a rewrite to <code>index.html</code> and let the router handle it.</p>
+          <p><strong>Q: How do you make a React app indexable?</strong><br>A: Pre-render or server-render routes, add real titles/descriptions/canonicals, and keep content in the initial HTML for bots that do not execute scripts.</p>
+          <p><strong>Q: What belongs in CI before deploy?</strong><br>A: Lint, types, unit and integration tests, build, E2E on a preview environment, and accessibility checks.</p>
+
+          <h3 id="l6-deploy-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 35 minutes</span>
+            Add a CI workflow with lint, typecheck, tests and build. Deploy a preview, run Lighthouse and axe, fix the two worst accessibility findings, and confirm a deep link survives a refresh.
+          </div>
+          <p><strong>Expected output:</strong> a green pipeline, a preview URL, improved scores, and a refresh on <code>/orders/123</code> that still renders the app.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l6-a11y-seo-deploy">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 2</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Why do deep links 404 on a static host?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">React Router is broken</button>
+                <button class="ac-option" data-opt="b">There is no file at that path and no history fallback</button>
+                <button class="ac-option" data-opt="c">The build is minified</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Rewrite unknown paths to <code>index.html</code>.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. What does automated axe testing miss?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Keyboard flow and focus management</button>
+                <button class="ac-option" data-opt="b">Missing alt text</button>
+                <button class="ac-option" data-opt="c">Low contrast</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Manual keyboard and screen-reader testing is still required.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Academy complete</span>
+          You have covered the full path from JSX to production. Keep going with the <a href="projects.html">Projects Lab</a>, practice in the <a href="playground.html">Playground</a>, and rehearse with <a href="interview.html">Interview Prep</a>.
+        </div>
+
+        <footer class="ac-foot">
+          <span>React 19 Academy · Level 6</span>
+          <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="level-5-expert.html">Level 5</a></span>
+        </footer>
+      </main>
+
+      <aside class="ac-toc" data-ac-toc aria-label="On this lesson"></aside>
+    </div>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>

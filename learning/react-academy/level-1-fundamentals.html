@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 1: React Fundamentals — React 19 Academy</title>
+<meta name="description" content="Learn React 19 from zero: mental model, virtual DOM, JavaScript prerequisites, Vite setup, JSX, components, props, lists, events and styling.">
+<link href="../../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body class="ac-page" data-ac-level="1" data-ac-base="">
+
+<button class="ac-icon-btn ac-menu-btn" data-ac-menu aria-label="Open lesson menu"><i class="bi bi-list"></i></button>
+<div class="ac-readbar" aria-hidden="true"><span></span></div>
+
+<aside class="ac-sidebar">
+  <div class="ac-sidebar__brand">
+    <a href="../react19.html"><i class="bi bi-atom"></i><span>React Academy</span></a>
+    <small>React 19.2 · Level 1 of 6</small>
+  </div>
+  <div class="ac-sidebar__search">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search lessons  ( / )" data-ac-search aria-label="Search lessons">
+    <div class="ac-search-results" data-ac-search-results></div>
+  </div>
+  <nav class="ac-sidebar__nav" data-ac-sidebar aria-label="Course lessons"></nav>
+  <div class="ac-sidebar__foot">
+    <a href="../index.html"><i class="bi bi-arrow-left"></i> Learn Hub</a>
+    <a href="../react19.html">Dashboard <i class="bi bi-speedometer2"></i></a>
+  </div>
+</aside>
+
+<div class="ac-main">
+  <header class="ac-topbar">
+    <div class="ac-crumbs">
+      <a href="../react19.html">Academy</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Level 1 · React Fundamentals</span>
+    </div>
+    <div class="ac-topbar__spacer"></div>
+    <button class="ac-theme" data-ac-theme aria-label="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+  </header>
+
+  <div class="ac-wrap">
+    <div class="ac-layout">
+      <main>
+
+        <section class="ac-hero">
+          <span class="ac-hero__eyebrow"><i class="bi bi-1-circle"></i> Level 1 · Beginner</span>
+          <h1>React Fundamentals</h1>
+          <p>Build the mental model first, then write real components. By the end you can render data, handle events, split UI into components and ship a small app.</p>
+          <div class="ac-hero__meta">
+            <span class="ac-chip ac-chip--acc"><i class="bi bi-clock"></i> 8–10 hours</span>
+            <span class="ac-chip">5 lessons</span>
+            <span class="ac-chip">No React experience needed</span>
+            <span class="ac-chip">HTML, CSS, basic JS</span>
+          </div>
+        </section>
+
+        <div class="ac-callout ac-callout--why" style="margin-top:1.2rem">
+          <span class="ac-callout__label">Level outcome</span>
+          <strong>You will be able to:</strong> explain what React does, set up a Vite project, write JSX, compose components, pass props and children, render lists with stable keys, handle events and style a component. Each lesson ends with a quiz and a small exercise.
+        </div>
+
+        <!-- ================= LESSON 1 ================= -->
+        <article class="ac-lesson" id="l1-what-is-react" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 1 · Foundations · Lesson 1</div>
+            <h2>What is React &amp; how rendering works</h2>
+            <div class="ac-lesson__meta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--beginner">Beginner</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 18 min</span>
+              <span class="ac-pill">Lesson 1 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l1-what-is-react"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l1-what-is-react"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l1-what-definition">1. What is React?</h3>
+          <p>React is an open-source <strong>JavaScript library for building user interfaces</strong>. You describe what the screen should look like for a given state, and React updates the DOM when that state changes. It is not a full framework: routing, data fetching and form libraries are separate choices (Next.js and Remix are frameworks built on top of React).</p>
+
+          <div class="ac-callout ac-callout--why">
+            <span class="ac-callout__label">Why use it</span>
+            <strong>Declarative UI:</strong> you write the result, not the DOM steps. <strong>Composition:</strong> small components combine into screens. <strong>Ecosystem and jobs:</strong> React is the most common front-end library in job posts, with mature tooling and a huge component ecosystem.
+          </div>
+
+          <h3 id="l1-what-rendering">2. How rendering works internally</h3>
+          <p>React keeps a lightweight JavaScript description of your UI called the <strong>element tree</strong>. On every state update it produces a new tree, compares it with the previous one (<em>reconciliation</em>), and applies only the required DOM changes (<em>commit</em>). The popular name for the in-memory tree is the <strong>virtual DOM</strong>.</p>
+          <ol class="ac-steps">
+            <li><strong>Render phase:</strong> React calls your components and builds a new element tree. This phase must be pure — no DOM writes, no network calls.</li>
+            <li><strong>Reconcile:</strong> it diffs the new tree against the previous one. Keys tell it which list items are the same.</li>
+            <li><strong>Commit phase:</strong> it applies the minimal DOM mutations and then runs layout effects and passive effects.</li>
+          </ol>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Careful</span>
+            The virtual DOM is not automatically faster than hand-written DOM code. Its win is that you stop writing error-prone DOM synchronisation by hand. Performance comes from measuring, not from the word “virtual”.
+          </div>
+
+          <h3 id="l1-what-vs-js">3. React vs plain JavaScript</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Task</th><th>Plain JavaScript</th><th>React</th></tr></thead>
+              <tbody>
+                <tr><td>Create UI</td><td>Build nodes, append them, keep references</td><td>Return JSX from a component</td></tr>
+                <tr><td>Update text</td><td>Find the node and assign textContent</td><td>Change state; React re-renders</td></tr>
+                <tr><td>Lists</td><td>Clear and rebuild, or diff manually</td><td><code>items.map()</code> with keys</td></tr>
+                <tr><td>Reuse</td><td>Functions or templates</td><td>Components with props and children</td></tr>
+                <tr><td>Mental model</td><td>Imperative steps</td><td>Declarative result for a state</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="l1-what-example">4. Simple example</h3>
+          <p>The same counter, first in plain DOM code and then in React. Notice what disappears: manual element lookup and manual text updates.</p>
+          <pre><code data-lang="jsx">// Plain JavaScript — imperative
+const output = document.querySelector('#count');
+const button = document.querySelector('#inc');
+let count = 0;
+
+button.addEventListener('click', () =&gt; {
+  count += 1;
+  output.textContent = `Count: ${count}`;
+});
+
+// React — declarative
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(c =&gt; c + 1)}&gt;Add one&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+          <div class="ac-preview">
+            <div class="ac-preview__label">Expected output</div>
+            <div class="demo">
+              <p style="margin:0 0 .5rem">Count: 0</p>
+              <button class="primary" type="button">Add one</button>
+              <p class="ac-muted" style="font-size:.75rem;margin:.6rem 0 0">In the real component, clicking updates the number. State lives in React, not in the DOM.</p>
+            </div>
+          </div>
+
+          <h3 id="l1-what-real-world">5. Real-world scenario</h3>
+          <p>A dashboard header shows a user avatar, a notification count and a theme switch. Each piece is a component; the header composes them. When a notification arrives, only the notification state changes — the avatar and theme do not need to be touched manually. That is the practical value of the model: <strong>state in, UI out</strong>.</p>
+
+          <h3 id="l1-what-steps">6. Step-by-step: what happens on click</h3>
+          <ol class="ac-steps">
+            <li>The click handler calls <code>setCount(c =&gt; c + 1)</code>.</li>
+            <li>React schedules an update for that component.</li>
+            <li>It calls <code>Counter</code> again with the new state and gets a new element tree.</li>
+            <li>It compares the new tree with the old one; only the text node for the number changed.</li>
+            <li>It commits that single DOM update. The button and wrapper are untouched.</li>
+          </ol>
+
+          <h3 id="l1-what-mistakes">7. Common mistakes</h3>
+          <ul>
+            <li><strong>Calling React a framework.</strong> It is a library; Next.js is the framework.</li>
+            <li><strong>Mutating state.</strong> <code>count++</code> does not re-render; call the setter.</li>
+            <li><strong>Doing DOM work in render.</strong> Querying elements or writing to the DOM during render breaks the model.</li>
+            <li><strong>Expecting the virtual DOM to fix slow components.</strong> Slow code is still slow; profile before optimising.</li>
+          </ul>
+
+          <h3 id="l1-what-best">8. Best practices</h3>
+          <ul>
+            <li>Keep render pure: same props and state should produce the same UI.</li>
+            <li>Keep state as local as possible; lift it only when another component needs it.</li>
+            <li>Model UI as components before writing code.</li>
+            <li>Use React DevTools to inspect the tree and re-renders early.</li>
+          </ul>
+
+          <h3 id="l1-what-interview">9. Interview questions</h3>
+          <p><strong>Q: Is React a framework?</strong><br>A: No. It is a library for the view layer. Routing, data fetching and build tooling come from other packages or from a framework such as Next.js.</p>
+          <p><strong>Q: What is the virtual DOM?</strong><br>A: An in-memory description of the UI that React diffs against the previous render to compute the minimal DOM updates. It is an implementation detail, not a performance guarantee.</p>
+          <p><strong>Q: What triggers a re-render?</strong><br>A: A state update, a parent re-render, or a changed context value. Props changing is a consequence of a parent render, not an independent trigger.</p>
+
+          <h3 id="l1-what-exercise">10. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 10 minutes</span>
+            Write down the render → reconcile → commit flow for a button that toggles a dark theme. Which parts of the tree would React actually update?
+          </div>
+          <p><strong>Expected output:</strong> the theme attribute or class on the root changes; the rest of the tree is skipped because its output is identical. If you answered “the whole page re-renders”, revisit the difference between calling a component and committing DOM changes.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l1-what-is-react">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 3</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. React is best described as…</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A full-stack framework</button>
+                <button class="ac-option" data-opt="b">A library for building user interfaces</button>
+                <button class="ac-option" data-opt="c">A CSS framework</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> React handles the view layer. Next.js and Remix are frameworks built on top of it.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. Which phase must stay pure?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Commit</button>
+                <button class="ac-option" data-opt="b">Effect cleanup</button>
+                <button class="ac-option" data-opt="c">Render</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Render may run more than once and must not mutate the DOM or start side effects.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">3. What does the virtual DOM give you?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A diffable description of the UI</button>
+                <button class="ac-option" data-opt="b">Guaranteed faster rendering</button>
+                <button class="ac-option" data-opt="c">A replacement for JavaScript</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> It enables declarative updates. Speed depends on your components and data flow.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 2 ================= -->
+        <article class="ac-lesson" id="l1-js-setup" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 1 · Foundations · Lesson 2</div>
+            <h2>JavaScript, Vite &amp; project setup</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--beginner">Beginner</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 22 min</span>
+              <span class="ac-pill">Lesson 2 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l1-js-setup"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l1-js-setup"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l1-js-modern">1. The JavaScript you actually use</h3>
+          <p>React code is ordinary JavaScript. Six features cover most of what you will read in a React codebase.</p>
+          <pre><code data-lang="js">// 1. let / const — const by default
+const name = 'Ada';
+let retries = 0;
+
+// 2. Arrow functions
+const double = (n) =&gt; n * 2;
+const loadUser = async (id) =&gt; { /* ... */ };
+
+// 3. Destructuring
+const user = { name: 'Ada', role: 'admin' };
+const { name: userName, role = 'user' } = user;
+const [first, ...others] = ['a', 'b', 'c'];
+
+// 4. Spread / rest — copy, never mutate
+const next = { ...user, role: 'owner' };
+const list = [...others, 'd'];
+
+// 5. Array methods
+const products = [
+  { name: 'Pen', price: 2, stock: true },
+  { name: 'Desk', price: 120, stock: false }
+];
+const total = products
+  .filter((p) =&gt; p.stock)
+  .map((p) =&gt; p.price)
+  .reduce((sum, price) =&gt; sum + price, 0);
+const desk = products.find((p) =&gt; p.name === 'Desk');
+
+// 6. Modules + async/await
+import { useState } from 'react';
+export default function App() { /* ... */ }
+
+async function getUsers() {
+  const res = await fetch('/api/users');
+  if (!res.ok) throw new Error('Request failed');
+  return res.json();
+}</code></pre>
+
+          <h3 id="l1-js-methods">2. Array methods cheat sheet</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>Returns</th><th>Use it for</th></tr></thead>
+              <tbody>
+                <tr><td><code>map</code></td><td>New array, same length</td><td>Turning data into elements</td></tr>
+                <tr><td><code>filter</code></td><td>New shorter array</td><td>Visible rows, permissions</td></tr>
+                <tr><td><code>reduce</code></td><td>Any value</td><td>Totals, grouping, lookup maps</td></tr>
+                <tr><td><code>find</code></td><td>First match or <code>undefined</code></td><td>Selected item by id</td></tr>
+                <tr><td><code>some / every</code></td><td>Boolean</td><td>Validation and guards</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Common mistake</span>
+            <code>map</code> and <code>filter</code> return new arrays. React state updates must use those new arrays — mutating the original will not trigger a re-render.
+          </div>
+
+          <h3 id="l1-js-vite">3. Create a React 19 project with Vite</h3>
+          <pre><code data-lang="bash"># JavaScript template
+npm create vite@latest my-app -- --template react
+
+# TypeScript template
+npm create vite@latest my-app -- --template react-ts
+
+cd my-app
+npm install
+npm run dev     # http://localhost:5173
+npm run build   # production bundle in dist/
+npm run preview # serve the production build locally</code></pre>
+
+          <h3 id="l1-js-structure">4. Project structure</h3>
+          <pre><code data-lang="text">my-app/
+  index.html            # the only HTML page
+  package.json
+  vite.config.js
+  public/               # static files copied as-is
+  src/
+    main.jsx            # creates the React root
+    App.jsx             # top-level component
+    App.css
+    assets/
+    components/         # your reusable components
+    hooks/              # custom hooks (Level 2)
+    features/           # feature folders (Level 4)</code></pre>
+          <p><code>main.jsx</code> mounts the app. Everything after that is components:</p>
+          <pre><code data-lang="jsx">import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+
+          <h3 id="l1-js-playground">5. Try it: array methods</h3>
+          <p>Run the sandbox to see how <code>filter</code> + <code>map</code> produce UI-ready data. This is plain JavaScript — the same expressions feed JSX lists in Lesson 4.</p>
+          <div class="ac-playground" data-ac-playground>
+            <div class="ac-pg__bar">
+              <button class="ac-pg__tab active" data-pg-tab="html">HTML</button>
+              <button class="ac-pg__tab" data-pg-tab="css">CSS</button>
+              <button class="ac-pg__tab" data-pg-tab="js">JS</button>
+            </div>
+            <div class="ac-pg__editors active" data-pg-editors="html">
+              <textarea data-pg-editor="html">&lt;h2&gt;In-stock products&lt;/h2&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;</textarea>
+            </div>
+            <div class="ac-pg__editors" data-pg-editors="css">
+              <textarea data-pg-editor="css">body { font-family: system-ui, sans-serif; }
+li { margin: 4px 0; }</textarea>
+            </div>
+            <div class="ac-pg__editors" data-pg-editors="js">
+              <textarea data-pg-editor="js">const products = [
+  { name: 'Pen', price: 2, stock: true },
+  { name: 'Desk', price: 120, stock: false },
+  { name: 'Notebook', price: 5, stock: true }
+];
+
+const visible = products.filter(p =&gt; p.stock);
+const total = visible.reduce((sum, p) =&gt; sum + p.price, 0);
+
+document.querySelector('#list').innerHTML = visible
+  .map(p =&gt; `&lt;li&gt;${p.name} — $${p.price}&lt;/li&gt;`)
+  .join('');
+
+console.log('Total:', total);</textarea>
+            </div>
+            <div class="ac-pg__actions">
+              <button class="ac-btn ac-btn--sm" data-pg-run><i class="bi bi-play-fill"></i> Run</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-pg-reset><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+              <span class="ac-pg__hint">Expected: Pen and Notebook, total 7</span>
+            </div>
+            <iframe class="ac-pg__output" data-pg-output sandbox="allow-scripts" title="Array methods playground output"></iframe>
+            <pre class="ac-pg__console" data-pg-console></pre>
+          </div>
+
+          <h3 id="l1-js-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li><strong>Using <code>var</code>.</strong> Prefer <code>const</code>, then <code>let</code> only when reassignment is real.</li>
+            <li><strong>Forgetting <code>await</code>.</strong> Without it you get a Promise, not the data.</li>
+            <li><strong>Mutating arrays.</strong> <code>push</code>, <code>sort</code> and <code>splice</code> change the original; copy first.</li>
+            <li><strong>Importing from the wrong path.</strong> In Vite, <code>../</code> is relative to the current file; use <code>@/</code> aliases only if you configure them.</li>
+          </ul>
+
+          <h3 id="l1-js-best">7. Best practices</h3>
+          <ul>
+            <li>Keep components in files named after the component (<code>Button.jsx</code>).</li>
+            <li>Use one component per file once a file passes ~150 lines.</li>
+            <li>Learn the array methods until they are automatic — JSX lists depend on them.</li>
+            <li>Commit <code>package-lock.json</code> so installs are reproducible.</li>
+          </ul>
+
+          <h3 id="l1-js-interview">8. Interview questions</h3>
+          <p><strong>Q: Why does React code use <code>map</code> so much?</strong><br>A: JSX needs an array of elements. <code>map</code> transforms data into elements without mutating the source.</p>
+          <p><strong>Q: What does Vite do?</strong><br>A: It serves source files over native ES modules in development and bundles them with Rollup for production, with fast HMR.</p>
+          <p><strong>Q: <code>const</code> vs <code>let</code>?</strong><br>A: <code>const</code> prevents reassignment of the binding, not mutation of an object. Use it by default.</p>
+
+          <h3 id="l1-js-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 15 minutes</span>
+            Create a Vite app, add a <code>data/products.js</code> module exporting five products, then in <code>App.jsx</code> log the number of in-stock products and their total price.
+          </div>
+          <p><strong>Expected output:</strong> a console line such as <code>3 in stock, total 87</code>. If you see <code>[object Promise]</code>, you logged a promise instead of awaiting it.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l1-js-setup">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 3</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which command creates a React + Vite project?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">npm create react-app</button>
+                <button class="ac-option" data-opt="b">npm create vite@latest my-app -- --template react</button>
+                <button class="ac-option" data-opt="c">npm install react-dom</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Vite's scaffolder takes the template after <code>--</code>.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. Which method returns a new array of the same length?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">filter</button>
+                <button class="ac-option" data-opt="b">reduce</button>
+                <button class="ac-option" data-opt="c">map</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> <code>map</code> transforms every item; <code>filter</code> may shorten the array.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">3. Where does React mount the app?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Through createRoot on the #root element</button>
+                <button class="ac-option" data-opt="b">In index.html's body automatically</button>
+                <button class="ac-option" data-opt="c">Inside package.json</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> <code>main.jsx</code> creates the root and renders <code>&lt;App /&gt;</code>.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 3 ================= -->
+        <article class="ac-lesson" id="l1-jsx-components" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 1 · Foundations · Lesson 3</div>
+            <h2>JSX, components, props &amp; children</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--beginner">Beginner</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 24 min</span>
+              <span class="ac-pill">Lesson 3 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l1-jsx-components"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l1-jsx-components"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l1-jsx-rules">1. JSX in one page</h3>
+          <p>JSX is syntax sugar for <code>React.createElement</code>. It lets you write markup inside JavaScript. The rules are small:</p>
+          <ul>
+            <li>Return one root element, or a fragment <code>&lt;&gt;...&lt;/&gt;</code>.</li>
+            <li>Close every tag, including <code>&lt;img /&gt;</code> and <code>&lt;br /&gt;</code>.</li>
+            <li>Use <code>className</code>, <code>htmlFor</code>, <code>tabIndex</code> — camelCase DOM props.</li>
+            <li>Put JavaScript expressions in braces: <code>{user.name}</code>.</li>
+            <li>Use <code>&amp;&amp;</code>, ternaries or early returns for conditions.</li>
+          </ul>
+          <pre><code data-lang="jsx">function Profile({ user }) {
+  const initials = user.name.slice(0, 2).toUpperCase();
+
+  return (
+    &lt;section className="profile"&gt;
+      &lt;img src={user.avatar} alt={`${user.name} avatar`} width={72} height={72} /&gt;
+      &lt;h2&gt;{user.name}&lt;/h2&gt;
+      &lt;p&gt;{user.bio || 'No bio yet.'}&lt;/p&gt;
+      &lt;span aria-label="initials"&gt;{initials}&lt;/span&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+
+          <h3 id="l1-jsx-component-basics">2. Components are functions</h3>
+          <p>A component is a function that returns JSX. Its name must start with a capital letter so JSX treats it as a component and not an HTML tag.</p>
+          <pre><code data-lang="jsx">function Avatar({ src, alt }) {
+  return &lt;img className="avatar" src={src} alt={alt} /&gt;;
+}
+
+function UserCard({ user }) {
+  return (
+    &lt;article className="card"&gt;
+      &lt;Avatar src={user.avatar} alt={user.name} /&gt;
+      &lt;h3&gt;{user.name}&lt;/h3&gt;
+      &lt;p&gt;{user.role}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+export default function App() {
+  return &lt;UserCard user={{ name: 'Ada', role: 'Engineer', avatar: '/ada.jpg' }} /&gt;;
+}</code></pre>
+
+          <h3 id="l1-jsx-props">3. Props and children</h3>
+          <p>Props are read-only inputs passed from the parent. <code>children</code> is the special prop containing whatever sits between the opening and closing tags — the main tool for composition.</p>
+          <pre><code data-lang="jsx">function Card({ title, children, footer }) {
+  return (
+    &lt;section className="card"&gt;
+      &lt;header&gt;{title}&lt;/header&gt;
+      &lt;div className="card-body"&gt;{children}&lt;/div&gt;
+      {footer &amp;&amp; &lt;footer&gt;{footer}&lt;/footer&gt;}
+    &lt;/section&gt;
+  );
+}
+
+&lt;Card title="Billing" footer={&lt;button&gt;Update card&lt;/button&gt;}&gt;
+  &lt;p&gt;Your next invoice is on 1 December.&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+          <div class="ac-callout ac-callout--best">
+            <span class="ac-callout__label">Why it matters</span>
+            Composition with <code>children</code> avoids prop explosions. A <code>Modal</code> does not need <code>title</code>, <code>body</code>, <code>footer</code> and five more props — it needs one slot and a layout.
+          </div>
+
+          <h3 id="l1-jsx-real-world">4. Real-world composition</h3>
+          <p>A settings screen is usually a <code>Page</code> layout with a header and content slot, a <code>SettingsSection</code> card, and small controls. Each level knows only its own job. If the design changes, you edit one component rather than every screen.</p>
+
+          <h3 id="l1-jsx-steps">5. Step-by-step: build a card</h3>
+          <ol class="ac-steps">
+            <li>Sketch the markup in one component first — resist premature splitting.</li>
+            <li>Identify repeated pieces: avatar, badge, action row.</li>
+            <li>Extract a child component with props for the variable parts.</li>
+            <li>Use <code>children</code> for content the parent should control.</li>
+            <li>Give props defaults so the component is hard to misuse.</li>
+          </ol>
+
+          <h3 id="l1-jsx-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li><strong>Calling a component:</strong> <code>{Avatar()}</code> runs the function; <code>&lt;Avatar /&gt;</code> lets React manage it.</li>
+            <li><strong>Lowercase names:</strong> <code>&lt;avatar /&gt;</code> becomes an unknown HTML tag.</li>
+            <li><strong>Mutating props:</strong> props are read-only; copy into new objects instead.</li>
+            <li><strong>Returning two roots:</strong> wrap in a fragment or a layout element.</li>
+            <li><strong>Using <code>class</code> instead of <code>className</code>.</strong></li>
+          </ul>
+
+          <h3 id="l1-jsx-best">7. Best practices</h3>
+          <ul>
+            <li>Design components around content, not around CSS classes.</li>
+            <li>Keep prop names explicit: <code>onSave</code>, <code>isSaving</code>, <code>emptyMessage</code>.</li>
+            <li>Prefer composition over a boolean for every variant.</li>
+            <li>Extract components when a piece is reused or when a file becomes hard to scan.</li>
+          </ul>
+
+          <h3 id="l1-jsx-interview">8. Interview questions</h3>
+          <p><strong>Q: Why must component names be capitalised?</strong><br>A: JSX uses the first letter to decide between an HTML tag and a component reference.</p>
+          <p><strong>Q: Are props mutable?</strong><br>A: No. A component must never assign to props; derive new values or ask the parent to update state.</p>
+          <p><strong>Q: What is <code>children</code>?</strong><br>A: A prop containing nested JSX. It is the primary composition mechanism in React.</p>
+
+          <h3 id="l1-jsx-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 15 minutes</span>
+            Build <code>Alert</code> with props <code>type</code> (<code>info</code> | <code>success</code> | <code>error</code>), <code>title</code> and <code>children</code>. Render three alerts with different types.
+          </div>
+          <p><strong>Expected output:</strong> three styled alert boxes, each with its own title and message. Changing <code>type</code> changes the visual treatment without changing the component API.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l1-jsx-components">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 3</span></div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">1. How do you pass a JavaScript expression as a prop?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">&lt;Card title="name" /&gt;</button>
+                <button class="ac-option" data-opt="b">&lt;Card title={{name}} /&gt;</button>
+                <button class="ac-option" data-opt="c">&lt;Card title={name} /&gt;</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Braces switch from text to a JavaScript expression.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. Which is a valid component?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">function UserCard() { return &lt;p&gt;Hi&lt;/p&gt;; }</button>
+                <button class="ac-option" data-opt="b">function userCard() { return &lt;p&gt;Hi&lt;/p&gt;; }</button>
+                <button class="ac-option" data-opt="c">const userCard = '&lt;p&gt;Hi&lt;/p&gt;';</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Capitalised name + returns JSX. Lowercase names are treated as HTML tags.</div>
+            </div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">3. What is <code>children</code>?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">A lifecycle method</button>
+                <button class="ac-option" data-opt="b">The JSX nested between a component's tags</button>
+                <button class="ac-option" data-opt="c">A global React setting</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> It is a normal prop used for composition.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 4 ================= -->
+        <article class="ac-lesson" id="l1-rendering-events" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 1 · Building screens · Lesson 4</div>
+            <h2>Lists, keys, conditions &amp; events</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--beginner">Beginner</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 22 min</span>
+              <span class="ac-pill">Lesson 4 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l1-rendering-events"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l1-rendering-events"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l1-events-conditionals">1. Conditional rendering</h3>
+          <p>JSX has no <code>if</code> statement inside markup, so conditions are expressions. Use early returns for whole-screen states and inline expressions for small differences.</p>
+          <pre><code data-lang="jsx">function Orders({ orders, loading, error }) {
+  // 1. early return for page-level states
+  if (loading) return &lt;Spinner /&gt;;
+  if (error) return &lt;ErrorBox message={error} /&gt;;
+  if (orders.length === 0) return &lt;p&gt;No orders yet.&lt;/p&gt;;
+
+  return (
+    &lt;ul&gt;
+      {orders.map((order) =&gt; (
+        &lt;li key={order.id}&gt;
+          {order.title}
+          {order.isNew &amp;&amp; &lt;span className="badge"&gt;New&lt;/span&gt;}
+          {order.paid ? &lt;PaidIcon /&gt; : &lt;UnpaidIcon /&gt;}
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+          <div class="ac-callout ac-callout--mistake">
+            <span class="ac-callout__label">Classic bug</span>
+            <code>{count &amp;&amp; &lt;Badge /&gt;}</code> renders <strong>0</strong> when <code>count</code> is zero. Guard with <code>{count &gt; 0 &amp;&amp; ...}</code> or a ternary.
+          </div>
+
+          <h3 id="l1-events-keys">2. Lists and keys</h3>
+          <p><code>map</code> turns data into elements. The <code>key</code> is how React matches an element across renders; it must be stable and unique among siblings. Database ids are ideal. Array indexes break when items are reordered, inserted or deleted.</p>
+          <pre><code data-lang="jsx">const visible = products
+  .filter((p) =&gt; p.stock)
+  .sort((a, b) =&gt; a.price - b.price);
+
+return (
+  &lt;ul&gt;
+    {visible.map((product) =&gt; (
+      &lt;li key={product.id}&gt;{product.name} — ${product.price}&lt;/li&gt;
+    ))}
+  &lt;/ul&gt;
+);</code></pre>
+
+          <h3 id="l1-events-handlers">3. Event handling</h3>
+          <p>React events are camelCase props. Pass the function reference, not a call. Use an inline arrow when you need to pass an argument.</p>
+          <pre><code data-lang="jsx">function SearchBar({ onSearch }) {
+  const [query, setQuery] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();       // stop full page reload
+    onSearch(query.trim());
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input
+        value={query}
+        onChange={(e) =&gt; setQuery(e.target.value)}
+        placeholder="Search orders"
+      /&gt;
+      &lt;button type="submit" disabled={!query.trim()}&gt;Search&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+          <h3 id="l1-events-real-world">4. Real-world pattern</h3>
+          <p>An order table renders rows from an API, shows an empty state when the filter matches nothing, and keeps a selected row highlighted. The selected id is state; the visible rows are <em>derived</em> from data and filters — never stored twice.</p>
+
+          <h3 id="l1-events-steps">5. Step-by-step: render a filtered list</h3>
+          <ol class="ac-steps">
+            <li>Keep the raw list in state or props.</li>
+            <li>Compute <code>visible</code> during render with <code>filter</code>.</li>
+            <li>Render <code>visible.map()</code> with <code>key={item.id}</code>.</li>
+            <li>Return an empty state when <code>visible.length === 0</code>.</li>
+            <li>Attach handlers to the row or a button, passing <code>item.id</code>.</li>
+          </ol>
+
+          <h3 id="l1-events-mistakes">6. Common mistakes</h3>
+          <ul>
+            <li>Calling the handler during render: <code>onClick={save()}</code>.</li>
+            <li>Using the array index as key for a sortable or editable list.</li>
+            <li>Using <code>&amp;&amp;</code> with a number that can be <code>0</code>.</li>
+            <li>Forgetting <code>e.preventDefault()</code> in a form submit.</li>
+            <li>Duplicating filtered data in state, then forgetting to update it.</li>
+          </ul>
+
+          <h3 id="l1-events-best">7. Best practices</h3>
+          <ul>
+            <li>Derive filtered/sorted lists in render; do not store them.</li>
+            <li>Use real <code>&lt;button&gt;</code> elements for actions and <code>&lt;form&gt;</code> for submits.</li>
+            <li>Disable submit buttons while a request is in flight and show why.</li>
+            <li>Name handlers <code>handleX</code> and props <code>onX</code>.</li>
+          </ul>
+
+          <h3 id="l1-events-interview">8. Interview questions</h3>
+          <p><strong>Q: Why are keys needed?</strong><br>A: They let React match elements between renders so DOM nodes and local state stay with the right item.</p>
+          <p><strong>Q: Why not use the index as a key?</strong><br>A: Indexes change when the list is reordered or filtered, causing React to reuse the wrong node and state.</p>
+          <p><strong>Q: What is a synthetic event?</strong><br>A: React's cross-browser wrapper around the native event, with the same familiar API.</p>
+
+          <h3 id="l1-events-exercise">9. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 20 minutes</span>
+            Render a product list with a “Show in stock only” checkbox. Keep all products in one array, derive the visible list, and log the selected product id when a row is clicked.
+          </div>
+          <p><strong>Expected output:</strong> toggling the checkbox hides out-of-stock rows without changing the source array; clicking a row logs its id. If the whole list disappears, check that you are not filtering the source in place.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l1-rendering-events">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 3</span></div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">1. Which key is safest for a reorderable list?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">The array index</button>
+                <button class="ac-option" data-opt="b">A stable database id</button>
+                <button class="ac-option" data-opt="c">Math.random()</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Keys must be stable across renders. Random values force remounts.</div>
+            </div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">2. What does <code>onClick={save()}</code> do?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Calls save during render</button>
+                <button class="ac-option" data-opt="b">Calls save on click</button>
+                <button class="ac-option" data-opt="c">Nothing</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Wrap it: <code>onClick={() =&gt; save()}</code> or pass <code>onClick={save}</code>.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">3. What renders when <code>count</code> is 0 in <code>{count &amp;&amp; &lt;Badge /&gt;}</code>?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Nothing</button>
+                <button class="ac-option" data-opt="b">The badge</button>
+                <button class="ac-option" data-opt="c">The number 0</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Use <code>count &gt; 0 &amp;&amp; ...</code> to avoid the accidental zero.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <!-- ================= LESSON 5 ================= -->
+        <article class="ac-lesson" id="l1-styling-project" data-ac-lesson>
+          <div class="ac-lesson__head">
+            <div class="ac-lesson__eyebrow"><span class="ac-dot"></span> Level 1 · Building screens · Lesson 5</div>
+            <h2>Styling, fragments &amp; the first project</h2>
+            <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+              <span class="ac-pill ac-pill--beginner">Beginner</span>
+              <span class="ac-pill"><i class="bi bi-clock"></i> 26 min</span>
+              <span class="ac-pill">Lesson 5 of 5</span>
+            </div>
+            <div class="ac-lesson__actions">
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-complete="l1-styling-project"><i class="bi bi-check-circle"></i> Mark complete</button>
+              <button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-bookmark="l1-styling-project"><i class="bi bi-bookmark"></i> Bookmark</button>
+            </div>
+          </div>
+
+          <h3 id="l1-style-options">1. Four ways to style</h3>
+          <div class="ac-table-wrap">
+            <table>
+              <thead><tr><th>Approach</th><th>Best for</th><th>Watch out</th></tr></thead>
+              <tbody>
+                <tr><td>Plain CSS / Sass</td><td>Global layout and themes</td><td>Name collisions as the app grows</td></tr>
+                <tr><td>CSS Modules</td><td>Component-scoped styles</td><td>One extra file per component</td></tr>
+                <tr><td>Tailwind CSS</td><td>Fast, consistent UI work</td><td>Long class strings</td></tr>
+                <tr><td>CSS-in-JS</td><td>Styles derived from props</td><td>Runtime cost and tooling lock-in</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code data-lang="jsx">// Button.module.css
+// .primary { background: #8b5cf6; color: #fff; }
+import styles from './Button.module.css';
+
+export function Button({ variant = 'primary', disabled, children, ...props }) {
+  const className = [styles.base, styles[variant], disabled &amp;&amp; styles.disabled]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    &lt;button className={className} disabled={disabled} {...props}&gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre>
+
+          <h3 id="l1-style-fragments">2. Fragments</h3>
+          <p>A fragment groups elements without adding a wrapper node. Use it when a component must return sibling elements and an extra <code>div</code> would break layout or semantics.</p>
+          <pre><code data-lang="jsx">function Definition({ term, children }) {
+  return (
+    &lt;&gt;
+      &lt;dt&gt;{term}&lt;/dt&gt;
+      &lt;dd&gt;{children}&lt;/dd&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+          <h3 id="l1-style-project">3. Project: Counter + Todo</h3>
+          <p><strong>Requirements:</strong> a counter with increment, decrement and reset; a todo list that adds, toggles and removes items; all state local; no external libraries.</p>
+          <p><strong>Folder:</strong></p>
+          <pre><code data-lang="text">src/
+  App.jsx
+  components/
+    Counter.jsx
+    TodoList.jsx
+  styles.css</code></pre>
+          <p><strong>Implementation:</strong></p>
+          <pre><code data-lang="jsx">// Counter.jsx
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Counter: {count}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; setCount((c) =&gt; c + 1)}&gt;+1&lt;/button&gt;
+      &lt;button onClick={() =&gt; setCount((c) =&gt; c - 1)}&gt;-1&lt;/button&gt;
+      &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+          <pre><code data-lang="jsx">// TodoList.jsx
+import { useState } from 'react';
+
+export default function TodoList() {
+  const [todos, setTodos] = useState([]);
+  const [text, setText] = useState('');
+
+  function addTodo(e) {
+    e.preventDefault();
+    const title = text.trim();
+    if (!title) return;
+    setTodos((prev) =&gt; [...prev, { id: crypto.randomUUID(), title, done: false }]);
+    setText('');
+  }
+
+  function toggle(id) {
+    setTodos((prev) =&gt;
+      prev.map((todo) =&gt; (todo.id === id ? { ...todo, done: !todo.done } : todo))
+    );
+  }
+
+  function remove(id) {
+    setTodos((prev) =&gt; prev.filter((todo) =&gt; todo.id !== id));
+  }
+
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Todos&lt;/h2&gt;
+      &lt;form onSubmit={addTodo}&gt;
+        &lt;input value={text} onChange={(e) =&gt; setText(e.target.value)} placeholder="New task" /&gt;
+        &lt;button type="submit"&gt;Add&lt;/button&gt;
+      &lt;/form&gt;
+      {todos.length === 0 ? (
+        &lt;p&gt;Nothing to do.&lt;/p&gt;
+      ) : (
+        &lt;ul&gt;
+          {todos.map((todo) =&gt; (
+            &lt;li key={todo.id}&gt;
+              &lt;label&gt;
+                &lt;input type="checkbox" checked={todo.done} onChange={() =&gt; toggle(todo.id)} /&gt;
+                {todo.title}
+              &lt;/label&gt;
+              &lt;button onClick={() =&gt; remove(todo.id)} aria-label={`Delete ${todo.title}`}&gt;×&lt;/button&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/section&gt;
+  );
+}</code></pre>
+
+          <div class="ac-preview">
+            <div class="ac-preview__label">Expected output</div>
+            <div class="demo">
+              <h3 style="font-size:1rem;margin:0 0 .4rem">Counter: 2</h3>
+              <button type="button">+1</button> <button type="button">-1</button> <button type="button">Reset</button>
+              <hr style="border:0;border-top:1px solid #ddd;margin:.8rem 0">
+              <label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" checked> Buy milk</label>
+              <label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox"> Ship lesson</label>
+            </div>
+          </div>
+
+          <h3 id="l1-style-steps">4. Step-by-step project walkthrough</h3>
+          <ol class="ac-steps">
+            <li>Create the Vite app and a <code>components</code> folder.</li>
+            <li>Build <code>Counter</code> first; verify all three buttons.</li>
+            <li>Build <code>TodoList</code> with an empty state before adding items.</li>
+            <li>Add items using a functional update and a stable <code>id</code>.</li>
+            <li>Toggle and delete by mapping/filtering into new arrays.</li>
+            <li>Extract a <code>TodoItem</code> only when the row grows.</li>
+          </ol>
+
+          <h3 id="l1-style-mistakes">5. Common mistakes</h3>
+          <ul>
+            <li>Using <code>className="primary disabled"</code> with a hard-coded string and forgetting spaces.</li>
+            <li>Returning a fragment where a semantic list needs <code>&lt;li&gt;</code> children.</li>
+            <li>Generating ids with <code>Math.random()</code> in render (new id every render).</li>
+            <li>Storing <code>text</code> inside the todo array instead of in form state.</li>
+            <li>Mutating todos with <code>push</code> then calling <code>setTodos(todos)</code>.</li>
+          </ul>
+
+          <h3 id="l1-style-best">6. Best practices</h3>
+          <ul>
+            <li>Use one styling approach per project and document it.</li>
+            <li>Keep form input state separate from the list state.</li>
+            <li>Use functional updates whenever the next state depends on the previous one.</li>
+            <li>Add an empty state, and disable actions that cannot succeed.</li>
+            <li>Give icon-only buttons an <code>aria-label</code>.</li>
+          </ul>
+
+          <h3 id="l1-style-interview">7. Interview questions</h3>
+          <p><strong>Q: Why use CSS Modules?</strong><br>A: Class names are hashed per module, so styles cannot leak into other components.</p>
+          <p><strong>Q: When would you use a fragment?</strong><br>A: When a component must return siblings without adding a wrapper element, especially inside tables, lists or flex layouts.</p>
+          <p><strong>Q: Why <code>setCount((c) =&gt; c + 1)</code> instead of <code>setCount(count + 1)</code>?</strong><br>A: The functional form always reads the latest state, which matters when updates are batched or repeated.</p>
+
+          <h3 id="l1-style-exercise">8. Exercise</h3>
+          <div class="ac-callout ac-callout--exercise">
+            <span class="ac-callout__label">Practice · 30 minutes</span>
+            Extend the todo app with a filter (all / active / done), a remaining count, and a “clear completed” action. Keep filters derived, not stored as filtered arrays.
+          </div>
+          <p><strong>Expected output:</strong> switching filters changes the visible rows, the remaining count updates, and clearing completed removes only done items. The underlying <code>todos</code> array remains the single source of truth.</p>
+
+          <div class="ac-quiz" data-ac-quiz="l1-styling-project">
+            <div class="ac-quiz__head"><strong>Checkpoint</strong><span class="ac-quiz__score" data-ac-quiz-score>0 / 3</span></div>
+            <div class="ac-question" data-answer="a">
+              <p class="ac-question__text">1. What does a fragment add to the DOM?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Nothing — it groups without a wrapper</button>
+                <button class="ac-option" data-opt="b">A div with display:contents</button>
+                <button class="ac-option" data-opt="c">A span</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: A.</strong> Fragments exist only in the React tree.</div>
+            </div>
+            <div class="ac-question" data-answer="c">
+              <p class="ac-question__text">2. Why is a functional state update safer?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">It renders faster</button>
+                <button class="ac-option" data-opt="b">It works without imports</button>
+                <button class="ac-option" data-opt="c">It reads the latest previous state</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: C.</strong> Batching can make a captured state value stale.</div>
+            </div>
+            <div class="ac-question" data-answer="b">
+              <p class="ac-question__text">3. What should never be stored in state?</p>
+              <div class="ac-options">
+                <button class="ac-option" data-opt="a">Form input text</button>
+                <button class="ac-option" data-opt="b">A filtered copy of a list you already have</button>
+                <button class="ac-option" data-opt="c">A selected item id</button>
+              </div>
+              <div class="ac-answer" hidden><strong>Correct: B.</strong> Derive filtered lists during render; duplicated state drifts out of sync.</div>
+            </div>
+            <div class="ac-quiz__actions"><button class="ac-btn ac-btn--ghost ac-btn--sm" data-ac-quiz-retry><i class="bi bi-arrow-counterclockwise"></i> Retry</button><span class="ac-quiz__msg" data-ac-quiz-msg></span></div>
+          </div>
+        </article>
+
+        <div class="ac-callout ac-callout--best">
+          <span class="ac-callout__label">Level 1 complete</span>
+          You can now build static and interactive screens. Next: <a href="level-2-core.html">Level 2 — state, effects, forms and APIs</a>. Rebuild the todo project from memory before moving on.
+        </div>
+
+        <footer class="ac-foot">
+          <span>React 19 Academy · Level 1</span>
+          <span><a href="../react19.html">Dashboard</a> · <a href="../index.html">Learn Hub</a> · <a href="interview.html">Interview Prep</a></span>
+        </footer>
+      </main>
+
+      <aside class="ac-toc" data-ac-toc aria-label="On this lesson"></aside>
+    </div>
+  </div>
+</div>
+
+<script src="curriculum.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>
