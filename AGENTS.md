@@ -4,13 +4,12 @@
 Static HTML/CSS/JS collection served as a GitHub Pages site. No build tools, no package manager, no framework — just plain `.html` files with self-hosted vendor assets (no CDNs).
 
 ## Key files
-- `index.html` — Hub/entry page with search, categories, and app grid (tools, games, utilities only — no learning content)
+- `index.html` — Single catalog/entry page: tools, games, utilities and every learning guide in one grid, grouped only by user interest; one improved search covers all pages
 - `jap.html`, `switchword.html` — Spiritual chanting tools (mantra counters)
 - `game.html`, `mgame.html`, `sudoku.html` — Games
-- `holiday.html`, `resume.html` — Utilities
-- `learning/` — Self-contained Learning library (separate from the hub):
-  - `learning/index.html` — Learn Home hub for beginners (routes, search, 38 guide cards)
-  - `learning/python.html`, `learning/laravel13.html`, … (38 guides) + `learning/questions.json` (quiz data)
+- `learning/` — Self-contained Learning library (guides only; no separate catalog page):
+  - `learning/index.html` — Redirect stub only; sends visitors to `../index.html#catalog`
+  - `learning/python.html`, `learning/laravel13.html`, … (48 guides) + `learning/questions.json` (quiz data)
   - Paths inside `learning/` are relative to that folder: `../assets/`, `../lib/`, home links `../index.html`
 - `learning/graphql.html` — **reference pattern** for all learning/doc pages
 - `laravel13.html`, `symfony.html`, `django.html`, `angular21.html`, `vue3.html`, `react19.html`, `cakephp.html`, `cakephp28.html`, `mysql.html`, `python.html` + ~30 more — Learning/guide pages (one shared template), all inside `learning/`
@@ -61,8 +60,8 @@ page-specific classes (`.vs-card`, `.diagram-box`, `.badge-diet`, etc. stay work
 - Tail JS (sidebar toggle + active-link close) is shared by the template — already present everywhere.
 
 ## How to add a new page
-1. Hub page: create flat `.html` in root following existing pattern, add to `APPS` array in `index.html` JS (for search + category system)
-2. Learning guide: create it inside `learning/` (copy head/style/sidebar structure from a sibling, keep `../assets/` + `../lib/` + `../index.html` relative paths, inject the design-system override block before `</head>`), then add its card to the `GUIDES` array in `learning/index.html`
+1. Hub page: create flat `.html` in root following existing pattern, add to `APPS` array in `index.html` JS with an `interest` + `interests` key (search + interest filters read this one catalog)
+2. Learning guide: create it inside `learning/` (copy head/style/sidebar structure from a sibling, keep `../assets/` + `../lib/` + `../index.html` relative paths, inject the design-system override block before `</head>`), then add its card to the `GUIDES` array in `index.html` JS (not `learning/index.html`, which is only a redirect)
 
 ## Naming
 - Root hub pages are flat `.html` files in root; all learning/guide pages live in `learning/`

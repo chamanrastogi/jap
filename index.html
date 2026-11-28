@@ -1,43 +1,15 @@
 ﻿<!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 <head>
-<style>
-    body {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
-    }
-    body::-webkit-scrollbar { width: 8px; }
-    body::-webkit-scrollbar-track { background: transparent; }
-    body::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 999px;
-    }
-    body::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
-    #sidebar, .sidebar {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
-    }
-    #sidebar::-webkit-scrollbar, .sidebar::-webkit-scrollbar { width: 5px; }
-    #sidebar::-webkit-scrollbar-track, .sidebar::-webkit-scrollbar-track { background: transparent; }
-    #sidebar::-webkit-scrollbar-thumb, .sidebar::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-    }
-    #sidebar::-webkit-scrollbar-thumb:hover, .sidebar::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.32);
-    }
-</style>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jap App Hub - chanting tools, games, utilities and study references." />
-  <title>Jap App Hub</title>
+  <meta name="description" content="Jap Hub — chanting tools, games, utilities and 48 offline study guides in one catalog, sorted by what you want to do." />
+  <title>Jap Hub — one catalog, every interest</title>
 
-  <link href="lib/bootstrap/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet" />
   <link href="assets/vendor/font-awesome/all.min.css" rel="stylesheet" />
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="lib/google-fonts/cormorant-garamond/cormorant-garamond.css">
-  <link rel="stylesheet" href="lib/google-fonts/space-grotesk/space-grotesk.css">
-  <link rel="stylesheet" href="lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+  <link href="assets/vendor/fonts/fonts.css" rel="stylesheet" />
 
   <style>
     :root {
@@ -97,26 +69,23 @@
       color: var(--ink);
       background: var(--bg-light);
       overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
     }
+    body::-webkit-scrollbar { width: 8px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    body::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
 
-    .font-elegant { font-family: 'Cormorant Garamond', 'Georgia', serif; }
+    .font-elegant { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
     .text-main { color: var(--ink); }
     .text-muted-custom { color: var(--ink-soft); }
     .text-saffron { color: var(--saffron); }
 
-    :focus-visible {
-      outline: 2px solid var(--saffron);
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
+    :focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; border-radius: 6px; }
 
-    .hero-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0.9rem;
-    }
+    .hero-shell { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0.9rem; }
 
     .glass-card {
       position: relative;
@@ -129,7 +98,6 @@
       box-shadow: var(--shadow-soft);
       transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-
     .glass-card::before {
       content: "";
       position: absolute;
@@ -137,9 +105,9 @@
       background: radial-gradient(30rem 18rem at 0% 0%, rgba(255, 178, 87, 0.12), transparent 55%);
       pointer-events: none;
     }
-
     .hero-card { padding: 0.7rem; }
 
+    /* ===== TOP TOOLS / SEARCH ===== */
     .top-tools {
       position: sticky;
       top: 0.35rem;
@@ -156,10 +124,9 @@
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 10px 24px rgba(88, 58, 18, 0.06);
     }
-
     [data-bs-theme="dark"] .top-tools { background: rgba(34, 26, 15, 0.82); }
 
-    .top-tools button {
+    .top-tools > button {
       width: 2.5rem;
       height: 2.5rem;
       display: inline-flex;
@@ -173,40 +140,17 @@
       flex-shrink: 0;
       transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
-
-    .top-tools button:hover {
+    .top-tools > button:hover {
       color: var(--saffron-deep);
       border-color: var(--border-strong);
       background: rgba(232, 135, 30, 0.08);
       transform: translateY(-1px);
     }
 
-    .header-search-wrap {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .header-search-wrap .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 110px;
-    }
-
-    .header-search-wrap .search-box .search-glyph {
-      position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .header-search-wrap .search-box input {
+    .header-search-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.4rem; }
+    .header-search-wrap .search-box { position: relative; flex: 1; min-width: 110px; }
+    .search-glyph { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: var(--ink-soft); z-index: 1; pointer-events: none; }
+    .header-search-wrap input {
       min-height: 2.5rem;
       padding-left: 2.2rem;
       padding-right: 2.6rem;
@@ -217,174 +161,69 @@
       color: var(--ink);
       box-shadow: none;
     }
-
-    .header-search-wrap .search-box input::placeholder { color: var(--ink-soft); opacity: 0.92; }
-
-    .header-search-wrap .search-box input:focus {
-      background: var(--surface-strong);
-      border-color: var(--border-strong);
-      box-shadow: 0 0 0 0.25rem rgba(232, 135, 30, 0.12);
-    }
-
-    .header-search-wrap .search-box .search-clear {
-      position: absolute;
-      right: 0.45rem;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 1.45rem;
-      height: 1.45rem;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      border-radius: 50%;
-      background: var(--border-soft);
-      color: var(--ink-soft);
-      font-size: 0.6rem;
-      cursor: pointer;
-      padding: 0;
+    .header-search-wrap input::placeholder { color: var(--ink-soft); opacity: 0.92; }
+    .header-search-wrap input:focus { background: var(--surface-strong); border-color: var(--border-strong); box-shadow: 0 0 0 0.25rem rgba(232, 135, 30, 0.12); }
+    .search-clear {
+      position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%);
+      width: 1.45rem; height: 1.45rem; display: none; align-items: center; justify-content: center;
+      border: none; border-radius: 50%; background: var(--border-soft); color: var(--ink-soft);
+      font-size: 0.6rem; cursor: pointer; padding: 0;
       transition: background 0.2s ease, color 0.2s ease;
     }
-
-    .header-search-wrap .search-box .search-clear:hover {
-      background: var(--saffron);
-      color: #fff;
+    .search-clear:hover { background: var(--saffron); color: #fff; }
+    .search-hint {
+      position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%);
+      padding: 0.05rem 0.4rem; border: 1px solid var(--border-soft); border-radius: 6px;
+      background: var(--surface-muted); color: var(--ink-soft); font-size: 0.62rem; font-weight: 600; line-height: 1.5; pointer-events: none;
     }
+    .search-box.has-text .search-clear { display: inline-flex; }
+    .search-box.has-text .search-hint { display: none; }
 
-    .header-search-wrap .search-box .search-hint {
-      position: absolute;
-      right: 0.55rem;
-      top: 50%;
-      transform: translateY(-50%);
-      padding: 0.05rem 0.4rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      background: var(--surface-muted);
-      color: var(--ink-soft);
-      font-size: 0.62rem;
-      font-weight: 600;
-      line-height: 1.5;
-      pointer-events: none;
+    .search-results {
+      position: absolute; top: calc(100% + 0.4rem); left: 0; right: 0; z-index: 20;
+      display: none; max-height: 20rem; overflow-y: auto; padding: 0.35rem;
+      border: 1px solid var(--border-soft); border-radius: 14px;
+      background: var(--surface-strong); box-shadow: 0 18px 44px rgba(88, 58, 18, 0.16); text-align: left;
     }
+    .search-box.open .search-results { display: block; }
+    [data-bs-theme="dark"] .search-results { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); }
 
-    .header-search-wrap .search-box.has-text .search-clear { display: inline-flex; }
-    .header-search-wrap .search-box.has-text .search-hint { display: none; }
-
-    .header-search-wrap .search-box .search-results {
-      position: absolute;
-      top: calc(100% + 0.4rem);
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: none;
-      max-height: 18.5rem;
-      overflow-y: auto;
-      padding: 0.3rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      background: var(--surface-strong);
-      box-shadow: 0 18px 44px rgba(88, 58, 18, 0.16);
-      text-align: left;
-    }
-    .header-search-wrap .search-box.open .search-results { display: block; }
-
-    .search-results .search-result {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      width: 100%;
-      padding: 0.5rem 0.6rem;
-      border-radius: 10px;
-      color: var(--ink);
-      text-decoration: none;
+    .search-result {
+      display: flex; align-items: center; gap: 0.6rem; width: 100%;
+      padding: 0.5rem 0.6rem; border-radius: 10px; color: var(--ink); text-decoration: none;
       transition: background 0.15s ease;
     }
-    .search-results .search-result:hover,
-    .search-results .search-result.active { background: rgba(232, 135, 30, 0.1); }
-    .search-results .search-result .sr-icon {
-      width: 1.7rem;
-      height: 1.7rem;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: rgba(232, 135, 30, 0.12);
-      color: var(--saffron-deep);
-      font-size: 0.72rem;
-    }
-    .search-results .search-result .sr-name {
-      flex: 1;
-      min-width: 0;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .search-results .search-result .sr-name mark {
-      background: rgba(232, 135, 30, 0.22);
-      color: inherit;
-      border-radius: 3px;
-      padding: 0 0.1em;
-    }
-    .search-results .search-result .sr-cat {
-      flex-shrink: 0;
-      font-size: 0.6rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-soft);
-      padding: 0.15rem 0.45rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-    }
-    .search-results .search-empty {
-      padding: 0.7rem 0.6rem;
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-    }
+    .search-result:hover, .search-result.active { background: rgba(232, 135, 30, 0.1); }
+    [data-bs-theme="dark"] .search-result:hover, [data-bs-theme="dark"] .search-result.active { background: rgba(232, 135, 30, 0.16); }
+    .sr-icon { width: 1.8rem; height: 1.8rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(232, 135, 30, 0.12); color: var(--saffron-deep); font-size: 0.72rem; }
+    .sr-name { flex: 1; min-width: 0; font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sr-name mark { background: rgba(232, 135, 30, 0.22); color: inherit; border-radius: 3px; padding: 0 0.1em; }
+    .sr-meta { flex-shrink: 0; display: flex; align-items: center; gap: 0.35rem; }
+    .sr-kind { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.14rem 0.4rem; border-radius: 999px; border: 1px solid var(--border-soft); color: var(--ink-soft); }
+    .sr-kind[data-kind="guide"] { color: var(--saffron-deep); border-color: rgba(232, 135, 30, 0.3); }
+    .sr-kind[data-kind="game"] { color: var(--teal); border-color: rgba(15, 118, 110, 0.3); }
+    .search-empty { padding: 0.7rem 0.6rem; font-size: 0.78rem; color: var(--ink-soft); }
+    .search-tip { padding: 0.35rem 0.6rem 0.55rem; font-size: 0.64rem; color: var(--ink-soft); border-top: 1px solid var(--border-soft); margin-top: 0.3rem; }
 
-    [data-bs-theme="dark"] .search-results {
-      background: var(--surface-strong);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-    }
-    [data-bs-theme="dark"] .search-results .search-result:hover,
-    [data-bs-theme="dark"] .search-results .search-result.active { background: rgba(232, 135, 30, 0.16); }
-
-    .timer-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.5rem 0.7rem;
-      border-radius: 999px;
+    .count-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+      padding: 0.5rem 0.75rem; border-radius: 999px;
       background: linear-gradient(135deg, rgba(232, 135, 30, 0.16), rgba(232, 135, 30, 0.04));
-      border: 1px solid rgba(232, 135, 30, 0.22);
-      color: var(--saffron-deep);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(232, 135, 30, 0.22); color: var(--saffron-deep);
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace;
     }
-
-    [data-bs-theme="dark"] .timer-badge { color: var(--marigold); }
+    [data-bs-theme="dark"] .count-badge { color: var(--marigold); }
 
     /* ===== HERO ===== */
     .hero-banner {
-      position: relative;
-      z-index: 1;
-      padding: 2.2rem 1.6rem 1.6rem;
-      border-radius: 22px;
-      border: 1px solid var(--border-soft);
+      position: relative; z-index: 1; padding: 2.2rem 1.6rem 1.6rem;
+      border-radius: 22px; border: 1px solid var(--border-soft);
       background:
         radial-gradient(38rem 22rem at 108% -10%, rgba(232, 135, 30, 0.16), transparent 55%),
         radial-gradient(26rem 18rem at -8% 110%, rgba(15, 118, 110, 0.07), transparent 50%),
         linear-gradient(135deg, rgba(255, 253, 248, 0.5), rgba(255, 252, 244, 0.2));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
-
     [data-bs-theme="dark"] .hero-banner {
       background:
         radial-gradient(38rem 22rem at 108% -10%, rgba(232, 135, 30, 0.18), transparent 55%),
@@ -393,513 +232,149 @@
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 0.7rem;
-      padding: 0.32rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(232, 135, 30, 0.1);
-      border: 1px solid rgba(232, 135, 30, 0.18);
-      color: var(--saffron-deep);
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', monospace;
+      display: inline-flex; align-items: center; gap: 0.45rem; margin-bottom: 0.7rem;
+      padding: 0.32rem 0.7rem; border-radius: 999px;
+      background: rgba(232, 135, 30, 0.1); border: 1px solid rgba(232, 135, 30, 0.18);
+      color: var(--saffron-deep); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace;
     }
-
     [data-bs-theme="dark"] .eyebrow { color: var(--marigold); }
+    .seed { width: 6px; height: 6px; border-radius: 50%; background: var(--saffron); box-shadow: 0 0 0 3px rgba(232, 135, 30, 0.18); flex-shrink: 0; }
 
-    .seed {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--saffron);
-      box-shadow: 0 0 0 3px rgba(232, 135, 30, 0.18);
-      flex-shrink: 0;
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
-      font-weight: 700;
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      line-height: 0.98;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.7rem;
-      color: var(--ink);
-    }
-
+    .hero-title { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.98; letter-spacing: -0.01em; margin-bottom: 0.7rem; color: var(--ink); }
     .hero-title .saffron { color: var(--saffron-deep); font-style: italic; }
     [data-bs-theme="dark"] .hero-title .saffron { color: var(--marigold); }
 
-    .hero-rule {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      margin: 0 0 1rem;
-      width: 250px;
-    }
-    .hero-rule::before,
-    .hero-rule::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
-    }
-    .hero-rule .diamond {
-      width: 7px;
-      height: 7px;
-      transform: rotate(45deg);
-      background: var(--saffron);
-      border-radius: 1px;
-      box-shadow: 0 0 0 3px rgba(232, 135, 30, 0.15);
-      flex-shrink: 0;
-    }
+    .hero-rule { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 1rem; width: 250px; }
+    .hero-rule::before, .hero-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); }
+    .hero-rule .diamond { width: 7px; height: 7px; transform: rotate(45deg); background: var(--saffron); border-radius: 1px; box-shadow: 0 0 0 3px rgba(232, 135, 30, 0.15); flex-shrink: 0; }
 
-    .hero-copy {
-      max-width: 30rem;
-      font-size: 0.92rem;
-      line-height: 1.7;
-      color: var(--ink-soft);
-      margin-bottom: 1.2rem;
-    }
-
+    .hero-copy { max-width: 31rem; font-size: 0.92rem; line-height: 1.7; color: var(--ink-soft); margin-bottom: 1.2rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .quick-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 2.4rem;
-      padding: 0.55rem 0.85rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, var(--chip-bg), rgba(255, 252, 246, 0.72));
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-      line-height: 1.1;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 2.4rem; padding: 0.55rem 0.85rem; border-radius: 12px;
+      border: 1px solid var(--border-soft); background: linear-gradient(180deg, var(--chip-bg), rgba(255, 252, 246, 0.72));
+      color: var(--ink); font-size: 0.78rem; font-weight: 600; text-decoration: none; line-height: 1.1;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-
     [data-bs-theme="dark"] .quick-chip { background: linear-gradient(180deg, var(--chip-bg), rgba(40, 30, 17, 0.6)); }
-
-    .quick-chip:hover {
-      color: var(--saffron-deep);
-      border-color: var(--border-strong);
-      background: rgba(232, 135, 30, 0.1);
-      box-shadow: 0 8px 18px rgba(232, 135, 30, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .quick-chip.primary-chip {
-      background: linear-gradient(135deg, var(--saffron), #f7a54c);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 10px 22px rgba(232, 135, 30, 0.3);
-    }
-
+    .quick-chip:hover { color: var(--saffron-deep); border-color: var(--border-strong); background: rgba(232, 135, 30, 0.1); box-shadow: 0 8px 18px rgba(232, 135, 30, 0.12); transform: translateY(-1px); }
+    .quick-chip.primary-chip { background: linear-gradient(135deg, var(--saffron), #f7a54c); border-color: transparent; color: #fff; box-shadow: 0 10px 22px rgba(232, 135, 30, 0.3); }
     .quick-chip.primary-chip:hover { color: #fff; background: linear-gradient(135deg, #f17c12, #ffab47); }
 
+    .try-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.9rem; }
+    .try-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+    .try-chip { border: 1px dashed var(--border-strong); background: transparent; color: var(--ink-soft); border-radius: 999px; padding: 0.2rem 0.55rem; font-size: 0.68rem; cursor: pointer; }
+    .try-chip:hover { color: var(--saffron-deep); border-style: solid; }
+
     /* ===== MANDALA (signature) ===== */
-    .mandala-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .mandala-wrap::before {
-      content: "";
-      position: absolute;
-      inset: 12%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(232, 135, 30, 0.12), rgba(217, 164, 65, 0.05) 55%, transparent 70%);
-      filter: blur(2px);
-      pointer-events: none;
-    }
-
-    .mandala {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 18px 40px rgba(88, 58, 18, 0.18));
-    }
-
+    .mandala-wrap { display: flex; align-items: center; justify-content: center; position: relative; }
+    .mandala-wrap::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(232, 135, 30, 0.12), rgba(217, 164, 65, 0.05) 55%, transparent 70%); filter: blur(2px); pointer-events: none; }
+    .mandala { width: 100%; max-width: 340px; height: auto; display: block; filter: drop-shadow(0 18px 40px rgba(88, 58, 18, 0.18)); }
     [data-bs-theme="dark"] .mandala { filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.5)); }
-
-    .mandala-spin,
-    .mandala-spin-rev { transform-box: view-box; transform-origin: center; }
+    .mandala-spin, .mandala-spin-rev { transform-box: view-box; transform-origin: center; }
     .mandala-spin { animation: mandala-spin 160s linear infinite; }
     .mandala-spin-rev { animation: mandala-spin-rev 96s linear infinite; }
     @keyframes mandala-spin { to { transform: rotate(360deg); } }
     @keyframes mandala-spin-rev { to { transform: rotate(-360deg); } }
+    .mandala-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .mandala-center span { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); background: var(--surface-strong); border: 1px solid var(--border-soft); border-radius: 999px; padding: 0.35rem 0.8rem; box-shadow: var(--shadow-card); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .mandala-spin,
-      .mandala-spin-rev { animation: none; }
-      html { scroll-behavior: auto; }
-    }
-
-    /* ===== HUB STATS ===== */
-    .hub-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.4rem;
-      margin-top: 1.5rem;
-    }
-
-    .hub-stat {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 0.12rem;
-      padding: 0.85rem 0.9rem;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, var(--panel-bg), rgba(255, 252, 246, 0.35));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .hub-stat::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
-      pointer-events: none;
-    }
-
-    .stat-label {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--ink-soft);
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .stat-label::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--saffron);
-    }
-    .stat-value {
-      color: var(--ink);
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1;
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
-    }
+    /* ===== STATS ===== */
+    .hub-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 1.5rem; }
+    .hub-stat { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.12rem; padding: 0.85rem 0.9rem; border-radius: 14px; border: 1px solid var(--border-soft); background: linear-gradient(180deg, var(--panel-bg), rgba(255, 252, 246, 0.35)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+    .stat-label { display: flex; align-items: center; gap: 0.35rem; color: var(--ink-soft); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+    .stat-label::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--saffron); }
+    .stat-value { color: var(--ink); font-size: 1.5rem; font-weight: 700; line-height: 1; font-family: 'Cormorant Garamond', Georgia, serif; }
     .stat-note { color: var(--ink-soft); font-size: 0.68rem; line-height: 1.35; }
 
     /* ===== SECTIONS ===== */
-    .section-panel {
-      position: relative;
-      background: linear-gradient(180deg, var(--panel-bg), rgba(255, 252, 246, 0.3));
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 1rem;
-      height: 100%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
+    .section-panel { position: relative; background: linear-gradient(180deg, var(--panel-bg), rgba(255, 252, 246, 0.3)); border: 1px solid var(--border-soft); border-radius: 20px; padding: 1rem; height: 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); }
     [data-bs-theme="dark"] .section-panel { background: linear-gradient(180deg, var(--panel-bg), rgba(34, 26, 15, 0.3)); }
-
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--saffron-deep);
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', monospace;
-      margin-bottom: 0.5rem;
-    }
-
+    .section-kicker { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--saffron-deep); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; margin-bottom: 0.5rem; }
     [data-bs-theme="dark"] .section-kicker { color: var(--marigold); }
+    .section-heading { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.5rem; line-height: 1.05; color: var(--ink); margin-bottom: 0.2rem; }
+    .recent-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
-    .section-heading {
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
-      font-weight: 700;
-      font-size: 1.5rem;
-      line-height: 1.05;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-
-    .learning-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.55rem;
-    }
-
-    .learning-grid .quick-chip {
-      width: 100%;
-      justify-content: flex-start;
-      min-height: 2.5rem;
-      border-radius: 12px;
-      padding-inline: 0.8rem;
-    }
-
-    /* ===== APPS ===== */
-    .cat-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
+    /* ===== INTEREST BEADS / CATALOG ===== */
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .cat-tab {
-      min-height: 2.15rem;
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--chip-bg);
-      color: var(--ink-soft);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      min-height: 2.2rem; padding: 0.45rem 0.85rem; border-radius: 999px;
+      border: 1px solid var(--border-soft); background: var(--chip-bg); color: var(--ink-soft);
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-
     [data-bs-theme="dark"] .cat-tab { background: rgba(40, 30, 17, 0.5); }
+    .cat-tab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); box-shadow: 0 0 0 2px transparent; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+    .cat-tab:hover { transform: translateY(-1px); color: var(--ink); border-color: var(--border-strong); }
+    .cat-tab.active { background: linear-gradient(135deg, var(--saffron), #f7a54c); border-color: transparent; color: #fff; box-shadow: 0 8px 16px rgba(232, 135, 30, 0.2); }
+    .cat-tab.active::before { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.32); transform: scale(1.15); }
 
-    .cat-tab::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--border-strong);
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .cat-tab:hover {
-      transform: translateY(-1px);
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
-
-    .cat-tab.active {
-      background: linear-gradient(135deg, var(--saffron), #f7a54c);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 8px 16px rgba(232, 135, 30, 0.2);
-    }
-
-    .cat-tab.active::before {
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
-      transform: scale(1.15);
-    }
-
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.8rem;
-    }
-
-    .app-card {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      min-height: 100%;
-      padding: 0.9rem;
-      border-radius: 18px;
-      border: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, var(--card), rgba(255, 252, 246, 0.55));
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    [data-bs-theme="dark"] .app-card { background: linear-gradient(180deg, rgba(40, 30, 17, 0.9), rgba(46, 34, 20, 0.6)); }
-
-    .app-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, rgba(232, 135, 30, 0), var(--saffron), var(--teal));
-      opacity: 0;
-      transition: opacity 0.22s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-      box-shadow: 0 22px 34px rgba(88, 58, 18, 0.14);
-    }
-
-    .app-card:hover::before { opacity: 1; }
-
-    .app-icon {
-      width: 2.7rem;
-      height: 2.7rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      background: radial-gradient(circle at 30% 25%, rgba(255, 178, 87, 0.3), rgba(232, 135, 30, 0.14));
-      border: 1px solid rgba(232, 135, 30, 0.22);
-      color: var(--saffron-deep);
-      font-size: 0.98rem;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    [data-bs-theme="dark"] .app-icon { color: var(--marigold); }
-
-    .app-name {
-      color: var(--ink);
-      font-size: 0.94rem;
-      font-weight: 600;
-      line-height: 1.25;
-      margin-bottom: 0;
-    }
-
-    .app-desc {
-      color: var(--ink-soft);
-      font-size: 0.76rem;
-      line-height: 1.55;
-      margin-bottom: 0;
-      flex-grow: 1;
-    }
-
-    .app-meta { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-
-    .meta-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      min-height: 1.6rem;
-      padding: 0.22rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(122, 91, 44, 0.08);
-      border: 1px solid var(--border-soft);
-      color: var(--ink-soft);
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .meta-badge::before {
-      content: "\25C7";
-      font-size: 0.55rem;
-      color: var(--saffron);
-    }
-
-    .results-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      min-height: 2rem;
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--chip-bg);
-      color: var(--ink-soft);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
+    .results-pill { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; padding: 0.38rem 0.75rem; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--chip-bg); color: var(--ink-soft); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; font-family: 'JetBrains Mono', monospace; }
     [data-bs-theme="dark"] .results-pill { background: rgba(40, 30, 17, 0.5); }
-
     .results-pill i { color: var(--saffron); }
 
-    .empty-state {
-      padding: 1.6rem 1rem;
-      text-align: center;
-      border: 1px dashed rgba(122, 91, 44, 0.3);
-      border-radius: 16px;
-      color: var(--ink-soft);
-      background: rgba(255, 252, 246, 0.26);
-      font-size: 0.84rem;
-    }
+    .interest-group { margin-top: 1.25rem; }
+    .interest-group:first-child { margin-top: 0.6rem; }
+    .interest-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .interest-title { display: flex; align-items: center; gap: 0.6rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); margin: 0; }
+    .interest-title i { width: 1.9rem; height: 1.9rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(232, 135, 30, 0.12); color: var(--saffron-deep); font-size: 0.78rem; }
+    .interest-hint { font-size: 0.72rem; color: var(--ink-soft); max-width: 34rem; margin: 0; }
+    .interest-count { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); }
 
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 0.7rem; }
+    .app-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.5rem; min-height: 100%; padding: 0.9rem; border-radius: 18px; border: 1px solid var(--border-soft); background: linear-gradient(180deg, var(--card), rgba(255, 252, 246, 0.55)); text-decoration: none; color: inherit; box-shadow: var(--shadow-card); transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
+    [data-bs-theme="dark"] .app-card { background: linear-gradient(180deg, rgba(40, 30, 17, 0.9), rgba(46, 34, 20, 0.6)); }
+    .app-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, rgba(232, 135, 30, 0), var(--saffron), var(--teal)); opacity: 0; transition: opacity 0.22s ease; }
+    .app-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 22px 34px rgba(88, 58, 18, 0.14); }
+    .app-card:hover::before { opacity: 1; }
+
+    .app-top { display: flex; align-items: flex-start; gap: 0.6rem; }
+    .app-icon { width: 2.7rem; height: 2.7rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: radial-gradient(circle at 30% 25%, rgba(255, 178, 87, 0.3), rgba(232, 135, 30, 0.14)); border: 1px solid rgba(232, 135, 30, 0.22); color: var(--saffron-deep); font-size: 0.98rem; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+    [data-bs-theme="dark"] .app-icon { color: var(--marigold); }
+    .app-heading { min-width: 0; flex: 1; }
+    .app-name { color: var(--ink); font-size: 0.92rem; font-weight: 600; line-height: 1.25; margin-bottom: 0.1rem; }
+    .app-sub { color: var(--ink-soft); font-size: 0.66rem; font-family: 'JetBrains Mono', monospace; line-height: 1.35; }
+    .kind-badge { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.42rem; border-radius: 999px; border: 1px solid var(--border-soft); color: var(--ink-soft); }
+    .kind-badge[data-kind="guide"] { color: var(--saffron-deep); border-color: rgba(232, 135, 30, 0.32); background: rgba(232, 135, 30, 0.06); }
+    .kind-badge[data-kind="game"] { color: var(--teal); border-color: rgba(15, 118, 110, 0.3); background: rgba(15, 118, 110, 0.06); }
+    .kind-badge[data-kind="tool"] { color: var(--ink-soft); }
+    .app-desc { color: var(--ink-soft); font-size: 0.76rem; line-height: 1.55; margin-bottom: 0; flex-grow: 1; }
+    .card-hello { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--ink); background: rgba(122, 91, 44, 0.07); border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.3rem 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-bs-theme="dark"] .card-hello { background: rgba(0, 0, 0, 0.25); }
+    .app-meta { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .meta-badge { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.6rem; padding: 0.22rem 0.55rem; border-radius: 999px; background: rgba(122, 91, 44, 0.08); border: 1px solid var(--border-soft); color: var(--ink-soft); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+    .meta-badge::before { content: "\25C7"; font-size: 0.55rem; color: var(--saffron); }
+    .seal { width: 1.35rem; height: 1.35rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; background: var(--ink); color: var(--surface-strong); font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; font-weight: 800; letter-spacing: 0.02em; }
+    [data-bs-theme="dark"] .seal { background: var(--marigold); color: #1b130b; }
+    .level-dots { display: inline-flex; align-items: center; gap: 0.2rem; }
+    .level-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-soft); display: inline-block; }
+    .level-dots i.on { background: var(--saffron); }
+    .level-dots i.on.teal { background: var(--teal); }
+
+    .empty-state { padding: 1.6rem 1rem; text-align: center; border: 1px dashed rgba(122, 91, 44, 0.3); border-radius: 16px; color: var(--ink-soft); background: rgba(255, 252, 246, 0.26); font-size: 0.84rem; }
     [data-bs-theme="dark"] .empty-state { background: rgba(40, 30, 17, 0.3); }
 
-    .back-to-top {
-      position: fixed;
-      right: 1.1rem;
-      bottom: 1.1rem;
-      z-index: 1030;
-      width: 2.7rem;
-      height: 2.7rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: linear-gradient(180deg, var(--surface-strong), var(--surface));
-      color: var(--ink-soft);
-      font-size: 0.92rem;
-      box-shadow: var(--shadow-card);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
+    .back-to-top { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 1030; width: 2.7rem; height: 2.7rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--border-soft); background: linear-gradient(180deg, var(--surface-strong), var(--surface)); color: var(--ink-soft); font-size: 0.92rem; box-shadow: var(--shadow-card); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease, border-color 0.2s ease; }
     .back-to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
     .back-to-top:hover { color: var(--saffron-deep); border-color: var(--border-strong); }
 
-    .site-footer {
-      margin-top: 1rem;
-      padding: 1.1rem 1rem 0.9rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      background: linear-gradient(180deg, var(--panel-bg), rgba(255, 252, 246, 0.28));
-      color: var(--ink-soft);
-      font-size: 0.74rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
+    .site-footer { margin-top: 1rem; padding: 1.1rem 1rem 0.9rem; border: 1px solid var(--border-soft); border-radius: 18px; background: linear-gradient(180deg, var(--panel-bg), rgba(255, 252, 246, 0.28)); color: var(--ink-soft); font-size: 0.74rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
     [data-bs-theme="dark"] .site-footer { background: linear-gradient(180deg, rgba(34, 26, 15, 0.6), rgba(32, 24, 14, 0.3)); }
-
     .site-footer a { color: var(--saffron-deep); text-decoration: none; font-weight: 600; }
     [data-bs-theme="dark"] .site-footer a { color: var(--marigold); }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal.in-view { opacity: 1; transform: none; }
 
     @media (max-width: 991.98px) {
       .hero-banner { padding: 1.5rem 1rem 1.2rem; }
       .hub-stats { grid-template-columns: repeat(2, 1fr); }
-      .app-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .card-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
       .mandala { max-width: 260px; }
     }
-
     @media (max-width: 767.98px) {
       .hero-shell { padding: 0.5rem; }
       .glass-card { border-radius: 20px; }
@@ -907,19 +382,176 @@
       .top-tools { flex-wrap: wrap; gap: 0.4rem; }
       .header-search-wrap { order: 10; width: 100%; }
       .section-panel, .hero-banner { border-radius: 16px; }
-      .learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .app-grid { gap: 0.5rem; }
+      .card-grid { gap: 0.5rem; }
     }
-
     @media (max-width: 575.98px) {
       .hero-title { font-size: 2.2rem; }
       .top-tools { padding: 0.45rem; }
-      .top-tools button { width: 2.2rem; height: 2.2rem; font-size: 0.8rem; }
-      .learning-grid { grid-template-columns: 1fr; }
-      .app-grid { grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+      .top-tools > button { width: 2.2rem; height: 2.2rem; font-size: 0.8rem; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 0.45rem; }
       .app-card { padding: 0.7rem; }
       .app-icon { width: 2.1rem; height: 2.1rem; font-size: 0.8rem; }
       .mandala { max-width: 210px; }
+      .mandala-center span { font-size: 1rem; }
+    }
+    /* ===== INTEREST MALA (interactive orbit) ===== */
+    .mala-wrap { padding: 0.4rem; }
+    .mala-orbit { position: absolute; inset: 0; pointer-events: none; }
+    .orbit-bead {
+      position: absolute; left: 50%; top: 50%;
+      width: 2.05rem; height: 2.05rem; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid var(--border-strong);
+      background: linear-gradient(145deg, var(--chip-bg), var(--surface-muted));
+      color: var(--ink-soft); font-size: 0.72rem; cursor: pointer; pointer-events: auto;
+      box-shadow: 0 6px 14px rgba(88, 58, 18, 0.12);
+      transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--orbit-r))) rotate(calc(-1 * var(--a)));
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .mala-orbit { --orbit-r: 158px; }
+    .orbit-bead:hover {
+      color: var(--saffron-deep); border-color: var(--saffron);
+      box-shadow: 0 0 0 4px rgba(232, 135, 30, 0.12), 0 10px 20px rgba(88, 58, 18, 0.16);
+      transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--orbit-r))) rotate(calc(-1 * var(--a))) scale(1.14);
+    }
+    .orbit-bead.active {
+      background: linear-gradient(135deg, var(--saffron), #f7a54c);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 0 0 5px rgba(232, 135, 30, 0.16), 0 10px 22px rgba(232, 135, 30, 0.35);
+    }
+
+    /* ===== COMMAND BAR + PALETTE ===== */
+    .top-tools > .command-chip {
+      width: auto; min-height: 2.5rem; padding: 0 0.65rem; gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .command-chip kbd {
+      padding: 0.12rem 0.35rem; border-radius: 6px; border: 1px solid var(--border-soft);
+      background: var(--surface-muted); color: var(--ink-soft); font-family: inherit; font-size: 0.58rem;
+    }
+    .palette-backdrop {
+      position: fixed; inset: 0; z-index: 1055; display: none;
+      align-items: flex-start; justify-content: center; padding: 8vh 1rem 1rem;
+      background: rgba(18, 11, 5, 0.48); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    }
+    .palette-backdrop.open { display: flex; animation: fadeIn 0.18s ease; }
+    .palette {
+      width: min(640px, 100%); max-height: 78vh; display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 20px; border: 1px solid var(--border-strong);
+      background: var(--surface-strong); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.38);
+      animation: paletteIn 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .palette-head { display: flex; align-items: center; gap: 0.65rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border-soft); }
+    .palette-head > i { color: var(--saffron); }
+    .palette-head input {
+      flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+      color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-size: 0.94rem;
+    }
+    .palette-head input::placeholder { color: var(--ink-soft); opacity: 0.9; }
+    .palette-head kbd {
+      padding: 0.16rem 0.4rem; border-radius: 6px; border: 1px solid var(--border-soft);
+      color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 0.56rem;
+    }
+    .palette-list { overflow-y: auto; padding: 0.5rem; }
+    .palette-group {
+      padding: 0.55rem 0.6rem 0.3rem; color: var(--ink-soft);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .palette-item {
+      display: flex; align-items: center; gap: 0.65rem; width: 100%;
+      padding: 0.6rem; border-radius: 11px; color: var(--ink); text-decoration: none;
+      transition: background 0.14s ease;
+    }
+    .palette-item:hover, .palette-item.active { background: rgba(232, 135, 30, 0.12); }
+    .palette-item .sr-name { font-size: 0.84rem; }
+    .palette-foot {
+      padding: 0.55rem 1rem; border-top: 1px solid var(--border-soft); color: var(--ink-soft);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.04em;
+    }
+
+    /* ===== BEAD OF THE MOMENT ===== */
+    .spotlight-card {
+      position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 0.8rem; padding: 0.8rem 0.9rem 0.8rem 1.05rem;
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      background: linear-gradient(120deg, rgba(232, 135, 30, 0.11), rgba(15, 118, 110, 0.06) 72%, rgba(217, 164, 65, 0.08));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .spotlight-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(var(--saffron), var(--teal));
+    }
+    .spotlight-pulse {
+      width: 2.5rem; height: 2.5rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: rgba(232, 135, 30, 0.12); color: var(--saffron-deep);
+      box-shadow: 0 0 0 0 rgba(232, 135, 30, 0.32); animation: beadPulse 2.8s ease-out infinite;
+    }
+    [data-bs-theme="dark"] .spotlight-pulse { color: var(--marigold); }
+    .spotlight-copy { flex: 1; min-width: 12rem; }
+    .spotlight-kicker {
+      display: block; color: var(--saffron-deep); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    [data-bs-theme="dark"] .spotlight-kicker { color: var(--marigold); }
+    .spotlight-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+    .spotlight-desc { color: var(--ink-soft); font-size: 0.74rem; line-height: 1.45; }
+    .spotlight-card.swap .spotlight-copy, .spotlight-card.swap .spotlight-pulse { animation: swapIn 0.42s ease; }
+
+    /* ===== SCROLL THREAD ===== */
+    .scroll-thread {
+      position: fixed; left: max(0.65rem, calc((100vw - 1240px) / 2 - 1.2rem)); top: 25%; height: 50%; width: 2px;
+      z-index: 1; display: none; border-radius: 2px; background: var(--border-soft);
+    }
+    @media (min-width: 1200px) { .scroll-thread { display: block; } }
+    .scroll-thread .thread-fill {
+      position: absolute; left: 0; top: 0; width: 100%; height: var(--thread, 0%);
+      border-radius: inherit; background: linear-gradient(var(--saffron), var(--teal)); transition: height 0.12s linear;
+    }
+    .scroll-thread .thread-bead {
+      position: absolute; left: 50%; top: var(--thread, 0%); width: 10px; height: 10px; border-radius: 50%;
+      background: var(--saffron); box-shadow: 0 0 0 4px rgba(232, 135, 30, 0.16);
+      transform: translate(-50%, -50%); transition: top 0.12s linear;
+    }
+    .scroll-thread .thread-label {
+      position: absolute; left: 13px; top: var(--thread, 0%); transform: translateY(-50%);
+      white-space: nowrap; color: var(--ink-soft); opacity: 0.8;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+
+    /* ===== STAGGERED CARDS + FLASH ===== */
+    .interest-group.in-view .app-card {
+      opacity: 0; animation: cardIn 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 38ms);
+    }
+    .app-card.flash { animation: cardFlash 0.95s ease !important; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(13px) scale(0.985); } to { opacity: 1; transform: none; } }
+    @keyframes cardFlash {
+      0%, 100% { box-shadow: var(--shadow-card); }
+      35% { box-shadow: 0 0 0 3px rgba(232, 135, 30, 0.52), 0 18px 40px rgba(232, 135, 30, 0.24); }
+    }
+    @keyframes beadPulse {
+      0% { box-shadow: 0 0 0 0 rgba(232, 135, 30, 0.34); }
+      70% { box-shadow: 0 0 0 13px rgba(232, 135, 30, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 135, 30, 0); }
+    }
+    @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes paletteIn { from { opacity: 0; transform: translateY(-12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 991.98px) { .mala-orbit { --orbit-r: 124px; } }
+    @media (max-width: 575.98px) {
+      .mala-orbit { --orbit-r: 99px; }
+      .orbit-bead { width: 1.75rem; height: 1.75rem; font-size: 0.62rem; }
+      .spotlight-card { padding: 0.7rem 0.8rem 0.7rem 0.95rem; }
+      .palette-backdrop { padding-top: 4vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .mandala-spin, .mandala-spin-rev, .spotlight-pulse { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .interest-group.in-view .app-card { opacity: 1; animation: none; }
+      .app-card.flash, .spotlight-card.swap .spotlight-copy, .spotlight-card.swap .spotlight-pulse,
+      .palette-backdrop.open, .palette { animation: none; }
     }
   </style>
 </head>
@@ -927,74 +559,51 @@
   <div class="hero-shell py-2">
     <main class="glass-card hero-card">
       <div class="top-tools">
-        <button onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn" aria-label="Toggle dark or light mode">
-          <i class="fas fa-moon"></i>
-        </button>
+        <button type="button" onclick="toggleTheme()" title="Toggle dark/light mode" id="themeBtn" aria-label="Toggle dark or light mode"><i class="fas fa-moon"></i></button>
 
         <div class="header-search-wrap">
           <div class="search-box" id="searchBox">
             <i class="fas fa-search search-glyph" aria-hidden="true"></i>
-            <input id="searchInput" type="text" class="form-control" placeholder="Search pages, categories, features..." aria-label="Search pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchResults" />
+            <input id="searchInput" type="text" class="form-control" placeholder="Search tools, games and guides…" aria-label="Search the whole catalog" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchResults" />
             <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" tabindex="-1"><i class="fas fa-xmark" aria-hidden="true"></i></button>
             <span class="search-hint" id="searchHint">/</span>
             <div class="search-results" id="searchResults" role="listbox" aria-label="Matching pages"></div>
           </div>
         </div>
 
-        <div class="timer-badge">
-          <i class="fas fa-layer-group"></i>
-          <span id="appCount">0 Apps</span>
-        </div>
+        <button type="button" class="command-chip" id="paletteBtn" title="Command search — Ctrl or Command + K" aria-label="Open command search"><i class="fas fa-bolt text-saffron" aria-hidden="true"></i><kbd>⌘K</kbd></button>
 
-        <button onclick="scrollToApps()" title="Browse Apps" aria-label="Browse apps">
-          <i class="fas fa-compass"></i>
-        </button>
+        <span class="count-badge"><i class="fas fa-layer-group" aria-hidden="true"></i><span id="topCount">All pages</span></span>
+
+        <button type="button" onclick="scrollToCatalog()" title="Browse by interest" aria-label="Browse by interest"><i class="fas fa-compass"></i></button>
       </div>
 
-      <!-- ===== HERO ===== -->
+      <!-- HERO -->
       <section class="hero-banner mb-2">
         <div class="row align-items-center g-4">
           <div class="col-lg-6">
-            <span class="eyebrow"><span class="seed"></span> Smart workspace hub</span>
-            <h1 class="hero-title">Jap <span class="saffron">App Hub</span></h1>
+            <span class="eyebrow"><span class="seed"></span> One catalog · eight interests</span>
+            <h1 class="hero-title">Jap <span class="saffron">Hub</span></h1>
             <div class="hero-rule" aria-hidden="true"><span class="diamond"></span></div>
-            <p class="hero-copy">A calm corner for chanting tools, games, utilities, and study references &mdash; everything you reach for, in one turn of the mala.</p>
+            <p class="hero-copy">Tools, games and guides on one shelf. No “apps here, learning there” — just pick what you want to do today and follow that bead of the mala.</p>
             <div class="hero-actions">
-              <a class="quick-chip primary-chip" href="#apps">
-                <i class="fas fa-grid-2"></i>
-                Explore all pages
-              </a>
-              <a class="quick-chip" href="jap.html">
-                <i class="fas fa-dharmachakra"></i>
-                Open Jap
-              </a>
-              <a class="quick-chip" href="switchword.html">
-                <i class="fas fa-wand-sparkles"></i>
-                Open Switchword
-              </a>
+              <a class="quick-chip primary-chip" href="#catalog"><i class="fas fa-grid-2"></i> Choose an interest</a>
+              <button type="button" class="quick-chip" onclick="surpriseMe()"><i class="fas fa-shuffle"></i> Surprise me</button>
+              <a class="quick-chip" href="jap.html"><i class="fas fa-dharmachakra"></i> Open Jap</a>
+            </div>
+            <div class="try-row">
+              <span class="try-label">Try</span>
+              <button type="button" class="try-chip" data-try="python">python</button>
+              <button type="button" class="try-chip" data-try="interview">interview</button>
+              <button type="button" class="try-chip" data-try="game">game</button>
+              <button type="button" class="try-chip" data-try="docker">docker</button>
             </div>
 
             <div class="hub-stats">
-              <div class="hub-stat">
-                <span class="stat-label">Pages</span>
-                <span class="stat-value" id="statPages">0</span>
-                <span class="stat-note">Centralized access.</span>
-              </div>
-              <div class="hub-stat">
-                <span class="stat-label">Categories</span>
-                <span class="stat-value" id="statCategories">0</span>
-                <span class="stat-note">Filter and jump.</span>
-              </div>
-              <div class="hub-stat">
-                <span class="stat-label">Framework</span>
-                <span class="stat-value">BS5</span>
-                <span class="stat-note">CDN assets, glass.</span>
-              </div>
-              <div class="hub-stat">
-                <span class="stat-label">Theme</span>
-                <span class="stat-value">Glass</span>
-                <span class="stat-note">Dark mode support.</span>
-              </div>
+              <div class="hub-stat"><span class="stat-label">Pages</span><span class="stat-value" id="statPages">0</span><span class="stat-note">One catalog.</span></div>
+              <div class="hub-stat"><span class="stat-label">Interests</span><span class="stat-value" id="statInterests">0</span><span class="stat-note">Pick your path.</span></div>
+              <div class="hub-stat"><span class="stat-label">Guides</span><span class="stat-value" id="statGuides">0</span><span class="stat-note">Offline reading.</span></div>
+              <div class="hub-stat"><span class="stat-label">Tools</span><span class="stat-value" id="statTools">0</span><span class="stat-note">Ready to open.</span></div>
             </div>
           </div>
 
@@ -1013,18 +622,7 @@
                   <circle cx="160" cy="160" r="150" stroke="#e8871e" stroke-opacity="0.85" stroke-width="2.6" stroke-dasharray="3 5.73" stroke-linecap="round"/>
                   <circle cx="160" cy="160" r="150" stroke="#0f766e" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="1 3"/>
                   <g stroke="#c2410c" stroke-opacity="0.7" stroke-width="1.5">
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(0 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(30 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(60 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(90 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(120 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(150 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(180 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(210 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(240 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(270 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(300 160 160)"/>
-                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(330 160 160)"/>
+                    <ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(0 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(30 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(60 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(90 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(120 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(150 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(180 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(210 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(240 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(270 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(300 160 160)"/><ellipse cx="160" cy="52" rx="22" ry="50" transform="rotate(330 160 160)"/>
                   </g>
                 </g>
                 <g class="mandala-spin-rev">
@@ -1033,497 +631,754 @@
                   <circle cx="160" cy="160" r="42" stroke="#c2410c" stroke-opacity="0.5" stroke-width="1.1"/>
                 </g>
                 <g fill="#e8871e" fill-opacity="0.9">
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(0 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(45 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(90 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(135 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(180 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(225 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(270 160 160)"/>
-                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(315 160 160)"/>
-                  <circle cx="160" cy="160" r="8" fill="#fff" fill-opacity="0.85"/>
-                  <circle cx="160" cy="160" r="4" fill="#c2410c"/>
+                  <ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(0 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(45 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(90 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(135 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(180 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(225 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(270 160 160)"/><ellipse cx="160" cy="130" rx="5" ry="15" transform="rotate(315 160 160)"/>
+                  <circle cx="160" cy="160" r="8" fill="#fff" fill-opacity="0.85"/><circle cx="160" cy="160" r="4" fill="#c2410c"/>
                 </g>
               </svg>
+              <div class="mala-orbit" id="malaOrbit" aria-label="Interest mala"></div>
+              <div class="mandala-center"><span id="mandalaCount">One mala</span></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== QUICK ACCESS ===== -->
-      <section class="section-panel mb-2">
-        <div class="d-flex align-items-center gap-2 mb-1">
-          <span class="section-kicker"><span class="seed"></span>Quick access</span>
-        </div>
-        <div class="section-heading mb-2">Shortcuts and recent pages</div>
-        <div class="d-flex flex-wrap gap-2" id="recentRow"></div>
-      </section>
-
-      <!-- ===== LEARNING ===== -->
+      <!-- QUICK ACCESS -->
       <section class="section-panel mb-2">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
-          <div>
-            <span class="section-kicker mb-1"><span class="seed"></span>Learning resources</span>
-            <div class="section-heading mt-1">Guides and study references</div>
-          </div>
-          <span class="text-muted-custom" style="font-size:0.7rem">42 guides live in the Learning library.</span>
+          <div><span class="section-kicker"><span class="seed"></span>Quick access</span><div class="section-heading">Your next bead</div></div>
+          <button type="button" class="try-chip" onclick="surpriseMe()"><i class="fas fa-shuffle me-1"></i>Pick for me</button>
         </div>
-
-        <div class="learning-grid">
-          <a class="quick-chip w-100 justify-content-start" href="learning/" style="min-height:3.2rem"><i class="fas fa-passport"></i> Open the Learning library — 42 offline guides for starting a new language</a>
+        <div class="spotlight-card" id="spotlightCard" aria-live="polite">
+          <span class="spotlight-pulse" id="spotlightIcon" aria-hidden="true"><i class="fas fa-sparkles"></i></span>
+          <span class="spotlight-copy">
+            <span class="spotlight-kicker">Bead of the moment</span>
+            <span class="spotlight-name d-block" id="spotlightName">Loading…</span>
+            <span class="spotlight-desc d-block" id="spotlightDesc"></span>
+          </span>
+          <a class="quick-chip primary-chip" id="spotlightLink" href="#catalog"><i class="fas fa-arrow-up-right-from-square"></i> Open page</a>
         </div>
+        <div class="recent-row" id="recentRow"></div>
       </section>
 
-      <!-- ===== APPS ===== -->
-      <section class="section-panel" id="apps">
-        <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
-          <div class="d-flex">
-            <div class="cat-tabs" id="categoryTabs"></div>
+      <!-- CATALOG -->
+      <section class="section-panel" id="catalog">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+          <div>
+            <span class="section-kicker mb-1"><span class="seed"></span>One catalog</span>
+            <div class="section-heading mt-1">Sorted by what you came for</div>
           </div>
-          <div class="results-pill">
-            <i class="fas fa-filter"></i>
-            <span id="resultsLabel">0 results</span>
-          </div>
+          <div class="results-pill"><i class="fas fa-filter"></i><span id="resultsLabel">Loading catalog…</span></div>
         </div>
 
-        <div class="app-grid" id="appGrid"></div>
+        <div class="cat-tabs" id="interestTabs" role="group" aria-label="Filter by interest"></div>
+        <div id="catalogGroups"></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span><i class="fas fa-dharmachakra text-saffron me-1"></i>Jap App Hub &mdash; offline study &amp; tool workspace</span>
+      <span><i class="fas fa-dharmachakra text-saffron me-1"></i>Jap Hub &mdash; one offline workspace for tools, games and guides</span>
       <span class="d-flex gap-2 align-items-center">
         <a href="https://github.com/chamanrastogi/jap" target="_blank" rel="noopener"><i class="fab fa-github me-1"></i>GitHub</a>
-        <span>&middot;</span>
-        <span>&copy; 2026</span>
+        <span>&middot;</span><span>&copy; 2026</span>
       </span>
     </footer>
   </div>
 
+  <div class="scroll-thread" aria-hidden="true">
+    <span class="thread-fill"></span><span class="thread-bead"></span><span class="thread-label" id="threadLabel">Top</span>
+  </div>
+
+  <div class="palette-backdrop" id="paletteBackdrop" role="dialog" aria-modal="true" aria-label="Command search">
+    <div class="palette">
+      <div class="palette-head">
+        <i class="fas fa-bolt" aria-hidden="true"></i>
+        <input id="paletteInput" type="text" placeholder="Type a page, tag or interest…" aria-label="Search all pages" autocomplete="off" spellcheck="false" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-list" id="paletteResults" role="listbox" aria-label="Matching pages"></div>
+      <div class="palette-foot">↑↓ move · Enter open · Ctrl/⌘ + K toggle</div>
+    </div>
+  </div>
+
   <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+
   <script>
-    const STORAGE_KEYS = {
-      theme: 'hub_theme',
-      recent: 'hub_recent_apps'
-    };
+    const STORAGE_KEYS = { theme: 'hub_theme', recent: 'hub_recent_apps' };
+
+    const INTERESTS = [
+      { key: 'all',      label: 'Everything',       icon: 'fa-asterisk',     hint: 'All tools, games and guides in one place.' },
+      { key: 'calm',     label: 'Chant & focus',    icon: 'fa-dharmachakra', hint: 'Mantra counters and switchword chanting.' },
+      { key: 'play',     label: 'Play & puzzle',    icon: 'fa-dice',         hint: 'A quick game when you need a break.' },
+      { key: 'start',    label: 'Start simple',     icon: 'fa-seedling',     hint: 'Your first line of code, gently explained.' },
+      { key: 'web',      label: 'Build websites',   icon: 'fa-globe',        hint: 'HTML to React, Next.js, Angular and Vue.' },
+      { key: 'backend',  label: 'Backend & jobs',   icon: 'fa-server',       hint: 'PHP, Python, Node, APIs and cloud.' },
+      { key: 'data',     label: 'Work with data',   icon: 'fa-database',     hint: 'Python, SQL and document storage.' },
+      { key: 'ship',     label: 'Ship & maintain',  icon: 'fa-rocket',       hint: 'Git, shell, Docker and CI/CD.' },
+      { key: 'practice', label: 'Practice & hired', icon: 'fa-bolt',         hint: 'Interview drills, cases and roadmaps.' }
+    ];
 
     const APPS = [
-      {
-        name: 'Jap Mantra Machine',
-        file: 'jap.html',
-        icon: 'fa-dharmachakra',
-        category: 'Spiritual',
-        desc: 'Tap-based mantra counter with target tracking, auto mode, recent mantras, and Hindi display.',
-        tags: ['mantra', 'counter', 'hindi', 'audio']
-      },
-      {
-        name: 'Switchword Jap Machine',
-        file: 'switchword.html',
-        icon: 'fa-wand-sparkles',
-        category: 'Spiritual',
-        desc: 'Switchword chanting page with presets, categories, target counts, and ambient sound.',
-        tags: ['switchword', 'manifestation', 'counter', 'presets']
-      },
-      {
-        name: 'Cube Runner X',
-        file: 'game.html',
-        icon: 'fa-cube',
-        category: 'Games',
-        desc: 'Fast action runner with character selection, tracks, missions, and touch controls.',
-        tags: ['runner', 'arcade', 'threejs', 'mobile']
-      },
-       {
-        name: 'Memory game',
-        file: 'mgame.html',
-        icon: 'fa-id-card',
-        category: 'Games',
-        desc: 'Responsive Memory app.',
-        tags: ['arcade', 'mobile']
-      },
-      {
-         name: 'Sudoku',
-         file: 'sudoku.html',
-         icon: 'fa-table-cells-large',
-         category: 'Games',
-         desc: 'Responsive Sudoku app with multiple difficulty levels, notes mode, hints, and timer.',
-         tags: ['puzzle', 'brain', 'numbers', 'timer']
-       },
-        {
-          name: 'Tic Tac Toe',
-          file: 'tictactoe.html',
-          icon: 'fa-hashtag',
-          category: 'Games',
-          desc: 'Modern Tic Tac Toe with PvP, AI (Easy/Medium/Hard), and Online Multiplayer modes. Neon theme with animations.',
-          tags: ['game', 'multiplayer', 'ai', 'puzzle', 'online', 'firebase']
-        },
-      {
-        name: 'Holiday Calendar',
-        file: 'holiday.html',
-        icon: 'fa-calendar-days',
-        category: 'Utility',
-        desc: 'Corporate holiday list with monthly sections, stats, and polished calendar cards.',
-        tags: ['calendar', 'holidays', 'planning']
-      },
-      {
-        name: 'Resume',
-        file: 'resume.html',
-        icon: 'fa-id-card',
-        category: 'Profile',
-        desc: 'Resume or portfolio page in this project for personal presentation and sharing.',
-        tags: ['cv', 'profile', 'about']
-      },
-               {
-               name: 'Learn Home — Start a New Language',
-               file: 'learning/',
-               icon: 'fa-passport',
-               category: 'Learning',
-               desc: 'Beginner door into all study guides — pick a route (websites, backend, data), read each language\u2019s first sentence, then open a guide.',
-                tags: ['learn', 'beginner', 'start here', 'languages', 'routes', 'hub']
-                },
-               ];
+      { name: 'Jap Mantra Machine', file: 'jap.html', icon: 'fa-dharmachakra', desc: 'Tap-based mantra counter with target tracking, auto mode, recent mantras and Hindi display.', tags: ['mantra','counter','hindi','audio'], interest: 'calm', interests: ['calm'] },
+      { name: 'Switchword Jap Machine', file: 'switchword.html', icon: 'fa-wand-sparkles', desc: 'Switchword chanting with presets, categories, target counts and ambient sound.', tags: ['switchword','manifestation','counter','presets'], interest: 'calm', interests: ['calm'] },
+      { name: 'Cube Runner X', file: 'game.html', icon: 'fa-cube', desc: 'Fast action runner with character selection, tracks, missions and touch controls.', tags: ['runner','arcade','threejs','mobile'], interest: 'play', interests: ['play'] },
+      { name: 'Memory game', file: 'mgame.html', icon: 'fa-id-card', desc: 'Responsive memory matching game.', tags: ['memory','arcade','mobile'], interest: 'play', interests: ['play'] },
+      { name: 'Sudoku', file: 'sudoku.html', icon: 'fa-table-cells-large', desc: 'Sudoku with difficulty levels, notes mode, hints and a timer.', tags: ['puzzle','brain','numbers','timer'], interest: 'play', interests: ['play'] },
+      { name: 'Tic Tac Toe', file: 'tictactoe.html', icon: 'fa-hashtag', desc: 'PvP, AI difficulties and online multiplayer in a neon animated board.', tags: ['game','multiplayer','ai','puzzle','online'], interest: 'play', interests: ['play'] }
+    ];
 
-    let currentCategory = 'All';
+    const GUIDES = [
+      { shelf: "First words", shelfHint: "Zero experience? Start on this shelf and finish exactly one card.", file: "html-css.html", code: "HTML", name: "HTML + CSS", sub: "markup · styling", desc: "What every page is made of. Read tags, then make text change colour.", hello: "<p>hello</p>", level: 1, time: "2 wks", routes: ["websites"], tags: "html css first beginner web" },
+      { shelf: "First words", file: "javascript-jquery.html", code: "JS", name: "JavaScript + jQuery", sub: "your first logic", desc: "Variables, clicks and fetch. The language every website speaks.", hello: 'console.log("hello")', level: 1, time: "3 wks", routes: ["websites"], tags: "javascript jquery beginner frontend dom" },
+      { shelf: "First words", file: "python.html", code: "PY", name: "Python 3.14", sub: "gentlest syntax", desc: "Short lines, readable words. Good first pick for school or data.", hello: 'print("hello")', level: 1, time: "3 wks", routes: ["backend", "data"], tags: "python beginner data automation" },
+      { shelf: "First words", file: "phplearn.html", code: "PHP", name: "PHP, Deeply", sub: "beginner → advanced", desc: "One long road from echo to OOP, security and 70 practice questions.", hello: 'echo "hello";', level: 1, time: "4 wks", routes: ["backend"], tags: "php beginner oop backend" },
+      { shelf: "Websites that move", shelfHint: "You can read HTML and JS. Pick the flavour of interactive site you want.", file: "typescript.html", code: "TS", name: "TypeScript", sub: "JS with seatbelts", desc: "Types that catch mistakes before visitors do. Learn after basic JS.", hello: 'const hi: string = "hello"', level: 2, time: "2 wks", routes: ["websites"], tags: "typescript javascript types frontend" },
+      { shelf: "Websites that move", file: "htmx.html", code: "HX", name: "htmx 2.x", sub: "HTML that talks", desc: "Click, swap, done — dynamic pages with almost no JavaScript.", hello: '<div hx-get="/hello">', level: 1, time: "1 wk", routes: ["websites", "backend"], tags: "htmx html ajax hypermedia" },
+      { shelf: "Websites that move", file: "vue3.html", code: "VUE", name: "Vue 3.5", sub: "gentle framework", desc: "The kindest first framework. Templates that feel like plain HTML.", hello: "{{ hello }}", level: 2, time: "3 wks", routes: ["websites"], tags: "vue frontend spa framework" },
+      { shelf: "Websites that move", file: "react19.html", code: "RE", name: "React 19", sub: "most job posts", desc: "Components, hooks and server parts, as a 6-level academy: 28 lessons, projects, quizzes.", hello: "<Hello />", level: 2, time: "4 wks", routes: ["websites"], tags: "react frontend hooks jobs academy" },
+      { shelf: "Websites that move", file: "angular21.html", code: "NG", name: "Angular 21", sub: "full toolbox", desc: "Signals, routing and forms in one opinionated box. For big teams.", hello: "{{ hello }}", level: 3, time: "5 wks", routes: ["websites"], tags: "angular typescript enterprise spa" },
+      { shelf: "Websites that move", file: "bt.html", code: "TW", name: "Tailwind CSS 4", sub: "dress websites fast", desc: "Bootstrap thinking translated to utilities, with patterns that ship.", hello: 'class="text-lg"', level: 1, time: "1 wk", routes: ["websites"], tags: "tailwind css design bootstrap" },
+      { shelf: "Websites that move", file: "bootstrap.html", code: "BS", name: "Bootstrap 5.3", sub: "classic grid", desc: "Rows, columns and components that look decent on day one.", hello: 'class="lead"', level: 1, time: "1 wk", routes: ["websites"], tags: "bootstrap css responsive" },
+      { shelf: "Frontend stacks", shelfHint: "Five frameworks, one decision. Pick one stack and copy a folder plan that scales.", file: "frontend-stacks.html", code: "STACK", name: "Frontend Stacks", sub: "5 setups · 2 structures", desc: "Compare React, Next.js, Angular, Nuxt and Vue, then pick a folder plan that scales.", hello: "pnpm create vite", level: 2, time: "1 wk", routes: ["websites"], tags: "frontend react next angular nuxt vue folder structure setup monorepo compare" },
+      { shelf: "Frontend stacks", file: "react-setup.html", code: "RE+", name: "React App Setup", sub: "Vite · features · API", desc: "Scaffold React 19 with Vite, feature folders and one clean HTTP boundary.", hello: "pnpm create vite", level: 2, time: "2 days", routes: ["websites"], tags: "react vite setup folder structure typescript frontend" },
+      { shelf: "Frontend stacks", file: "nextjs.html", code: "NXT", name: "Next.js Setup", sub: "App Router · full stack", desc: "Server components, route handlers and a tree for static or full-stack builds.", hello: "pnpm create next-app", level: 3, time: "3 days", routes: ["websites", "backend"], tags: "nextjs react app router full stack frontend headers security csp permissions policy" },
+      { shelf: "Frontend stacks", file: "angular-setup.html", code: "NG+", name: "Angular App Setup", sub: "core · shared · features", desc: "Standalone Angular 21, signals, HTTP and a workspace layout for big teams.", hello: "ng new my-app", level: 3, time: "3 days", routes: ["websites"], tags: "angular setup folder structure standalone frontend" },
+      { shelf: "Frontend stacks", file: "nuxt.html", code: "NU", name: "Nuxt Setup", sub: "app/ · Nitro server", desc: "Nuxt 4 directories, server routes, runtime config and hybrid rendering.", hello: "pnpm create nuxt", level: 3, time: "3 days", routes: ["websites", "backend"], tags: "nuxt vue full stack nitro frontend" },
+      { shelf: "Frontend stacks", file: "vue-setup.html", code: "VUE+", name: "Vue App Setup", sub: "views · composables", desc: "Vue 3 with Vite, Pinia and a folder plan for SPAs and monorepos.", hello: "pnpm create vue", level: 2, time: "2 days", routes: ["websites"], tags: "vue vite setup folder structure pinia frontend" },
+      { shelf: "Backends & jobs", shelfHint: "You want server work. PHP first if local jobs say PHP; JS or Python otherwise.", file: "laravel13.html", code: "LV", name: "Laravel 13", sub: "PHP jobs leader", desc: "Routes, Eloquent and queues — the complete artisan reference.", hello: "Route::get('/hello')", level: 2, time: "5 wks", routes: ["backend"], tags: "laravel php backend jobs mvc" },
+      { shelf: "Backends & jobs", file: "laravel-api-testing.html", code: "TST", name: "Laravel API + Testing", sub: "prove it works", desc: "APIs, Pest tests and the N+1s interviewers love to ask about.", hello: "assertOk('/api/hello')", level: 3, time: "3 wks", routes: ["backend"], tags: "laravel testing api pest phpunit" },
+      { shelf: "Backends & jobs", file: "graphql.html", code: "GQL", name: "GraphQL + Laravel", sub: "ask exactly", desc: "Schemas, queries and Lighthouse, with auth and N+1 fixes.", hello: "{ hello }", level: 3, time: "2 wks", routes: ["backend"], tags: "graphql api lighthouse laravel" },
+      { shelf: "Backends & jobs", file: "symfony.html", code: "SF", name: "Symfony 7.x", sub: "enterprise PHP", desc: "Console, Doctrine and API Platform, plus an honest Laravel comparison.", hello: "#[Route('/hello')]", level: 3, time: "5 wks", routes: ["backend"], tags: "symfony php doctrine enterprise" },
+      { shelf: "Backends & jobs", file: "cakephp.html", code: "CK5", name: "CakePHP 5.4", sub: "convention pace", desc: "Bake, scaffold and ship. Still running plenty of real stores.", hello: "$this->set('hi')", level: 2, time: "3 wks", routes: ["backend"], tags: "cakephp php mvc" },
+      { shelf: "Backends & jobs", file: "cakephp28.html", code: "CK2", name: "CakePHP 2.8", sub: "legacy duty", desc: "Only open if your job already runs it. Legacy syntax, mapped clearly.", hello: "$this->set('hi')", level: 2, time: "2 wks", routes: ["backend"], tags: "cakephp legacy php" },
+      { shelf: "Backends & jobs", file: "codeigniter.html", code: "CI4", name: "CodeIgniter 4.x", sub: "small & quick", desc: "Spark commands and query builder for light hosting and fast pages.", hello: "return view('hello')", level: 1, time: "2 wks", routes: ["backend"], tags: "codeigniter php mvc spark" },
+      { shelf: "Backends & jobs", file: "codeigniter-versions.html", code: "CIV", name: "CodeIgniter Versions", sub: "1.x → 4.x map", desc: "Which CI you have, and the full CI3-to-CI4 upgrade path.", hello: "CI3 → CI4", level: 2, time: "1 wk", routes: ["backend"], tags: "codeigniter upgrade migration" },
+      { shelf: "Backends & jobs", file: "cake-upgrade-guide.html", code: "UP", name: "CakePHP Upgrade Path", sub: "old → stable", desc: "Step-by-step route off legacy Cake onto a supported release.", hello: "2.x → 5.x", level: 2, time: "1 wk", routes: ["backend"], tags: "cakephp upgrade migration" },
+      { shelf: "Backends & jobs", file: "node-express.html", code: "NEX", name: "Node + Express", sub: "JS all the way", desc: "Middleware, REST and JWT using the JS you already know.", hello: 'res.send("hello")', level: 2, time: "3 wks", routes: ["backend", "websites"], tags: "node express javascript backend rest" },
+      { shelf: "Backends & jobs", file: "django.html", code: "DJ", name: "Django 5.2", sub: "Python backend", desc: "Models, admin and DRF. Batteries included, interviews included.", hello: 'HttpResponse("hello")', level: 2, time: "4 wks", routes: ["backend", "data"], tags: "django python backend drf" },
+      { shelf: "Backends & jobs", file: "wordpress.html", code: "WP", name: "WordPress Dev", sub: "freelance fast", desc: "Themes, hooks and blocks. The quickest path to paid client work.", hello: "add_action('init')", level: 1, time: "3 wks", routes: ["backend", "websites"], tags: "wordpress php freelance cms" },
+      { shelf: "Backends & jobs", file: "php-cron.html", code: "CRN", name: "PHP Cron Jobs", sub: "night shift", desc: "Scheduled scripts that run while you sleep — batches, memory, logs.", hello: "* * * * * hello.php", level: 2, time: "1 wk", routes: ["backend"], tags: "php cron cli linux" },
+      { shelf: "Backends & jobs", file: "aws.html", code: "AWS", name: "Amazon Web Services", sub: "cloud from zero", desc: "Regions, EC2, S3 and Lambda — what each service is for, with CLI commands and a first project.", hello: "aws s3 ls", level: 2, time: "3 wks", routes: ["backend", "data"], tags: "aws amazon cloud ec2 s3 lambda serverless vpc devops" },
+      { shelf: "Data & storage", shelfHint: "Every app keeps things somewhere. Learn one SQL page properly, skim the rest.", file: "mysql.html", code: "MY", name: "MySQL Q&A", sub: "114 questions", desc: "Joins to replication. The interview-heavy SQL page to grind.", hello: "SELECT 'hello';", level: 2, time: "3 wks", routes: ["data", "backend"], tags: "mysql sql database interview" },
+      { shelf: "Data & storage", file: "postgresql.html", code: "PG", name: "PostgreSQL", sub: "grown-up SQL", desc: "JSON, search and tuning for apps that outgrow basics.", hello: "SELECT 'hello';", level: 2, time: "3 wks", routes: ["data", "backend"], tags: "postgresql sql database" },
+      { shelf: "Data & storage", file: "mongodb.html", code: "MDB", name: "MongoDB", sub: "documents", desc: "Collections and pipelines for data shaped like objects, not rows.", hello: "db.hi.insertOne({})", level: 2, time: "2 wks", routes: ["data", "backend"], tags: "mongodb nosql database" },
+      { shelf: "Tools of the trade", shelfHint: "Ten-minute pages for words you meet in tutorials.", file: "git.html", code: "GIT", name: "Git Commands", sub: "save your work", desc: "Every command with the situation it rescues you from.", hello: 'git commit -m "hi"', level: 1, time: "3 days", routes: ["websites", "backend", "data"], tags: "git version control cli" },
+      { shelf: "Tools of the trade", file: "grep.html", code: "GRP", name: "grep", sub: "find anything", desc: "Search any codebase in seconds. 30 flags, zero fear.", hello: 'grep -r "hi" .', level: 1, time: "1 day", routes: ["backend", "data"], tags: "grep regex terminal linux" },
+      { shelf: "Tools of the trade", file: "ls.html", code: "LS", name: "ls", sub: "see clearly", desc: "Every flag a–z, plus the Windows equivalents nobody tells you.", hello: "ls -la", level: 1, time: "1 day", routes: ["backend", "data"], tags: "ls terminal cli windows" },
+      { shelf: "Ship it", shelfHint: "The app works locally. Now make it work everywhere.", file: "docker.html", code: "DKR", name: "Docker", sub: "images · compose", desc: "One image, the same app everywhere — Dockerfiles, layers, Compose and deploys.", hello: "docker run hello-world", level: 2, time: "1 wk", routes: ["backend", "websites", "data"], tags: "docker container compose devops image build" },
+      { shelf: "Ship it", file: "ci-cd.html", code: "CI", name: "CI/CD Pipelines", sub: "ship on push", desc: "GitHub Actions, tests, image builds and zero-downtime deploys, workflow by workflow.", hello: "on: push", level: 2, time: "1 wk", routes: ["backend", "websites", "data"], tags: "ci cd github actions gitlab pipeline deploy devops" },
+      { shelf: "Get hired", shelfHint: "Only after one route above. Practice out loud, not just in your head.", file: "laravel-tips.html", code: "TIP", name: "Laravel Tips", sub: "350+ tricks", desc: "Short Eloquent and Blade wins to steal for real projects.", hello: "Tip #1: eager load", level: 2, time: "ongoing", routes: ["backend"], tags: "laravel tips eloquent" },
+      { shelf: "Get hired", file: "interview.html", code: "Q&A", name: "PHP / Laravel Interview", sub: "100+ answers", desc: "Core PHP, OOP and Laravel, written as answers you can say aloud.", hello: "Tell me about OOP…", level: 2, time: "2 wks", routes: ["backend"], tags: "interview php laravel jobs" },
+      { shelf: "Get hired", file: "laravel-interview.html", code: "LVQ", name: "Laravel Interview", sub: "deep drill", desc: "Queues, caching and Laravel 11+ features, question by question.", hello: "Explain queues…", level: 3, time: "2 wks", routes: ["backend"], tags: "laravel interview jobs" },
+      { shelf: "Get hired", file: "interview-quiz.html", code: "QUIZ", name: "Interview Quiz", sub: "flashcards", desc: "150+ cards with progress tracking. Ten minutes a day counts.", hello: "Flip a card…", level: 2, time: "daily", routes: ["backend", "data", "websites"], tags: "quiz interview flashcards" },
+      { shelf: "Get hired", file: "practice.html", code: "MCQ", name: "Practice MCQ", sub: "instant feedback", desc: "Multiple choice from real cases. Wrong answers teach here.", hello: "Pick A, B, C…", level: 2, time: "daily", routes: ["backend", "data", "websites"], tags: "mcq practice quiz" },
+      { shelf: "Get hired", file: "problems.html", code: "CASE", name: "Case Problems", sub: "94 scenarios", desc: "Architecture situations with solutions. Think before you peek.", hello: "Design a queue…", level: 3, time: "3 wks", routes: ["backend", "data"], tags: "architecture cases system design" },
+      { shelf: "Get hired", file: "react-native.html", code: "RN", name: "React Native", sub: "phones next?", desc: "Only after React. One codebase, two app stores, Expo included.", hello: "<Text>hello</Text>", level: 3, time: "4 wks", routes: ["data", "websites"], tags: "react-native mobile expo" },
+      { shelf: "Get hired", file: "ai-roadmap.html", code: "AI", name: "AI Roadmap", sub: "after basics", desc: "What to learn after one language, in an order that stays sane.", hello: "Step 1: finish basics", level: 2, time: "1 wk", routes: ["data", "backend", "websites"], tags: "ai roadmap career" },
+      { shelf: "Get hired", file: "python-tips.html", code: "PY+", name: "Python Tips", sub: "100+ tips · first steps", desc: "Setup to stdlib: 104 quick Python wins with copy-paste code.", hello: "104 tips", level: 1, time: "1 wk", routes: ["backend", "data"], tags: "python tips tricks interview" }
+    ];
 
-    const appGrid = document.getElementById('appGrid');
-    const searchInput = document.getElementById('searchInput');
-    const categoryTabs = document.getElementById('categoryTabs');
-    const resultsLabel = document.getElementById('resultsLabel');
+    const SHELF_INTEREST = {
+      'First words': 'start',
+      'Websites that move': 'web',
+      'Frontend stacks': 'web',
+      'Backends & jobs': 'backend',
+      'Data & storage': 'data',
+      'Tools of the trade': 'ship',
+      'Ship it': 'ship',
+      'Get hired': 'practice'
+    };
+    const GUIDE_ICON = { start: 'fa-seedling', web: 'fa-code', backend: 'fa-server', data: 'fa-database', ship: 'fa-ship', practice: 'fa-bolt' };
+    const LEVEL_WORD = { 1: 'Gentle', 2: 'Steady', 3: 'Steep' };
+    const INTEREST_MAP = Object.fromEntries(INTERESTS.map(i => [i.key, i]));
 
-    function getRecentApps() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.recent) || '[]');
-    }
-
-    function saveRecentApp(file) {
-      const nextRecent = [file, ...getRecentApps().filter(item => item !== file)].slice(0, 4);
-      localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(nextRecent));
-    }
-
-    function getAppByFile(file) {
-      return APPS.find(app => app.file === file) || null;
-    }
-
-    function setCategory(category) {
-      currentCategory = category;
-      categoryTabs.querySelectorAll('.cat-tab').forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.category === category);
+    function guideInterests(g) {
+      const primary = SHELF_INTEREST[g.shelf] || 'start';
+      const set = new Set([primary]);
+      (g.routes || []).forEach(function (r) {
+        if (r === 'websites') set.add('web');
+        if (r === 'backend') set.add('backend');
+        if (r === 'data') set.add('data');
       });
-      renderApps();
+      return { primary: primary, interests: Array.from(set) };
     }
 
-    function populateCategories() {
-      const categories = ['All', ...new Set(APPS.map(app => app.category))];
-      categoryTabs.innerHTML = categories
-        .map(category => `
-          <button class="cat-tab${category === 'All' ? ' active' : ''}" data-category="${category}" onclick="setCategory('${category}')">${category}</button>
-        `).join('');
+    const CATALOG = APPS.map(function (a) {
+      return {
+        name: a.name, file: a.file, icon: a.icon, desc: a.desc, tags: a.tags.slice(),
+        kind: a.file === 'game.html' || a.file === 'mgame.html' || a.file === 'sudoku.html' || a.file === 'tictactoe.html' ? 'game' : 'tool',
+        interest: a.interest, interests: a.interests.slice(), sub: '', hello: '', level: 0, time: '', code: ''
+      };
+    }).concat(GUIDES.map(function (g) {
+      const gi = guideInterests(g);
+      return {
+        name: g.name, file: 'learning/' + g.file, icon: GUIDE_ICON[gi.primary], desc: g.desc,
+        tags: g.tags.split(/\s+/).concat(g.routes || []), kind: 'guide',
+        interest: gi.primary, interests: gi.interests,
+        sub: g.sub, hello: g.hello, level: g.level, time: g.time, code: g.code, shelf: g.shelf
+      };
+    }));
 
-      document.getElementById('statPages').innerText = APPS.length;
-      document.getElementById('statCategories').innerText = categories.length - 1;
-      document.getElementById('appCount').innerText = `${APPS.length} Apps`;
+    let activeInterest = 'all';
+
+    const catalogGroups = document.getElementById('catalogGroups');
+    const interestTabs = document.getElementById('interestTabs');
+    const resultsLabel = document.getElementById('resultsLabel');
+    const searchInput = document.getElementById('searchInput');
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function iconClass(icon) { return icon && icon.indexOf('bi-') === 0 ? 'bi ' + icon : 'fas ' + icon; }
+
+    function termsFromInput() { return searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+
+    function scoreItem(item, terms) {
+      const name = item.name.toLowerCase();
+      const desc = item.desc.toLowerCase();
+      const tags = item.tags.join(' ').toLowerCase();
+      const interestText = item.interests.map(function (k) { return INTEREST_MAP[k].label.toLowerCase(); }).join(' ');
+      const hay = [name, desc, tags, interestText, item.file.toLowerCase(), item.sub.toLowerCase()].join(' ');
+      let total = 0;
+      for (let i = 0; i < terms.length; i++) {
+        const t = terms[i];
+        if (hay.indexOf(t) === -1) return -1;
+        if (name === t) total += 120;
+        else if (name.indexOf(t) === 0) total += 70;
+        else if (name.indexOf(t) !== -1) total += 35;
+        if (item.tags.some(function (tag) { return tag.toLowerCase() === t; })) total += 30;
+        else if (tags.indexOf(t) !== -1) total += 12;
+        if (interestText.indexOf(t) !== -1) total += 10;
+        if (desc.indexOf(t) !== -1) total += 4;
+      }
+      return total;
+    }
+
+    function searchCatalog(terms, limit) {
+      const scored = CATALOG.map(function (item) { return { item: item, score: scoreItem(item, terms) }; })
+        .filter(function (row) { return row.score >= 0; })
+        .sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.item.name.localeCompare(b.item.name);
+        });
+      return limit ? scored.slice(0, limit).map(function (row) { return row.item; }) : scored.map(function (row) { return row.item; });
+    }
+
+    function highlight(text, terms) {
+      const source = String(text == null ? '' : text);
+      const lower = source.toLowerCase();
+      const ranges = [];
+      terms.forEach(function (t) {
+        if (!t) return;
+        let from = 0, idx;
+        while ((idx = lower.indexOf(t, from)) !== -1) {
+          ranges.push([idx, idx + t.length]);
+          from = idx + t.length;
+        }
+      });
+      if (!ranges.length) return esc(source);
+      ranges.sort(function (a, b) { return a[0] - b[0]; });
+      const merged = [];
+      ranges.forEach(function (r) {
+        const last = merged[merged.length - 1];
+        if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+        else merged.push([r[0], r[1]]);
+      });
+      let out = '', pos = 0;
+      merged.forEach(function (r) {
+        out += esc(source.slice(pos, r[0])) + '<mark>' + esc(source.slice(r[0], r[1])) + '</mark>';
+        pos = r[1];
+      });
+      return out + esc(source.slice(pos));
+    }
+
+    function getRecent() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.recent) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function openPage(file) {
+      try {
+        const next = [file].concat(getRecent().filter(function (f) { return f !== file; })).slice(0, 5);
+        localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(next));
+      } catch (e) {}
+    }
+
+    function findPage(file) {
+      return CATALOG.find(function (p) { return p.file === file; }) || null;
+    }
+
+    function populateInterests() {
+      interestTabs.innerHTML = INTERESTS.map(function (i) {
+        return '<button type="button" class="cat-tab' + (i.key === activeInterest ? ' active' : '') + '" data-interest="' + i.key + '" onclick="setInterest(\'' + i.key + '\')">' + esc(i.label) + '</button>';
+      }).join('');
+
+      const guides = CATALOG.filter(function (p) { return p.kind === 'guide'; }).length;
+      const tools = CATALOG.length - guides;
+      document.getElementById('statPages').textContent = CATALOG.length;
+      document.getElementById('statInterests').textContent = INTERESTS.length - 1;
+      document.getElementById('statGuides').textContent = guides;
+      document.getElementById('statTools').textContent = tools;
+      document.getElementById('topCount').textContent = CATALOG.length + ' pages';
+      document.getElementById('mandalaCount').textContent = CATALOG.length + ' beads';
       animateCounters();
     }
 
-    function renderApps() {
-      const search = searchInput.value.trim().toLowerCase();
-
-      const filtered = APPS.filter(app => {
-        const categoryMatch = currentCategory === 'All' || app.category === currentCategory;
-        const searchMatch =
-          app.name.toLowerCase().includes(search) ||
-          app.category.toLowerCase().includes(search) ||
-          app.desc.toLowerCase().includes(search) ||
-          app.tags.join(' ').toLowerCase().includes(search) ||
-          app.file.toLowerCase().includes(search);
-
-        return categoryMatch && searchMatch;
+    function setInterest(key, updateUrl) {
+      if (!INTEREST_MAP[key]) key = 'all';
+      activeInterest = key;
+      interestTabs.querySelectorAll('.cat-tab').forEach(function (tab) {
+        tab.classList.toggle('active', tab.dataset.interest === key);
       });
-
-      const term = searchInput.value.trim();
-      resultsLabel.textContent = term
-        ? `${filtered.length} result${filtered.length === 1 ? '' : 's'} for "${term}"`
-        : `${filtered.length} result${filtered.length === 1 ? '' : 's'}`;
-
-      if (!filtered.length) {
-        const base = '<div class="empty-state"><i class="fas fa-spa d-block fs-4 mb-2"></i>No page found';
-        const tail = term ? ' for <strong class="no-match-term"></strong>' : '';
-        appGrid.innerHTML = base + tail + '. Try another search or category.</div>';
-        if (term) {
-          const termEl = appGrid.querySelector('.no-match-term');
-          if (termEl) termEl.textContent = `"${term}"`;
-        }
-        return;
+      if (updateUrl !== false && window.history && window.history.replaceState) {
+        try {
+          const url = new URL(window.location.href);
+          if (key === 'all') url.searchParams.delete('interest');
+          else url.searchParams.set('interest', key);
+          url.hash = 'catalog';
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        } catch (e) {}
       }
-
-      appGrid.innerHTML = filtered.map(app => `
-        <a class="app-card" href="${app.file}" onclick="openApp('${app.file}')">
-          <div class="app-icon"><i class="fas ${app.icon}"></i></div>
-          <div class="app-name">${app.name}</div>
-          <div class="app-desc">${app.desc}</div>
-          <div class="app-meta">
-            <span class="meta-badge">${app.category}</span>
-            <span class="meta-badge">${app.file}</span>
-          </div>
-        </a>
-      `).join('');
+      updateOrbit();
+      renderCatalog();
     }
 
-    function renderRecentApps() {
-      const recentApps = getRecentApps()
-        .map(getAppByFile)
-        .filter(Boolean);
+    function levelDots(level, teal) {
+      let out = '<span class="level-dots" aria-label="' + LEVEL_WORD[level] + '">';
+      for (let i = 1; i <= 3; i++) {
+        out += '<i class="' + (i <= level ? 'on' + (teal ? ' teal' : '') : '') + '"></i>';
+      }
+      return out + '</span>';
+    }
 
-      const quickAccessPanel = document.getElementById('recentRow');
-      if (!quickAccessPanel) return;
+    function cardHtml(item, terms, index) {
+      const teal = item.interest === 'data' || item.interest === 'ship';
+      let meta = '';
+      if (item.kind === 'guide') {
+        meta = '<span class="seal">' + esc(item.code) + '</span>'
+          + levelDots(item.level, teal)
+          + '<span class="meta-badge">' + esc(LEVEL_WORD[item.level]) + '</span>'
+          + '<span class="meta-badge">' + esc(item.time) + '</span>';
+      } else {
+        meta = '<span class="meta-badge">' + esc(INTEREST_MAP[item.interest].label) + '</span>'
+          + '<span class="meta-badge">' + esc(item.file) + '</span>';
+      }
+      const hello = item.hello ? '<div class="card-hello" title="' + esc(item.name) + ' first line">' + highlight(item.hello, terms) + '</div>' : '';
+      return '<a class="app-card" style="--i:' + (index || 0) + '" data-file="' + esc(item.file) + '" href="' + esc(item.file) + '" onclick="openPage(\'' + esc(item.file) + '\')">'
+        + '<div class="app-top">'
+          + '<span class="app-icon"><i class="' + iconClass(item.icon) + '" aria-hidden="true"></i></span>'
+          + '<span class="app-heading"><span class="app-name d-block">' + highlight(item.name, terms) + '</span>'
+          + (item.sub ? '<span class="app-sub">' + highlight(item.sub, terms) + '</span>' : '') + '</span>'
+          + '<span class="kind-badge" data-kind="' + item.kind + '">' + item.kind + '</span>'
+        + '</div>'
+        + '<p class="app-desc">' + highlight(item.desc, terms) + '</p>'
+        + hello
+        + '<div class="app-meta">' + meta + '</div>'
+        + '</a>';
+    }
 
-      const staticLinks = [
-        { file: 'learning/', icon: 'fa-passport', label: 'Learn Home' },
-        { file: 'learning/bt.html', icon: 'fa-pen-ruler', label: 'BS + TW Guide' },
-        { file: 'learning/laravel13.html', icon: 'fa-bolt', label: 'Laravel 13' },
-        { file: 'learning/laravel-api-testing.html', icon: 'fa-file-code', label: 'API + Testing' },
-        { file: 'learning/angular21.html', icon: 'fa-shield', label: 'Angular 21' },
-        { file: 'game.html', icon: 'fa-cube', label: 'Game' },
-        { file: 'tictactoe.html', icon: 'fa-hashtag', label: 'Tic Tac Toe' },
-        { file: 'sudoku.html', icon: 'fa-table-cells-large', label: 'Sudoku' },
-        { file: 'holiday.html', icon: 'fa-calendar-days', label: 'Holiday' },
-        { file: 'resume.html', icon: 'fa-id-card', label: 'Resume' },
-        { file: 'learning/practice.html', icon: 'fa-list-check', label: 'MCQ' },
-        { file: 'learning/laravel-interview.html', icon: 'fa-bolt', label: 'Laravel Q&A' }
-      ];
+    function renderCatalog() {
+      const terms = termsFromInput();
+      const filtered = CATALOG.filter(function (item) {
+        const interestOk = activeInterest === 'all' || item.interests.indexOf(activeInterest) !== -1;
+        return interestOk && scoreItem(item, terms) >= 0;
+      });
 
-      const baseHtml = staticLinks.map(link => `
-        <a class="quick-chip" href="${link.file}" onclick="openApp('${link.file}')"><i class="fas ${link.icon}"></i> ${link.label}</a>
-      `).join('');
+      let groups;
+      if (activeInterest === 'all') {
+        groups = INTERESTS.slice(1).map(function (i) {
+          return { info: i, items: filtered.filter(function (p) { return p.interest === i.key; }) };
+        }).filter(function (g) { return g.items.length; });
+      } else {
+        groups = [{ info: INTEREST_MAP[activeInterest], items: filtered }];
+      }
 
-      const recentHtml = recentApps.length ? recentApps.map(app => `
-        <a class="quick-chip" href="${app.file}" onclick="openApp('${app.file}')"><i class="fas fa-clock-rotate-left"></i> ${app.name}</a>
-      `).join('') : '';
+      if (!groups.length) {
+        catalogGroups.innerHTML = '<div class="empty-state mt-3"><i class="fas fa-spa d-block fs-4 mb-2"></i>No page found. Try another word or choose <strong>Everything</strong>.</div>';
+      } else {
+        catalogGroups.innerHTML = groups.map(function (g) {
+          return '<section class="interest-group reveal" aria-label="' + esc(g.info.label) + '">'
+            + '<div class="interest-head">'
+              + '<div><h2 class="interest-title"><i class="fas ' + g.info.icon + '" aria-hidden="true"></i>' + esc(g.info.label) + '</h2>'
+              + '<p class="interest-hint">' + esc(g.info.hint) + '</p></div>'
+              + '<span class="interest-count">' + g.items.length + ' page' + (g.items.length === 1 ? '' : 's') + '</span>'
+            + '</div>'
+            + '<div class="card-grid">' + g.items.map(function (p, idx) { return cardHtml(p, terms, idx); }).join('') + '</div>'
+            + '</section>';
+        }).join('');
+      }
 
-      quickAccessPanel.innerHTML = baseHtml + recentHtml;
+      const label = activeInterest === 'all' ? 'Everything' : INTEREST_MAP[activeInterest].label;
+      resultsLabel.textContent = filtered.length + ' page' + (filtered.length === 1 ? '' : 's')
+        + (terms.length ? ' for "' + searchInput.value.trim() + '"' : '')
+        + (activeInterest === 'all' ? '' : ' · ' + label);
+
+      observeReveals();
+    }
+
+    function renderRecent() {
+      const curated = ['jap.html', 'switchword.html', 'sudoku.html', 'learning/python.html', 'learning/nextjs.html', 'learning/interview-quiz.html', 'learning/git.html'];
+      const base = curated.map(function (file) {
+        const p = findPage(file);
+        if (!p) return '';
+        return '<a class="quick-chip" href="' + esc(p.file) + '" onclick="openPage(\'' + esc(p.file) + '\')"><i class="' + iconClass(p.icon) + '" aria-hidden="true"></i> ' + esc(p.name) + '</a>';
+      }).join('');
+      const recent = getRecent().map(findPage).filter(Boolean).map(function (p) {
+        return '<a class="quick-chip" href="' + esc(p.file) + '" onclick="openPage(\'' + esc(p.file) + '\')"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> ' + esc(p.name) + '</a>';
+      }).join('');
+      document.getElementById('recentRow').innerHTML = base + recent;
     }
 
     function initSearch() {
-      const searchBox = document.getElementById('searchBox');
-      const searchClear = document.getElementById('searchClear');
-      const searchHint = document.getElementById('searchHint');
-      const searchResults = document.getElementById('searchResults');
-      if (!searchBox || !searchInput) return;
-
+      const box = document.getElementById('searchBox');
+      const clear = document.getElementById('searchClear');
+      const hint = document.getElementById('searchHint');
+      const results = document.getElementById('searchResults');
       let activeIndex = -1;
 
-      function escapeHtml(s) {
-        return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      function iconClass(icon) {
-        return icon.startsWith('bi-') ? 'bi ' + icon : 'fas ' + icon;
-      }
-
-      function closeResults() {
-        searchBox.classList.remove('open');
+      function close() {
+        box.classList.remove('open');
         searchInput.setAttribute('aria-expanded', 'false');
         activeIndex = -1;
       }
 
-      function renderSuggestions() {
-        const term = searchInput.value.trim().toLowerCase();
-        if (!term) {
-          searchResults.innerHTML = '';
-          closeResults();
-          return;
-        }
+      function sync() {
+        const hasText = searchInput.value.trim().length > 0;
+        box.classList.toggle('has-text', hasText);
+        if (hint) hint.style.display = hasText ? 'none' : '';
+      }
 
-        const matches = APPS
-          .map(app => {
-            const hay = (app.name + ' ' + app.category + ' ' + app.tags.join(' ') + ' ' + app.file).toLowerCase();
-            return { app, score: hay.indexOf(term) };
-          })
-          .filter(m => m.score !== -1)
-          .sort((a, b) => a.score - b.score)
-          .slice(0, 8);
-
+      function drawSuggestions() {
+        const terms = termsFromInput();
+        if (!terms.length) { results.innerHTML = ''; close(); return; }
+        const matches = searchCatalog(terms, 8);
         activeIndex = -1;
         searchInput.setAttribute('aria-expanded', 'true');
-
         if (!matches.length) {
-          searchResults.innerHTML = '<div class="search-empty">No matching pages.</div>';
-          searchBox.classList.add('open');
+          results.innerHTML = '<div class="search-empty">No matching page. Try a broader word.</div><div class="search-tip">Search covers all ' + CATALOG.length + ' pages, including guides.</div>';
+          box.classList.add('open');
           return;
         }
-
-        const safeTerm = escapeHtml(term);
-        const rx = new RegExp('(' + safeTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
-
-        searchResults.innerHTML = matches.map(({ app }, i) => `
-          <a class="search-result" href="${app.file}" onclick="openApp('${app.file}')" data-index="${i}" role="option">
-            <span class="sr-icon"><i class="${iconClass(app.icon)}" aria-hidden="true"></i></span>
-            <span class="sr-name">${escapeHtml(app.name).replace(rx, '<mark>$1</mark>')}</span>
-            <span class="sr-cat">${escapeHtml(app.category)}</span>
-          </a>
-        `).join('');
-        searchBox.classList.add('open');
+        results.innerHTML = matches.map(function (p, i) {
+          const interest = INTEREST_MAP[p.interest].label;
+          return '<a class="search-result" href="' + esc(p.file) + '" onclick="openPage(\'' + esc(p.file) + '\')" data-index="' + i + '" role="option">'
+            + '<span class="sr-icon"><i class="' + iconClass(p.icon) + '" aria-hidden="true"></i></span>'
+            + '<span class="sr-name">' + highlight(p.name, terms) + '</span>'
+            + '<span class="sr-meta"><span class="sr-kind" data-kind="' + p.kind + '">' + p.kind + '</span><span class="sr-kind">' + esc(interest) + '</span></span>'
+            + '</a>';
+        }).join('') + '<div class="search-tip">↑↓ to move · Enter to open · Esc to clear</div>';
+        box.classList.add('open');
       }
 
       function setActive(i) {
-        const items = searchResults.querySelectorAll('.search-result');
+        const items = results.querySelectorAll('.search-result');
         if (!items.length) return;
         if (i < 0) i = items.length - 1;
         if (i >= items.length) i = 0;
         activeIndex = i;
-        items.forEach((el, idx) => el.classList.toggle('active', idx === i));
+        items.forEach(function (el, idx) { el.classList.toggle('active', idx === i); });
         items[i].scrollIntoView({ block: 'nearest' });
       }
 
-      function sync() {
-        const hasText = searchInput.value.trim().length > 0;
-        searchBox.classList.toggle('has-text', hasText);
-        if (searchHint) searchHint.style.display = hasText ? 'none' : '';
-      }
-
-      searchInput.addEventListener('input', () => {
-        renderApps();
+      searchInput.addEventListener('input', function () {
+        renderCatalog();
         sync();
-        renderSuggestions();
+        drawSuggestions();
       });
 
-      if (searchClear) {
-        searchClear.addEventListener('click', () => {
+      if (clear) {
+        clear.addEventListener('click', function () {
           searchInput.value = '';
-          searchResults.innerHTML = '';
-          closeResults();
+          results.innerHTML = '';
+          close();
           sync();
-          renderApps();
+          renderCatalog();
           searchInput.focus();
         });
       }
 
-      document.addEventListener('mousedown', e => {
-        if (!searchBox.contains(e.target)) closeResults();
-      });
+      document.addEventListener('mousedown', function (e) { if (!box.contains(e.target)) close(); });
 
-      document.addEventListener('keydown', e => {
+      document.addEventListener('keydown', function (e) {
         const tag = (e.target.tagName || '').toLowerCase();
         const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
-
-        if (e.key === '/' && !typing) {
-          e.preventDefault();
-          searchInput.focus();
-          searchInput.select();
-          return;
-        }
-
+        if (e.key === '/' && !typing) { e.preventDefault(); searchInput.focus(); searchInput.select(); return; }
         if (document.activeElement !== searchInput) return;
-
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          renderSuggestions();
-          setActive(activeIndex + 1);
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          renderSuggestions();
-          setActive(activeIndex - 1);
-        } else if (e.key === 'Enter') {
+        if (e.key === 'ArrowDown') { e.preventDefault(); drawSuggestions(); setActive(activeIndex + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); drawSuggestions(); setActive(activeIndex - 1); }
+        else if (e.key === 'Enter') {
           if (activeIndex >= 0) {
             e.preventDefault();
-            const item = searchResults.querySelectorAll('.search-result')[activeIndex];
+            const item = results.querySelectorAll('.search-result')[activeIndex];
             if (item) item.click();
           }
         } else if (e.key === 'Escape') {
-          if (searchBox.classList.contains('open')) {
-            e.preventDefault();
-            closeResults();
-          } else if (searchInput.value) {
-            searchInput.value = '';
-            sync();
-            renderApps();
-            searchInput.blur();
-          }
+          if (box.classList.contains('open')) { e.preventDefault(); close(); }
+          else if (searchInput.value) { searchInput.value = ''; sync(); renderCatalog(); searchInput.blur(); }
         }
+      });
+
+      document.querySelectorAll('[data-try]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          searchInput.value = btn.dataset.try;
+          sync();
+          renderCatalog();
+          drawSuggestions();
+          searchInput.focus();
+        });
       });
 
       sync();
     }
 
     function applyStoredTheme() {
-      const storedTheme = localStorage.getItem(STORAGE_KEYS.theme);
-      if (!storedTheme) return;
-
-      const root = document.documentElement;
-      const themeBtnIcon = document.querySelector('#themeBtn i');
-      root.setAttribute('data-bs-theme', storedTheme);
-      themeBtnIcon.className = storedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      let stored = null;
+      try { stored = localStorage.getItem(STORAGE_KEYS.theme); } catch (e) {}
+      if (!stored) return;
+      document.documentElement.setAttribute('data-bs-theme', stored);
+      document.querySelector('#themeBtn i').className = stored === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
     }
 
     function toggleTheme() {
       const root = document.documentElement;
-      const themeBtnIcon = document.querySelector('#themeBtn i');
+      const icon = document.querySelector('#themeBtn i');
       const isLight = root.getAttribute('data-bs-theme') === 'light';
-      const nextTheme = isLight ? 'dark' : 'light';
-
-      root.setAttribute('data-bs-theme', nextTheme);
-      themeBtnIcon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
-      localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+      const next = isLight ? 'dark' : 'light';
+      root.setAttribute('data-bs-theme', next);
+      icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+      try { localStorage.setItem(STORAGE_KEYS.theme, next); } catch (e) {}
     }
 
     function animateCounters() {
-      const els = [
-        document.getElementById('statPages'),
-        document.getElementById('statCategories')
-      ];
-      els.forEach(el => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ['statPages', 'statInterests', 'statGuides', 'statTools'].forEach(function (id) {
+        const el = document.getElementById(id);
         if (!el) return;
         const end = parseInt(el.textContent, 10) || 0;
-        const start = performance.now();
-        const duration = 650;
+        if (reduce) { el.textContent = end; return; }
+        const start = performance.now(), duration = 650;
         function tick(now) {
           const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(end * eased);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
           if (p < 1) requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
       });
     }
 
-    function initReveal() {
-      const targets = document.querySelectorAll('.hero-banner, .section-panel');
-      if (!('IntersectionObserver' in window)) return;
-      targets.forEach(el => el.classList.add('reveal'));
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      targets.forEach(el => observer.observe(el));
+    let revealObserver = null;
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal:not(.in-view)');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in-view'); }); return; }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('in-view'); revealObserver.unobserve(entry.target); }
+          });
+        }, { threshold: 0.08 });
+      }
+      els.forEach(function (el) { revealObserver.observe(el); });
     }
 
     function initBackToTop() {
       const btn = document.getElementById('backToTop');
-      if (!btn) return;
-      function toggle() {
-        btn.classList.toggle('visible', window.scrollY > 320);
-      }
+      function toggle() { btn.classList.toggle('visible', window.scrollY > 320); }
       window.addEventListener('scroll', toggle, { passive: true });
-      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
       toggle();
     }
 
-    function openApp(file) {
-      saveRecentApp(file);
+    function scrollToCatalog() {
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function scrollToApps() {
-      document.getElementById('apps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* ===== INTEREST MALA ===== */
+    function initOrbit() {
+      const orbit = document.getElementById('malaOrbit');
+      if (!orbit || orbit.innerHTML === undefined) return;
+      const list = INTERESTS.slice(1);
+      orbit.innerHTML = list.map(function (i, n) {
+        const angle = (360 / list.length) * n;
+        return '<button type="button" class="orbit-bead" data-interest="' + i.key + '" style="--a:' + angle + 'deg"'
+          + ' title="' + esc(i.label) + '" aria-label="' + esc(i.label) + '" aria-pressed="false"'
+          + ' onclick="setInterest(\'' + i.key + '\'); scrollToCatalog();"><i class="fas ' + i.icon + '" aria-hidden="true"></i></button>';
+      }).join('');
+      updateOrbit();
+    }
+
+    function updateOrbit() {
+      document.querySelectorAll('.orbit-bead').forEach(function (bead) {
+        const on = bead.dataset.interest === activeInterest;
+        bead.classList.toggle('active', on);
+        bead.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    /* ===== BEAD OF THE MOMENT ===== */
+    const SPOTLIGHT_PICKS = ['jap.html', 'learning/python.html', 'game.html', 'learning/nextjs.html', 'learning/interview-quiz.html', 'learning/docker.html'];
+
+    function renderSpotlight(item) {
+      const card = document.getElementById('spotlightCard');
+      if (!card || !item) return;
+      document.getElementById('spotlightIcon').innerHTML = '<i class="' + iconClass(item.icon) + '" aria-hidden="true"></i>';
+      document.getElementById('spotlightName').textContent = item.name;
+      document.getElementById('spotlightDesc').textContent = item.desc;
+      const link = document.getElementById('spotlightLink');
+      link.href = item.file;
+      link.setAttribute('onclick', "openPage('" + item.file + "')");
+      card.classList.remove('swap');
+      void card.offsetWidth;
+      card.classList.add('swap');
+    }
+
+    function initSpotlight() {
+      const picks = SPOTLIGHT_PICKS.map(findPage).filter(Boolean);
+      if (!picks.length) return;
+      let index = 0;
+      renderSpotlight(picks[0]);
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && picks.length > 1) {
+        setInterval(function () { index = (index + 1) % picks.length; renderSpotlight(picks[index]); }, 5200);
+      }
+    }
+
+    function surpriseMe() {
+      const pool = activeInterest === 'all'
+        ? CATALOG
+        : CATALOG.filter(function (p) { return p.interests.indexOf(activeInterest) !== -1; });
+      const item = pool[Math.floor(Math.random() * pool.length)] || CATALOG[0];
+      if (!item) return;
+      searchInput.value = item.name;
+      searchInput.dispatchEvent(new Event('input'));
+      const box = document.getElementById('searchBox');
+      if (box) box.classList.remove('open');
+      scrollToCatalog();
+      setTimeout(function () {
+        const card = document.querySelector('.app-card[data-file="' + item.file + '"]');
+        if (card) {
+          card.classList.add('flash');
+          card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }, 90);
+    }
+
+    /* ===== COMMAND PALETTE ===== */
+    function initPalette() {
+      const backdrop = document.getElementById('paletteBackdrop');
+      const input = document.getElementById('paletteInput');
+      const list = document.getElementById('paletteResults');
+      const btn = document.getElementById('paletteBtn');
+      let active = -1;
+
+      function paletteTerms() { return input.value.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+      function items() { return Array.prototype.slice.call(list.querySelectorAll('.palette-item')); }
+
+      function close() {
+        backdrop.classList.remove('open');
+        input.value = '';
+        list.innerHTML = '';
+        active = -1;
+      }
+
+      function setActive(i) {
+        const rows = items();
+        if (!rows.length) return;
+        if (i < 0) i = rows.length - 1;
+        if (i >= rows.length) i = 0;
+        active = i;
+        rows.forEach(function (row, idx) { row.classList.toggle('active', idx === i); });
+        rows[i].scrollIntoView({ block: 'nearest' });
+      }
+
+      function draw() {
+        const terms = paletteTerms();
+        const matches = terms.length ? searchCatalog(terms, 12) : SPOTLIGHT_PICKS.map(findPage).filter(Boolean);
+        active = -1;
+        if (!matches.length) {
+          list.innerHTML = '<div class="palette-group">No matches</div><div class="search-empty">Try a broader word, or browse by interest.</div>';
+          return;
+        }
+        list.innerHTML = '<div class="palette-group">' + (terms.length ? 'Matching pages · ' + matches.length : 'Suggested beads') + '</div>'
+          + matches.map(function (p, i) {
+            return '<a class="palette-item" data-index="' + i + '" href="' + esc(p.file) + '" onclick="openPage(\'' + esc(p.file) + '\')" role="option">'
+              + '<span class="sr-icon"><i class="' + iconClass(p.icon) + '" aria-hidden="true"></i></span>'
+              + '<span class="sr-name">' + highlight(p.name, terms) + '</span>'
+              + '<span class="sr-meta"><span class="sr-kind" data-kind="' + p.kind + '">' + p.kind + '</span><span class="sr-kind">' + esc(INTEREST_MAP[p.interest].label) + '</span></span>'
+              + '</a>';
+          }).join('');
+      }
+
+      function open() {
+        backdrop.classList.add('open');
+        input.value = '';
+        draw();
+        if (input.focus) input.focus();
+      }
+
+      if (btn) btn.addEventListener('click', open);
+      input.addEventListener('input', draw);
+      backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) close(); });
+      list.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.palette-item')) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (backdrop.classList.contains('open')) close(); else open();
+          return;
+        }
+        if (!backdrop.classList.contains('open')) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+        else if (e.key === 'Enter' && active >= 0) {
+          e.preventDefault();
+          const row = items()[active];
+          if (row) row.click();
+        }
+      });
+    }
+
+    /* ===== SCROLL THREAD + DEEP LINKS ===== */
+    function updateThread() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      const thread = document.querySelector('.scroll-thread');
+      if (thread) thread.style.setProperty('--thread', pct.toFixed(1) + '%');
+      const label = document.getElementById('threadLabel');
+      if (label) label.textContent = pct < 4 ? 'Top' : pct > 96 ? 'End' : Math.round(pct) + '%';
+    }
+
+    function initThread() {
+      window.addEventListener('scroll', updateThread, { passive: true });
+      window.addEventListener('resize', updateThread);
+      updateThread();
+    }
+
+    function initDeepLink() {
+      function fromUrl() {
+        try { return new URLSearchParams(window.location.search || '').get('interest') || 'all'; }
+        catch (e) { return 'all'; }
+      }
+      setInterest(fromUrl(), false);
+      window.addEventListener('popstate', function () { setInterest(fromUrl(), false); });
     }
 
     applyStoredTheme();
-    populateCategories();
-    renderRecentApps();
-    renderApps();
+    populateInterests();
+    renderRecent();
+    renderCatalog();
     initSearch();
-    initReveal();
+    initOrbit();
+    initSpotlight();
+    initPalette();
+    initThread();
+    initDeepLink();
+    observeReveals();
     initBackToTop();
   </script>
 </body>
