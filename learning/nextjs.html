@@ -1,0 +1,3198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Next.js App Router Setup - Folder Structure for Frontend Only &amp; Full
+      Stack
+    </title>
+    <meta
+      name="description"
+      content="Create a Next.js app with the App Router, then lay out folders for a static frontend or a full-stack app with route handlers, server actions and a database."
+    />
+    <link href="../lib/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../lib/google-fonts/space-grotesk/space-grotesk.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../lib/google-fonts/jetbrains-mono/jetbrains-mono.css"
+    />
+    <style>
+      :root {
+        --sidebar-width: 280px;
+      }
+      * {
+        box-sizing: border-box;
+        scroll-margin-top: 1rem;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Space Grotesk",
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        display: flex;
+      }
+      body::-webkit-scrollbar {
+        width: 8px;
+      }
+      body::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.35);
+        border-radius: 999px;
+      }
+      #sidebar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+      }
+      #sidebar::-webkit-scrollbar {
+        width: 5px;
+      }
+      #sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+      }
+      #sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        overflow-y: auto;
+        z-index: 1000;
+        transition: transform 0.3s;
+        background: linear-gradient(
+          180deg,
+          var(--ink-deep) 0%,
+          var(--ink-2) 100%
+        );
+      }
+      #sidebar .brand {
+        padding: 1.25rem 1.25rem 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      #sidebar .brand i {
+        font-size: 1.35rem;
+        flex-shrink: 0;
+      }
+      #sidebar .brand h5 {
+        color: #fff;
+        font-weight: 700;
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+      }
+      #sidebar .brand small {
+        color: #a9a6c9;
+        font-size: 0.68rem;
+        display: block;
+        margin-top: 0.15rem;
+      }
+      #sidebar .nav-link {
+        color: #c9c6e3;
+        padding: 0.48rem 1.25rem;
+        font-size: 0.86rem;
+        border-left: 3px solid transparent;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      #sidebar .nav-link:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      #sidebar .nav-link.active {
+        color: #fff;
+        border-left-color: var(--acc);
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+      }
+      #sidebar .nav-link i {
+        width: 1.15rem;
+        color: var(--acc-soft);
+      }
+      #sidebar .nav-section {
+        color: #8d89b8;
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        padding: 1rem 1.25rem 0.3rem;
+        font-weight: 700;
+      }
+      .sidebar-toggle {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 1050;
+        background: var(--ink-deep);
+        color: #fff;
+        border: none;
+        border-radius: 0.4rem;
+        padding: 0.35rem 0.6rem;
+        display: none;
+      }
+      .home-link {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 1100;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        color: #14172e;
+        text-decoration: none;
+        font-size: 0.76rem;
+        font-weight: 700;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        backdrop-filter: blur(10px);
+        transition: 0.2s;
+      }
+      .home-link:hover {
+        color: var(--acc);
+      }
+      @media (min-width: 992px) {
+        .home-link {
+          left: calc(var(--sidebar-width) + 14px);
+        }
+      }
+      #main {
+        margin-left: var(--sidebar-width);
+        flex: 1;
+        width: 100%;
+        max-width: 1120px;
+        padding: 2rem 2.5rem 4rem;
+      }
+      @media (max-width: 991.98px) {
+        #sidebar {
+          transform: translateX(-100%);
+        }
+        #sidebar.show {
+          transform: translateX(0);
+        }
+        #main {
+          margin-left: 0;
+          padding: 1.5rem;
+        }
+        .sidebar-toggle {
+          display: block;
+        }
+        .home-link {
+          left: 4rem;
+        }
+      }
+      @media (max-width: 575.98px) {
+        #main {
+          padding: 1.1rem 0.85rem 2.5rem;
+        }
+        .home-link {
+          left: 3.1rem;
+          font-size: 0.68rem;
+          padding: 5px 8px;
+        }
+        .sidebar-toggle {
+          top: 0.6rem;
+          left: 0.6rem;
+        }
+      }
+    </style>
+    <style>
+      :root {
+        --acc: #111111;
+        --acc2: #4f46e5;
+        --acc-soft: color-mix(in srgb, var(--acc) 34%, #ffffff);
+        --ink-deep: #050508;
+        --ink-2: #0f1126;
+        --ink: var(--ink-deep);
+        --bg: color-mix(in srgb, var(--acc) 5%, #f6f4fc);
+        --surface: #ffffff;
+        --muted: color-mix(in srgb, var(--acc) 22%, #64698a);
+        --border: color-mix(in srgb, var(--acc) 16%, #e4e0f3);
+        --code: #0e1120;
+        --code-text: #e7e4f6;
+        --good: #17b26a;
+      }
+      ::selection {
+        background: var(--acc);
+        color: #fff;
+      }
+      body {
+        background:
+          radial-gradient(
+            52rem 30rem at 110% -6%,
+            color-mix(in srgb, var(--acc) 11%, transparent),
+            transparent 60%
+          ),
+          radial-gradient(
+            40rem 28rem at -10% 8%,
+            color-mix(in srgb, var(--acc2) 9%, transparent),
+            transparent 55%
+          ),
+          var(--bg);
+      }
+      #sidebar {
+        background:
+          radial-gradient(
+            120% 90% at 100% 0%,
+            color-mix(in srgb, var(--acc2) 30%, transparent),
+            transparent 55%
+          ),
+          linear-gradient(180deg, var(--ink-deep) 0%, var(--ink-2) 100%);
+      }
+      #sidebar .brand i {
+        color: var(--acc-soft);
+      }
+      #sidebar .nav-link i {
+        color: color-mix(in srgb, var(--acc-soft) 66%, #ffffff);
+      }
+      #sidebar .nav-link.active {
+        border-left-color: var(--acc);
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--acc) 24%, transparent),
+          transparent
+        );
+      }
+      .sidebar-toggle {
+        background: var(--ink-deep);
+      }
+      #main > div:first-child.d-flex {
+        background:
+          radial-gradient(
+            120% 150% at 100% 0%,
+            color-mix(in srgb, var(--acc2) 34%, transparent),
+            transparent 55%
+          ),
+          radial-gradient(
+            100% 140% at 0% 100%,
+            color-mix(in srgb, var(--acc) 26%, transparent),
+            transparent 50%
+          ),
+          linear-gradient(135deg, var(--ink-deep) 0%, var(--ink-2) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        padding: 2.2rem 1.9rem 1.7rem;
+        margin-bottom: 1.5rem;
+        color: #fff;
+        box-shadow: 0 24px 50px rgba(10, 12, 30, 0.18);
+      }
+      #main > div:first-child.d-flex h1 {
+        color: #fff !important;
+        font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+        margin-bottom: 0.65rem;
+      }
+      h2 {
+        color: var(--ink);
+        font-weight: 700;
+        padding-bottom: 0.55rem;
+        position: relative;
+        border-bottom: none;
+      }
+      h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 58px;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--acc), var(--acc2));
+      }
+      h3,
+      h4 {
+        color: var(--ink);
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 0.8rem;
+        background: var(--surface);
+        box-shadow: 0 4px 16px rgba(15, 18, 38, 0.05);
+      }
+      .card-header {
+        background: color-mix(in srgb, var(--acc) 6%, var(--surface));
+        border-bottom: 1px solid var(--border);
+        font-weight: 600;
+        font-size: 0.84rem;
+        color: var(--ink);
+        padding: 0.72rem 1.05rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .card-header .lang-pill {
+        margin-left: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        font-weight: 600;
+        color: var(--acc);
+        background: color-mix(in srgb, var(--acc) 9%, transparent);
+        border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent);
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+      }
+      .card-body {
+        padding: 1.15rem 1.25rem;
+      }
+      pre {
+        background: var(--code);
+        color: var(--code-text);
+        padding: 1rem 1.15rem;
+        border-radius: 0.6rem;
+        font-size: 0.8rem;
+        line-height: 1.6;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        overflow-x: auto;
+      }
+      pre code {
+        font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+      }
+      code {
+        font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+        font-size: 0.84em;
+        background: color-mix(in srgb, var(--acc) 10%, transparent);
+        color: var(--acc);
+        padding: 0.1em 0.34em;
+        border-radius: 0.32em;
+      }
+      pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        border-radius: 0;
+      }
+      .kw {
+        color: #c792ea;
+      }
+      .fn {
+        color: #7ee0c3;
+      }
+      .str {
+        color: #c3e88d;
+      }
+      .cm {
+        color: #6c7693;
+        font-style: italic;
+      }
+      .num {
+        color: #ffb86c;
+      }
+      .tp {
+        color: #82aaff;
+      }
+      .highlight-box {
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--acc2) 8%, transparent),
+          color-mix(in srgb, var(--acc) 5%, transparent)
+        );
+        border-left: 4px solid var(--acc);
+        padding: 1rem 1.2rem;
+        border-radius: 0.45rem;
+        color: var(--ink);
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+      .table thead th {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        background: color-mix(in srgb, var(--acc) 6%, var(--surface));
+        border-bottom: 2px solid var(--border);
+      }
+      .table tbody td {
+        border-color: var(--border);
+      }
+      .cmd-table td:first-child {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.76rem;
+        color: var(--acc);
+        white-space: nowrap;
+      }
+      .new-badge {
+        background: linear-gradient(135deg, var(--acc), var(--acc2));
+        color: #fff;
+        font-weight: 600;
+      }
+      #main a {
+        color: var(--acc);
+      }
+      #main a:hover {
+        color: var(--acc2);
+      }
+      #main .btn-hero,
+      #main .btn-hero-ghost,
+      #main .stack-card,
+      #main .chips button {
+        color: #fff;
+      }
+      #main .stack-card {
+        color: var(--ink);
+      }
+      #main .stack-card:hover {
+        color: var(--ink);
+      }
+      #main .stack-card .go {
+        color: var(--card-acc, var(--acc));
+      }
+
+      /* ---------- hero ---------- */
+      #main > div:first-child.d-flex {
+        align-items: center;
+        gap: 2rem;
+      }
+      .hero-copy {
+        flex: 1 1 330px;
+        min-width: 0;
+      }
+      .hero-term {
+        flex: 1 1 380px;
+        min-width: 0;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-bottom: 0.8rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .hero-sub {
+        color: rgba(255, 255, 255, 0.76) !important;
+        max-width: 34rem;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1.1rem;
+      }
+      .grad {
+        background: linear-gradient(90deg, var(--acc-soft), #ffffff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .btn-hero {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.58rem 1rem;
+        border-radius: 0.55rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        background: var(--acc);
+        color: #fff;
+        border: 1px solid transparent;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .btn-hero:hover {
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      }
+      .btn-hero-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.58rem 1rem;
+        border-radius: 0.55rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        transition: background 0.18s ease;
+      }
+      .btn-hero-ghost:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* ---------- terminal ---------- */
+      .term {
+        border-radius: 0.85rem;
+        overflow: hidden;
+        background: #0b0e1c;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.38);
+      }
+      .term-head {
+        display: flex;
+        align-items: center;
+        gap: 0.38rem;
+        padding: 0.55rem 0.8rem;
+        background: rgba(255, 255, 255, 0.045);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #3a3d5c;
+      }
+      .dot:nth-child(1) {
+        background: #ff5f57;
+      }
+      .dot:nth-child(2) {
+        background: #febc2e;
+      }
+      .dot:nth-child(3) {
+        background: #28c840;
+      }
+      .term-title {
+        margin-left: 0.35rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.63rem;
+        color: #8b93b8;
+      }
+      .copy-btn {
+        margin-left: auto;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: #cfd3e8;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        padding: 0.18rem 0.5rem;
+        border-radius: 999px;
+        transition:
+          background 0.15s ease,
+          color 0.15s ease;
+      }
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+      .term pre {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        padding: 0.95rem 1rem;
+        min-height: 4.2rem;
+      }
+      .term pre code {
+        color: #e8e6f6;
+        font-size: 0.75rem;
+        line-height: 1.65;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .pm-switch {
+        display: flex;
+        gap: 0.3rem;
+        padding: 0 0.8rem 0.8rem;
+      }
+      .pm-switch button {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: transparent;
+        color: #9aa0bd;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+      }
+      .pm-switch button.on {
+        background: var(--acc);
+        border-color: transparent;
+        color: #fff;
+      }
+      .pm-switch button:hover {
+        color: #fff;
+      }
+
+      /* ---------- quick facts ---------- */
+      .quick-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 0.6rem;
+        margin-bottom: 1.4rem;
+      }
+      .quick-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.7rem;
+        padding: 0.6rem 0.85rem;
+      }
+      .quick-item small {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .quick-item strong {
+        font-size: 0.84rem;
+        color: var(--ink);
+      }
+
+      /* ---------- sections ---------- */
+      .sec-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--acc);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 0.15rem;
+      }
+      .lead-sm {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.75;
+        max-width: 54rem;
+      }
+      #main section {
+        padding-top: 2.5rem;
+      }
+      #main h2 {
+        margin-top: 0.35rem;
+      }
+      #main h3 {
+        margin-top: 1.6rem;
+        font-size: 1.08rem;
+      }
+      #main h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-top: 1.2rem;
+      }
+      .card-header .bi {
+        color: var(--acc);
+      }
+      .card h5,
+      .card h6 {
+        font-weight: 700;
+      }
+      .small-muted {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.6;
+      }
+      .tree {
+        font-size: 0.74rem;
+        line-height: 1.55;
+      }
+      .tree code {
+        font-size: inherit;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.6;
+      }
+      .badge-soft {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        font-weight: 600;
+        color: var(--acc);
+        background: color-mix(in srgb, var(--acc) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--acc) 24%, transparent);
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+      }
+      .check-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+      .check-list li {
+        display: flex;
+        gap: 0.55rem;
+        align-items: flex-start;
+        font-size: 0.87rem;
+        color: var(--ink);
+      }
+      .check-list i {
+        color: var(--acc);
+        margin-top: 0.12rem;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+      .rule-card {
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1rem 1.1rem;
+        background: var(--surface);
+      }
+      .rule-card h6 {
+        margin: 0 0 0.35rem;
+        font-size: 0.86rem;
+      }
+      .rule-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.6;
+      }
+
+      /* ---------- hub cards ---------- */
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 1rem;
+      }
+      .stack-card {
+        position: relative;
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--card-acc, var(--acc));
+        border-radius: 0.8rem;
+        padding: 1rem 1.05rem 1.1rem;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          border-color 0.18s ease;
+      }
+      .stack-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 34px rgba(15, 18, 38, 0.1);
+        color: inherit;
+      }
+      .stack-card .code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--card-acc, var(--acc));
+      }
+      .stack-card h3 {
+        margin: 0.3rem 0 0.15rem;
+        font-size: 1.02rem;
+      }
+      .stack-card p {
+        margin: 0.2rem 0 0.7rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.55;
+      }
+      .stack-card .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+      .stack-card .meta .go {
+        color: var(--card-acc, var(--acc));
+        font-weight: 700;
+      }
+      .stack-card .flag {
+        position: absolute;
+        top: 0.7rem;
+        right: 0.75rem;
+        font-size: 0.58rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      /* ---------- picker ---------- */
+      .picker {
+        border-radius: 0.85rem;
+        overflow: hidden;
+        background: #0b0e1c;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.38);
+      }
+      .picker-head {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.045);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .picker-head span {
+        margin-left: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        color: #8b93b8;
+        font-weight: 500;
+      }
+      .picker-body {
+        padding: 0.8rem 0.85rem 1rem;
+      }
+      .picker-q {
+        margin-bottom: 0.65rem;
+      }
+      .picker-q label {
+        display: block;
+        color: #aeb4d4;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+      .chips button {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        color: #c7cbe2;
+        font-size: 0.68rem;
+        padding: 0.28rem 0.55rem;
+        border-radius: 999px;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+      .chips button:hover {
+        border-color: rgba(255, 255, 255, 0.34);
+        color: #fff;
+      }
+      .chips button.on {
+        background: var(--acc);
+        border-color: transparent;
+        color: #fff;
+      }
+      .picker-result {
+        margin-top: 0.7rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 0.7rem;
+        min-height: 3.1rem;
+        color: #c7cbe2;
+        font-size: 0.76rem;
+        line-height: 1.55;
+      }
+      .picker-result a {
+        color: var(--acc-soft);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .picker-result a:hover {
+        text-decoration: underline;
+      }
+      .picker-result strong {
+        color: #fff;
+      }
+      .picker-reset {
+        margin-left: 0.5rem;
+        border: 0;
+        background: transparent;
+        color: #8b93b8;
+        font-size: 0.68rem;
+        text-decoration: underline;
+        padding: 0;
+      }
+
+      /* ---------- tables ---------- */
+      .table {
+        color: var(--ink);
+      }
+      .table tbody td,
+      .table tbody th {
+        vertical-align: middle;
+      }
+      .table code {
+        white-space: nowrap;
+      }
+      .cmp-table td:first-child {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .cmp-table td {
+        font-size: 0.8rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+      }
+      footer a {
+        color: var(--acc);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      footer a:hover {
+        color: var(--acc2);
+      }
+      :focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .stack-card,
+        .btn-hero {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      class="sidebar-toggle"
+      id="sidebarToggle"
+      aria-label="Toggle sidebar"
+    >
+      <i class="bi bi-list fs-5"></i>
+    </button>
+    <a href="../index.html" class="home-link" aria-label="Go back to home page"
+      ><i class="bi bi-arrow-left"></i> Home</a
+    >
+
+    <nav id="sidebar" aria-label="Guide sections">
+      <div class="brand">
+        <i class="bi bi-braces-asterisk"></i>
+        <div>
+          <h5>Next.js</h5>
+          <small>App Router · React 19</small>
+        </div>
+      </div>
+      <div class="py-2">
+        <div class="nav-section">Start here</div>
+        <a class="nav-link" href="#overview"
+          ><i class="bi bi-info-circle"></i> Overview</a
+        ><a class="nav-link" href="#prereq"
+          ><i class="bi bi-check2-square"></i> Prerequisites</a
+        ><a class="nav-link" href="#create"
+          ><i class="bi bi-download"></i> Create project</a
+        >
+        <div class="nav-section">Folder structure</div>
+        <a class="nav-link" href="#front"
+          ><i class="bi bi-folder2-open"></i> Frontend only</a
+        ><a class="nav-link" href="#full"
+          ><i class="bi bi-diagram-3"></i> Full stack</a
+        ><a class="nav-link" href="#routing"
+          ><i class="bi bi-signpost-split"></i> Routing rules</a
+        ><a class="nav-link" href="#boundary"
+          ><i class="bi bi-shield-lock"></i> Server boundary</a
+        >
+        <div class="nav-section">Wire it up</div>
+        <a class="nav-link" href="#config"
+          ><i class="bi bi-sliders"></i> Config files</a
+        ><a class="nav-link" href="#env"
+          ><i class="bi bi-key"></i> Environment vars</a
+        ><a class="nav-link" href="#api"
+          ><i class="bi bi-cloud-arrow-down"></i> Fetch &amp; endpoints</a
+        ><a class="nav-link" href="#mutations"
+          ><i class="bi bi-pencil-square"></i> Mutations &amp; forms</a
+        ><a class="nav-link" href="#states"
+          ><i class="bi bi-exclamation-diamond"></i> Loading &amp; errors</a
+        ><a class="nav-link" href="#caching"
+          ><i class="bi bi-clock-history"></i> Caching &amp; revalidation</a
+        ><a class="nav-link" href="#metadata"
+          ><i class="bi bi-search"></i> Metadata &amp; SEO</a
+        ><a class="nav-link" href="#styling"
+          ><i class="bi bi-palette"></i> Bootstrap + CSS</a
+        >
+        <div class="nav-section">Ship it</div>
+        <a class="nav-link" href="#scripts"
+          ><i class="bi bi-terminal"></i> Scripts &amp; quality</a
+        ><a class="nav-link" href="#deploy"
+          ><i class="bi bi-rocket"></i> Deploy</a
+        ><a class="nav-link" href="#checklist"
+          ><i class="bi bi-list-check"></i> Checklist</a
+        >
+      </div>
+    </nav>
+
+    <div id="main">
+      <div class="d-flex align-items-center gap-4 mb-4 flex-wrap">
+        <div class="hero-copy">
+          <span class="hero-badge"
+            ><i class="bi bi-braces-asterisk"></i> Next.js 16 · App Router ·
+            React 19</span
+          >
+          <h1>
+            One repository.<br /><span class="grad"
+              >Frontend and backend together.</span
+            >
+          </h1>
+          <p class="hero-sub">
+            The App Router gives you server components, file-based routes and
+            API endpoints in the same project. This guide shows where each kind
+            of file belongs, and how to strip it back to a frontend-only build.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn-hero" href="#create"
+              ><i class="bi bi-rocket-takeoff"></i> Create the app</a
+            >
+            <a class="btn-hero-ghost" href="#front"
+              ><i class="bi bi-folder2-open"></i> See folder structures</a
+            >
+          </div>
+        </div>
+        <div class="hero-term">
+          <div class="term">
+            <div class="term-head">
+              <span class="dot"></span><span class="dot"></span
+              ><span class="dot"></span>
+              <span class="term-title">~/projects</span>
+              <button type="button" class="copy-btn" id="copyCmd">copy</button>
+            </div>
+            <pre><code id="installCmd">pnpm create next-app@latest my-app --typescript --eslint --app --src-dir --import-alias &quot;@/*&quot; --no-tailwind</code></pre>
+            <div class="pm-switch" aria-label="Package manager">
+              <button
+                type="button"
+                class="on"
+                data-cmd='pnpm create next-app@latest my-app --typescript --eslint --app --src-dir --import-alias "@/*" --no-tailwind'
+              >
+                pnpm</button
+              ><button
+                type="button"
+                class=""
+                data-cmd='npx create-next-app@latest my-app --typescript --eslint --app --src-dir --import-alias "@/*" --no-tailwind'
+              >
+                npm</button
+              ><button
+                type="button"
+                class=""
+                data-cmd='yarn create next-app my-app --typescript --eslint --app --src-dir --import-alias "@/*" --no-tailwind'
+              >
+                yarn</button
+              ><button
+                type="button"
+                class=""
+                data-cmd='bunx create-next-app@latest my-app --typescript --eslint --app --src-dir --import-alias "@/*" --no-tailwind'
+              >
+                bun
+              </button>
+            </div>
+            <pre
+              style="min-height: 0; padding-top: 0"
+            ><code style="color:#7e86a8">Creating a new Next.js app in ~/projects/my-app...
+
+Success! Created my-app at ~/projects/my-app
+  cd my-app
+  pnpm dev</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="quick-strip">
+        <div class="quick-item">
+          <small>Framework</small><strong>Next.js 16</strong>
+        </div>
+        <div class="quick-item"><small>UI</small><strong>React 19</strong></div>
+        <div class="quick-item">
+          <small>Router</small><strong>App Router</strong>
+        </div>
+        <div class="quick-item">
+          <small>Rendering</small><strong>Hybrid / SSR</strong>
+        </div>
+      </div>
+
+      <section id="overview">
+        <span class="sec-kicker">01 · Overview</span>
+        <h2>Next.js is React with the decisions made</h2>
+        <p class="lead-sm">
+          The App Router organises the app by URL, not by component type. A
+          folder is a route segment; special files (<code>page.tsx</code>,
+          <code>layout.tsx</code>, <code>route.ts</code>) give that segment
+          behaviour. Learn those file names once and the folder structure
+          explains itself.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <i class="bi-server display-6" style="color: var(--acc)"></i>
+                <h5 class="mt-2">Server Components</h5>
+                <p class="small-muted mb-0">
+                  Components render on the server by default. They can read the
+                  database directly and send HTML, not a large JS bundle.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <i
+                  class="bi-signpost-split display-6"
+                  style="color: var(--acc)"
+                ></i>
+                <h5 class="mt-2">File-based routes</h5>
+                <p class="small-muted mb-0">
+                  <code>app/orders/[id]/page.tsx</code> is
+                  <code>/orders/:id</code>. Layouts nest, loading and error
+                  states are files too.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <i
+                  class="bi-hdd-network display-6"
+                  style="color: var(--acc)"
+                ></i>
+                <h5 class="mt-2">Endpoints in the same repo</h5>
+                <p class="small-muted mb-0">
+                  A <code>route.ts</code> file becomes a REST endpoint. Server
+                  actions handle form mutations without writing a separate API
+                  layer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-box mt-4">
+          <strong>Pick Next.js when</strong> public pages need SEO, when you
+          want server rendering and API endpoints without a second project, or
+          when the team already knows React.
+          <strong>Stay with Vite + React</strong> for a small internal SPA
+          &mdash; Next.js adds server concepts you may never use.
+        </div>
+      </section>
+
+      <section id="prereq">
+        <span class="sec-kicker">02 · Before you type</span>
+        <h2>Prerequisites</h2>
+        <p class="lead-sm">
+          Next.js runs on Node. The App Router and React 19 need a current Node
+          LTS; older versions fail at build time with confusing errors.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Version</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Node.js</strong></td>
+                <td>20.9+ (22 LTS recommended)</td>
+                <td>
+                  Use the current LTS. Next.js prints a warning on unsupported
+                  versions.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>pnpm</strong></td>
+                <td>10.x</td>
+                <td>
+                  npm, yarn and bun work too; the commands below show all four.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>TypeScript</strong></td>
+                <td>5.x</td>
+                <td>Installed by the template. Keep it strict.</td>
+              </tr>
+              <tr>
+                <td><strong>Database</strong></td>
+                <td>only for full stack</td>
+                <td>
+                  Postgres, MySQL or SQLite. Not needed for a static frontend.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Browsers</strong></td>
+                <td>Chrome / Edge / Firefox 111+, Safari 16.4+</td>
+                <td>Modern browsers need no polyfills.</td>
+              </tr>
+              <tr>
+                <td><strong>OS</strong></td>
+                <td>macOS, Linux, Windows (incl. WSL)</td>
+                <td>Node 20.9+ is the hard minimum for the App Router.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code>node -v          # v20.9+ (v22 recommended)
+corepack enable
+pnpm -v</code></pre>
+      </section>
+
+      <section id="create">
+        <span class="sec-kicker">03 · Scaffold</span>
+        <h2>Create the project</h2>
+        <p class="lead-sm">
+          The flags below answer every prompt up front, so the command is
+          reproducible in CI and in documentation. Drop
+          <code>--no-tailwind</code> if you actually want Tailwind.
+        </p>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="bi-terminal"></i> create-next-app
+            <span class="lang-pill">bash</span>
+          </div>
+          <div class="card-body">
+            <pre><code>pnpm create next-app@latest my-app \
+  --typescript --eslint --app --src-dir \
+  --import-alias "@/*" --no-tailwind
+
+cd my-app
+pnpm dev        # http://localhost:3000</code></pre>
+          </div>
+        </div>
+
+        <div class="table-responsive mt-3">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>What it gives you</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>--app</td>
+                <td>App Router with server components.</td>
+                <td>Keep. The Pages Router is legacy for new work.</td>
+              </tr>
+              <tr>
+                <td>--src-dir</td>
+                <td>Source under <code>src/</code>, config at the root.</td>
+                <td>Keep for apps with tests, scripts and docs.</td>
+              </tr>
+              <tr>
+                <td>--typescript</td>
+                <td>Typed props, routes and API payloads.</td>
+                <td>Keep.</td>
+              </tr>
+              <tr>
+                <td>--eslint</td>
+                <td>Next.js rules plus Core Web Vitals checks.</td>
+                <td>Keep.</td>
+              </tr>
+              <tr>
+                <td>--no-tailwind</td>
+                <td>No utility CSS framework.</td>
+                <td>Use if you are standardising on Bootstrap.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What is inside on day one</h3>
+
+        <pre class="tree"><code>my-app/
+├── src/
+│   └── app/
+│       ├── favicon.ico
+│       ├── globals.css
+│       ├── layout.tsx       # Wraps every page
+│       └── page.tsx         # The / route
+│
+├── public/
+├── next.config.ts
+├── package.json
+└── tsconfig.json</code></pre>
+
+        <div class="highlight-box">
+          <strong>Do not add a <code>pages/</code> directory.</strong> Mixing
+          the Pages Router and the App Router in one project works, but it
+          doubles the mental model. New projects: App Router only.
+        </div>
+
+        <h3>Keep same-named files readable in your editor</h3>
+        <p class="note">
+          Every route segment has a <code>page.tsx</code> and
+          <code>layout.tsx</code>. In VS Code 1.88+ or Cursor, label tabs with
+          their enclosing folders so <code>blog/[id]/page.tsx</code> does not
+          collapse into a generic tab:
+        </p>
+        <pre><code>// .vscode/settings.json
+{
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/page.tsx": "${dirname(1)}/${dirname} - page.tsx",
+    "**/app/**/layout.tsx": "${dirname(1)}/${dirname} - layout.tsx",
+    "**/app/**/loading.tsx": "${dirname(1)}/${dirname} - loading.tsx",
+    "**/app/**/error.tsx": "${dirname(1)}/${dirname} - error.tsx",
+    "**/app/**/route.ts": "${dirname(1)}/${dirname} - route.ts"
+  }
+}</code></pre>
+      </section>
+
+      <section id="front">
+        <span class="sec-kicker">04 · Frontend only</span>
+        <h2>Folder structure: frontend only</h2>
+        <p class="lead-sm">
+          A Next.js app can still be a frontend: public marketing pages rendered
+          at build time, client components for interactive widgets, and an
+          existing API behind <code>NEXT_PUBLIC_API_URL</code>. No database, no
+          route handlers, no server actions.
+        </p>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="bi bi-folder2-open"></i>
+            Static or API-backed Next.js
+            <span class="lang-pill">tree</span>
+          </div>
+
+          <div class="card-body">
+            <pre class="tree"><code>my-app/
+├── src/
+│   ├── app/
+│   │   ├── (marketing)/             # Public website routes
+│   │   │   ├── layout.tsx           # Public header + footer
+│   │   │   ├── page.tsx             # /
+│   │   │   ├── pricing/
+│   │   │   │   └── page.tsx         # /pricing
+│   │   │   └── blog/
+│   │   │       └── [slug]/
+│   │   │           └── page.tsx     # /blog/:slug
+│   │   │
+│   │   ├── (app)/                   # Signed-in application routes
+│   │   │   ├── layout.tsx           # Sidebar + auth guard
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx         # /dashboard
+│   │   │   └── orders/
+│   │   │       ├── page.tsx         # /orders
+│   │   │       └── [id]/
+│   │   │           └── page.tsx     # /orders/:id
+│   │   │
+│   │   ├── layout.tsx               # Root HTML + global CSS
+│   │   ├── page.tsx                 # Optional root redirect
+│   │   ├── globals.css
+│   │   └── not-found.tsx
+│   │
+│   ├── components/
+│   │   ├── ui/                      # Button, Card, Modal
+│   │   └── layout/                  # Header, Sidebar, Footer
+│   │
+│   ├── features/
+│   │   ├── orders/
+│   │   │   ├── api.ts               # Order API requests
+│   │   │   ├── components/
+│   │   │   └── hooks/
+│   │   └── auth/
+│   │       ├── components/
+│   │       ├── hooks/
+│   │       └── api.ts
+│   │
+│   ├── lib/
+│   │   ├── http.ts                  # Shared fetch wrapper
+│   │   └── format.ts
+│   │
+│   ├── styles/
+│   └── types/
+│
+├── public/
+├── .env.local
+├── .env.example
+├── next.config.ts
+├── package.json
+└── tsconfig.json</code></pre>
+          </div>
+        </div>
+
+        <div class="two-col mt-3">
+          <div class="rule-card">
+            <h6>
+              <i
+                class="bi-box-arrow-up-right me-1"
+                style="color: var(--acc)"
+              ></i>
+              Client components are the exception
+            </h6>
+            <p>
+              Add <code>"use client"</code> only to files that need state,
+              effects, event handlers or browser APIs. Keep the directive at the
+              leaf, not on the root layout.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>
+              <i class="bi-download me-1" style="color: var(--acc)"></i> Static
+              export needs discipline
+            </h6>
+            <p>
+              <code>output: "export"</code> forbids route handlers, server
+              actions, cookies and dynamic params without
+              <code>generateStaticParams</code>. Check this before promising a
+              static host.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>
+              <i class="bi-images me-1" style="color: var(--acc)"></i> Images on
+              static hosts
+            </h6>
+            <p>
+              With <code>output: "export"</code>, set
+              <code>images.unoptimized: true</code>. The Next.js image optimizer
+              needs a server.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>
+              <i class="bi-database-x me-1" style="color: var(--acc)"></i> No
+              database in this tree
+            </h6>
+            <p>
+              If a folder called <code>server/</code> or a
+              <code>DATABASE_URL</code> appears, you have crossed into full
+              stack. That is fine &mdash; move to the next section.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="full">
+        <span class="sec-kicker">05 · Full stack</span>
+        <h2>Folder structure: frontend + backend</h2>
+        <p class="lead-sm">
+          Next.js can own the API too. Keep the browser-facing routes in
+          <code>app/</code> and push database access, auth and business rules
+          into <code>src/server/</code>. That one rule prevents most accidental
+          secret leaks.
+        </p>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="bi-diagram-3"></i> Next.js full stack
+            <span class="lang-pill">tree</span>
+          </div>
+          <div class="card-body">
+            <pre class="tree"><code>my-app/
+├── src/
+│   ├── app/
+│   │   ├── (marketing)/
+│   │   ├── (app)/
+│   │   │   ├── layout.tsx
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx
+│   │   │   └── orders/
+│   │   │       └── [id]/
+│   │   │           └── page.tsx
+│   │   │
+│   │   ├── api/
+│   │   │   ├── orders/
+│   │   │   │   ├── route.ts          # GET /api/orders, POST /api/orders
+│   │   │   │   └── [id]/
+│   │   │   │       └── route.ts      # GET/PATCH/DELETE /api/orders/:id
+│   │   │   ├── health/
+│   │   │   │   └── route.ts
+│   │   │
+│   │   ├── layout.tsx
+│   │   └── globals.css
+│   │
+│   ├── actions/                     # Server Actions
+│   │   ├── orders.ts
+│   │   └── auth.ts
+│   │
+│   ├── server/                      # Server-only code
+│   │   ├── db.ts                    # Prisma / Drizzle client
+│   │   ├── auth.ts                  # Session helpers
+│   │   ├── orders/
+│   │   │   ├── repository.ts        # SQL or ORM queries
+│   │   │   └── service.ts            # Business rules
+│   │   └── validation/
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   └── layouts/
+│   │
+│   ├── features/                    # Feature-specific client code
+│   │   ├── orders/
+│   │   └── auth/
+│   │
+│   ├── lib/
+│   └── types/
+│
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+│
+├── public/
+├── .env.local
+├── next.config.ts
+└── package.json</code></pre>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6>
+                  <i class="bi-signpost me-1" style="color: var(--acc)"></i>
+                  When to use a route handler
+                </h6>
+                <ul class="small-muted mb-0">
+                  <li>Another client (mobile app, partner) calls the API.</li>
+                  <li>You need webhooks or a public JSON endpoint.</li>
+                  <li>
+                    You want a stable REST contract independent of the UI.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6>
+                  <i class="bi-lightning me-1" style="color: var(--acc)"></i>
+                  When to use a server action
+                </h6>
+                <ul class="small-muted mb-0">
+                  <li>A form in this app mutates data.</li>
+                  <li>
+                    You want progressive enhancement with
+                    <code>&lt;form action={...}&gt;</code>.
+                  </li>
+                  <li>No other client needs the endpoint.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>The request path</h3>
+
+        <pre><code>page.tsx (Server Component)
+└── server/
+    └── orders/
+        └── service.ts              # Business rules
+            └── repository.ts      # Database queries
+                └── db.ts          # Prisma / Drizzle client
+                    └── database
+
+Client Component
+└── actions/
+    └── orders.ts                  # "use server" mutation
+        └── server/
+            └── orders/
+                └── service.ts     # Reuses business logic</code></pre>
+
+        <div class="highlight-box">
+          <strong
+            >Never import <code>server/db.ts</code> from a client
+            component.</strong
+          >
+          Next.js will refuse the build, but the safer habit is structural:
+          client components import from <code>features/</code> and
+          <code>actions/</code>, never from <code>server/</code>.
+        </div>
+      </section>
+
+      <section id="routing">
+        <span class="sec-kicker">06 · Routing rules</span>
+        <h2>Files, segments and the URL they produce</h2>
+        <p class="lead-sm">
+          A folder becomes a URL segment only when it contains a
+          <code>page</code> or <code>route</code> file. Everything else in that
+          folder is a special file that adds behaviour to the segment. Learn
+          these nine names and the folder tree reads like a route map.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Extensions</th>
+                <th>What it adds to the segment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>layout.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>Shared UI; the root layout must render <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><code>page.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>The public UI for the segment.</td>
+              </tr>
+              <tr>
+                <td><code>loading.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>A Suspense fallback that streams while the page loads.</td>
+              </tr>
+              <tr>
+                <td><code>error.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>Error boundary for the segment. Must be a Client Component.</td>
+              </tr>
+              <tr>
+                <td><code>global-error.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>Replaces the root layout; needs its own <code>&lt;html&gt;</code> / <code>&lt;body&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><code>not-found.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>404 UI shown by <code>notFound()</code>.</td>
+              </tr>
+              <tr>
+                <td><code>template.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>Like a layout, but remounts on every navigation.</td>
+              </tr>
+              <tr>
+                <td><code>default.tsx</code></td>
+                <td>js · jsx · tsx</td>
+                <td>Fallback for an unmatched parallel route slot.</td>
+              </tr>
+              <tr>
+                <td><code>route.ts</code></td>
+                <td>js · ts</td>
+                <td>HTTP endpoint using Web Request / Response APIs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-box mt-3">
+          <strong>Rendering order inside a segment:</strong>
+          <code>layout</code> → <code>template</code> → <code>error</code> →
+          <code>loading</code> → <code>not-found</code> → <code>page</code>.
+          Nested layouts wrap child layouts, so each level can own its own shell.
+        </div>
+
+        <h3>Dynamic segments</h3>
+        <p class="note">
+          Square brackets parameterise a segment; <code>params</code> is a
+          promise in Next.js 15+.
+        </p>
+        <div class="table-responsive">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Path</th>
+                <th>Matches</th>
+                <th>Use for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>app/blog/[slug]/page.tsx</td>
+                <td><code>/blog/my-first-post</code></td>
+                <td>One parameter.</td>
+              </tr>
+              <tr>
+                <td>app/shop/[...slug]/page.tsx</td>
+                <td><code>/shop/clothing/shirts</code></td>
+                <td>Catch-all, one or more segments.</td>
+              </tr>
+              <tr>
+                <td>app/docs/[[...slug]]/page.tsx</td>
+                <td><code>/docs</code>, <code>/docs/a/b</code></td>
+                <td>Optional catch-all, zero or more.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code>// src/app/blog/[slug]/page.tsx
+import { notFound } from "next/navigation";
+
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map((post) =&gt; ({ slug: post.slug }));
+}
+
+// PageProps and LayoutProps are global helpers - no import needed.
+// They are generated by next dev, next build or next typegen.
+export default async function Page(props: PageProps&lt;'/blog/[slug]'&gt;) {
+  const { slug } = await props.params;
+  const post = await getPost(slug);
+  if (!post) notFound();
+  return &lt;h1&gt;{post.title}&lt;/h1&gt;;
+}</code></pre>
+
+        <pre><code>// Query strings: searchParams is also a promise in a Server Component.
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise&lt;{ q?: string }&gt;;
+}) {
+  const { q } = await searchParams; // opts the page into dynamic rendering
+  return &lt;Results query={q} /&gt;;
+}</code></pre>
+
+        <p class="note">
+          Use the <code>searchParams</code> prop when the server needs the value
+          to load data. Use <code>useSearchParams()</code> in a Client Component
+          only when the value filters data already loaded. For a URL read inside
+          an event handler, <code>new URLSearchParams(window.location.search)</code>
+          avoids a re-render.
+        </p>
+
+        <h3>Groups, private folders and colocation</h3>
+        <div class="two-col">
+          <div class="rule-card">
+            <h6><code>(marketing)</code> — route group</h6>
+            <p>
+              Organises routes and layouts without adding a URL segment. Two
+              groups can each have their own layout at the same URL level.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6><code>_components</code> — private folder</h6>
+            <p>
+              Opts a folder and its children out of routing. Useful for
+              separating UI logic and avoiding future convention clashes.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6><code>@slot</code> — parallel route</h6>
+            <p>
+              A named slot passed to the parent layout. Combine with
+              <code>(.)photo</code> style intercepting routes to show a modal
+              over a list without changing the URL.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Colocation is safe</h6>
+            <p>
+              Only the content returned by <code>page</code> or
+              <code>route</code> reaches the client, so a
+              <code>_lib/data.ts</code> next to a page is not a route.
+            </p>
+          </div>
+        </div>
+
+        <h3>Links and navigation</h3>
+        <pre><code>import Link from "next/link";
+
+// &lt;a&gt; = full reload; &lt;Link&gt; = prefetch + client-side transition.
+&lt;Link href={`/blog/${post.slug}`}&gt;{post.title}&lt;/Link&gt;
+
+// Huge lists: opt out of prefetching to avoid wasted work.
+&lt;Link href="/logs" prefetch={false}&gt;Logs&lt;/Link&gt;</code></pre>
+
+        <p class="note">
+          <code>&lt;Link&gt;</code> prefetches when it enters the viewport. Add a
+          <code>loading.tsx</code> to dynamic routes so a skeleton can be
+          prefetched and shown instantly; use <code>useLinkStatus()</code> for
+          a pending indicator on slow networks. Multiple root layouts are
+          possible, but each one must render its own <code>&lt;html&gt;</code> and
+          <code>&lt;body&gt;</code>.
+        </p>
+      </section>
+
+      <section id="boundary">
+        <span class="sec-kicker">07 · The boundary</span>
+        <h2>Server vs client, decided once</h2>
+        <p class="lead-sm">
+          Most Next.js confusion comes from not knowing where code runs. Use
+          this table as the tie-breaker.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Need</th>
+                <th>Where it goes</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Read the database</td>
+                <td>Server component or <code>server/</code></td>
+                <td>Credentials never reach the browser.</td>
+              </tr>
+              <tr>
+                <td>Button click / form state</td>
+                <td>Client component (<code>"use client"</code>)</td>
+                <td>Needs event handlers and React state.</td>
+              </tr>
+              <tr>
+                <td>Mutation from a form</td>
+                <td>Server action in <code>actions/</code></td>
+                <td>Runs on the server, revalidates the cache.</td>
+              </tr>
+              <tr>
+                <td>Public JSON API</td>
+                <td><code>app/api/*/route.ts</code></td>
+                <td>Standard HTTP contract for any client.</td>
+              </tr>
+              <tr>
+                <td>Auth session read</td>
+                <td><code>server/auth.ts</code></td>
+                <td>
+                  Cookies are async in Next.js 15: <code>await cookies()</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>Formatting, constants</td>
+                <td><code>lib/</code></td>
+                <td>Safe on both sides, no secrets.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Next.js 15 changed the async APIs.</strong>
+          <code>cookies()</code>, <code>headers()</code>,
+          <code>params</code> and <code>searchParams</code> are promises. If a
+          tutorial calls them synchronously, it was written for Next.js 14.
+        </div>
+
+        <h3>What actually crosses the boundary</h3>
+        <p class="lead-sm">
+          On the server, Server Components render into a compact serialized tree
+          (the React Server Component Payload). The browser first shows the
+          prerendered HTML, uses the payload to reconcile both trees, then
+          hydrates only the Client Components with JavaScript. On later
+          navigations the payload is prefetched, so pages feel instant.
+        </p>
+
+        <pre><code>// src/server/db.ts
+import "server-only";                 // build error if a client imports it
+
+export async function getOrders() {
+  return db.query("SELECT * FROM orders"); // DATABASE_URL never ships
+}</code></pre>
+
+        <div class="two-col mt-3">
+          <div class="rule-card">
+            <h6><code>"use client"</code> is a boundary, not a leaf flag</h6>
+            <p>
+              Everything that file imports joins the client bundle. You do not
+              need the directive on nested client components — put it as deep
+              in the tree as possible instead.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Pass Server UI as <code>children</code></h6>
+            <p>
+              A Client Component such as <code>Modal</code> can wrap a
+              server-rendered <code>Cart</code>. The server result arrives in
+              the payload; it is not pulled into the client module graph.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Props must be serializable</h6>
+            <p>
+              Pass plain data from server to client. Functions, classes and
+              database clients cannot cross the boundary.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Context needs a client provider</h6>
+            <p>
+              React context is unsupported in Server Components. Create a
+              small <code>"use client"</code> provider that accepts
+              <code>children</code> and render it inside the root layout
+              around the parts that need it.
+            </p>
+          </div>
+        </div>
+
+        <pre class="mt-3"><code>// Wrap third-party client-only widgets in your own Client Component.
+// src/app/carousel.tsx
+"use client";
+export { Carousel as default } from "acme-carousel";
+
+// Now a Server Component can render &lt;Carousel /&gt; safely.
+// Use the optional "client-only" package the same way for window access.</code></pre>
+
+        <p class="note">
+          Install <code>server-only</code> / <code>client-only</code> only if
+          your lint rules require the dependency; Next.js handles the imports
+          internally and gives clearer errors when a module is used in the
+          wrong environment.
+        </p>
+      </section>
+
+      <section id="config">
+        <span class="sec-kicker">08 · Configuration</span>
+        <h2>next.config.ts</h2>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <i class="bi-globe"></i> Static frontend
+                <span class="lang-pill">typescript</span>
+              </div>
+              <div class="card-body">
+                <pre class="mb-0"><code>import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  output: "export",          // writes ./out
+  images: { unoptimized: true },
+  trailingSlash: true        // friendlier on static hosts
+};
+
+export default config;</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <i class="bi-server"></i> Node server
+                <span class="lang-pill">typescript</span>
+              </div>
+              <div class="card-body">
+                <pre class="mb-0"><code>import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  // Proxy an external API during development.
+  async rewrites() {
+    return [
+      {
+        source: "/api/backend/:path*",
+        destination: "http://localhost:8000/:path*"
+      }
+    ];
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "cdn.example.com" }]
+  }
+};
+
+export default config;</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="note mt-3">
+          Rewrites do not exist in a static export. If the frontend is static,
+          call the API's full URL from the browser and configure CORS on the API
+          instead.
+        </p>
+
+        <h3>Other files at the root</h3>
+        <div class="table-responsive">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>proxy.ts</td>
+                <td>Request proxy for rewriting, redirects and similar edge work.</td>
+              </tr>
+              <tr>
+                <td>instrumentation.ts</td>
+                <td>OpenTelemetry and startup / error instrumentation.</td>
+              </tr>
+              <tr>
+                <td>eslint.config.mjs</td>
+                <td>Explicit lint config; scripts call <code>eslint</code> directly.</td>
+              </tr>
+              <tr>
+                <td>next-env.d.ts</td>
+                <td>Generated TS declarations; keep it out of version control.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-box mt-3">
+          <strong>Next.js 16 defaults:</strong> new apps enable Cache Components
+          and Partial Prefetching. For an older app, add
+          <code>cacheComponents: true</code> and
+          <code>partialPrefetching: true</code> to <code>next.config.ts</code>
+          (set both explicitly to avoid a warning). See the caching section
+          below before changing rendering behaviour.
+        </div>
+      </section>
+
+      <section id="env">
+        <span class="sec-kicker">09 · Environment</span>
+        <h2>Two kinds of environment variable</h2>
+        <p class="lead-sm">
+          <code>NEXT_PUBLIC_*</code> is inlined into the browser bundle.
+          Everything else stays on the server. There is no third category, and
+          no way to make a public variable secret again.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <i class="bi-file-earmark-text"></i> .env.local
+                <span class="lang-pill">env</span>
+              </div>
+              <div class="card-body">
+                <pre class="mb-0"><code># Public: shipped to the browser
+NEXT_PUBLIC_API_URL=https://api.example.com
+NEXT_PUBLIC_APP_NAME=Acme
+
+# Server only: never bundled
+DATABASE_URL=postgres://user:pass@localhost/acme
+AUTH_SECRET=change-me
+STRIPE_SECRET_KEY=sk_live_...</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <i class="bi-shield-check"></i> src/lib/env.ts
+                <span class="lang-pill">typescript</span>
+              </div>
+              <div class="card-body">
+                <pre class="mb-0"><code>function required(key: string): string {
+  const value = process.env[key];
+  if (!value) throw new Error("Missing env: " + key);
+  return value;
+}
+
+// Safe to import anywhere: only public values.
+export const publicEnv = {
+  apiUrl: required("NEXT_PUBLIC_API_URL"),
+  appName: process.env.NEXT_PUBLIC_APP_NAME ?? "App"
+};</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive mt-3">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Committed</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.env.local</code></td>
+                <td>No</td>
+                <td>Your machine and local services.</td>
+              </tr>
+              <tr>
+                <td><code>.env.example</code></td>
+                <td>Yes</td>
+                <td>The list of keys a new developer must set.</td>
+              </tr>
+              <tr>
+                <td>Host dashboard</td>
+                <td>&mdash;</td>
+                <td>Production values. Rebuild after changing a public one.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Load order and gotchas</h3>
+        <p class="note">
+          First value wins: <code>process.env</code> →
+          <code>.env.$(NODE_ENV).local</code> → <code>.env.local</code> →
+          <code>.env.$(NODE_ENV)</code> → <code>.env</code>. With a
+          <code>src/</code> folder, <code>.env*</code> files still live in the
+          project root. A variable referenced as
+          <code>process.env[name]</code> is <em>not</em> inlined — write the
+          full <code>process.env.NEXT_PUBLIC_NAME</code> in source.
+        </p>
+        <pre><code># .env.local — a $ reference is expanded automatically
+TWITTER_USER=nextjs
+TWITTER_URL=https://x.com/$TWITTER_USER   # -> https://x.com/nextjs
+PRIVATE_KEY="line one\nline two"         # multiline with double quotes</code></pre>
+        <p class="note">
+          Private values can be read at runtime in a Server Component or Route
+          Handler; <code>NEXT_PUBLIC_*</code> values are frozen at
+          <code>next build</code>. <code>.env.test</code> is used for tests and
+          deliberately ignores <code>.env.local</code>.
+        </p>
+      </section>
+
+      <section id="api">
+        <span class="sec-kicker">10 · Data</span>
+        <h2>Three ways to get data, and when to use each</h2>
+
+        <h3>1. Server component: read directly</h3>
+        <pre><code>// src/app/orders/page.tsx
+import { listOrders } from "@/server/orders/service";
+
+export default async function OrdersPage() {
+  const orders = await listOrders();       // no fetch, no API key in browser
+  return &lt;OrderTable rows={orders} /&gt;;
+}</code></pre>
+
+        <h3>2. Route handler: a real HTTP endpoint</h3>
+        <pre><code>// src/app/api/orders/route.ts
+import { NextResponse } from "next/server";
+import { listOrders, createOrder } from "@/server/orders/service";
+
+export async function GET() {
+  return NextResponse.json(await listOrders());
+}
+
+export async function POST(request: Request) {
+  const input = await request.json();
+  const order = await createOrder(input);
+  return NextResponse.json(order, { status: 201 });
+}</code></pre>
+
+        <h3>3. Server action: a form mutation</h3>
+        <pre><code>// src/actions/orders.ts
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createOrder } from "@/server/orders/service";
+
+export async function createOrderAction(formData: FormData) {
+  await createOrder({
+    customer: String(formData.get("customer")),
+    total: Number(formData.get("total"))
+  });
+  revalidatePath("/orders");
+}</code></pre>
+        <p class="note">
+          This is the short version. See
+          <a href="#mutations">Mutations &amp; forms</a> for validation, pending
+          states, auth checks and the right revalidation call after a write.
+        </p>
+
+        <h3>4. External API: one client, client-side</h3>
+        <pre><code>// src/lib/http.ts
+import { publicEnv } from "@/lib/env";
+
+export async function http&lt;T&gt;(path: string, init: RequestInit = {}): Promise&lt;T&gt; {
+  const res = await fetch(publicEnv.apiUrl + path, {
+    ...init,
+    headers: { "Content-Type": "application/json", ...init.headers }
+  });
+  if (!res.ok) throw new Error("Request failed: " + res.status);
+  return res.status === 204 ? (undefined as T) : res.json();
+}</code></pre>
+
+        <div class="highlight-box">
+          <strong>Fetch is not cached by default.</strong> Identical requests in
+          one render are memoized, but each request runs fresh. To cache, add
+          <code>"use cache"</code> with <code>cacheLife(...)</code> to the
+          function or component; to stream fresh data, wrap it in
+          <code>&lt;Suspense&gt;</code> with a fallback. Older tutorials using
+          <code>next: { revalidate: 60 }</code> describe the pre-16 model.
+        </div>
+        <p class="note mt-2">
+          For ORM or database calls that do not use <code>fetch</code>, wrap the
+          query in <code>React.cache()</code> to share one result across
+          components in the same request. Start independent requests before
+          awaiting them (<code>Promise.all</code>) to avoid a waterfall.
+        </p>
+      </section>
+
+      <section id="mutations">
+        <span class="sec-kicker">11 · Mutations</span>
+        <h2>Server Functions, actions and forms</h2>
+        <p class="lead-sm">
+          Reading data can happen directly in a Server Component. Writing data
+          goes through a <strong>Server Function</strong>: an async function that
+          runs on the server and can be called from the client. When it is used
+          in an <code>action</code> context — a
+          <code>&lt;form action={...}&gt;</code> or a <code>formAction</code>
+          button — it is called a <strong>Server Action</strong>.
+        </p>
+
+        <div class="highlight-box">
+          <strong>Every Server Function is a reachable POST endpoint.</strong>
+          Next.js uses POST behind the scenes, and the function can be invoked
+          directly without rendering your form. Check authentication and
+          resource ownership inside the function every time.
+        </div>
+
+        <h3>Where to define one</h3>
+        <div class="two-col mt-3">
+          <div class="rule-card">
+            <h6>Inside a Server Component</h6>
+            <p>
+              Add <code>"use server"</code> at the top of an async function. The
+              form works even before JavaScript loads.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>In a separate module</h6>
+            <p>
+              Put <code>"use server"</code> at the top of the file. Client
+              Components import from it; they cannot define their own.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Passed as a prop</h6>
+            <p>
+              A Server Component can pass an action to a Client Component, which
+              then uses it in <code>&lt;form action={action}&gt;</code>.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Event handlers</h6>
+            <p>
+              In a Client Component, call an imported action with
+              <code>await</code> from <code>onClick</code> or another handler.
+            </p>
+          </div>
+        </div>
+
+        <pre class="mt-3"><code>// src/actions/posts.ts
+"use server";
+import { auth } from "@/server/auth";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+
+const schema = z.object({ title: z.string().min(1) });
+type State = { message: string };
+
+// useActionState prepends prevState. A plain form action receives only FormData.
+export async function createPost(_prev: State, formData: FormData): Promise&lt;State&gt; {
+  const session = await auth();
+  if (!session?.user) return { message: "Please sign in" };
+
+  const parsed = schema.safeParse({ title: formData.get("title") });
+  if (!parsed.success) return { message: "Title is required" };
+
+  await db.post.create({
+    data: { title: parsed.data.title, authorId: session.user.id }
+  });
+  revalidatePath("/posts");
+  return { message: "" };
+}</code></pre>
+
+        <pre><code>// src/app/posts/new/page.tsx — Server Component
+import { createPost } from "@/actions/posts";
+import { PostForm } from "./post-form";
+
+export default function NewPost() {
+  return &lt;PostForm action={createPost} /&gt;;
+}
+
+// src/app/posts/new/post-form.tsx — Client Component
+"use client";
+import { useActionState } from "react";
+
+type State = { message: string };
+
+export function PostForm({ action }: { action: (prev: State, data: FormData) =&gt; Promise&lt;State&gt; }) {
+  const [state, formAction, pending] = useActionState(action, { message: "" });
+
+  return (
+    &lt;form action={formAction}&gt;
+      &lt;input name="title" required /&gt;
+      &lt;p aria-live="polite"&gt;{state.message}&lt;/p&gt;
+      &lt;button disabled={pending}&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+        <p class="note">
+          Forms in Server Components are progressively enhanced by default: they
+          submit before hydration and without JavaScript. A form in a Client
+          Component queues submissions until hydration, then avoids a full
+          browser refresh. Use <code>Object.fromEntries(formData)</code> for many
+          fields, but remember it also includes internal
+          <code>$ACTION_</code> keys.
+        </p>
+
+        <h3>React hooks around an action</h3>
+        <div class="table-responsive mt-2">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Where</th>
+                <th>Use it for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>useActionState</code></td>
+                <td>React, Client Component</td>
+                <td>
+                  Validation state plus a <code>pending</code> flag; adds
+                  <code>prevState</code> as the first action argument.
+                </td>
+              </tr>
+              <tr>
+                <td><code>useFormStatus</code></td>
+                <td><code>react-dom</code>, child component</td>
+                <td>
+                  Pending state without prop drilling; React 19 also returns
+                  <code>data</code>, <code>method</code> and <code>action</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>useOptimistic</code></td>
+                <td>React, Client Component</td>
+                <td>
+                  Show the expected result immediately, then reconcile with the
+                  server response.
+                </td>
+              </tr>
+              <tr>
+                <td><code>.bind()</code></td>
+                <td>Server or Client Component</td>
+                <td>
+                  Pass extra arguments, e.g.
+                  <code>updateUser.bind(null, userId)</code>; prefer this to
+                  hidden inputs, which are not encoded.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre class="mt-2"><code>// One form, two actions
+&lt;form action={savePost}&gt;
+  &lt;button type="submit"&gt;Publish&lt;/button&gt;
+  &lt;button formAction={saveDraft}&gt;Save draft&lt;/button&gt;
+&lt;/form&gt;
+
+// Programmatic submit (Ctrl/⌘ + Enter)
+e.currentTarget.form?.requestSubmit();</code></pre>
+
+        <h3>After the write</h3>
+        <div class="two-col mt-3">
+          <div class="rule-card">
+            <h6><code>refresh()</code></h6>
+            <p>
+              Re-fetches the current route from <code>next/cache</code> and
+              refreshes the client router. It does not revalidate tagged data.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6><code>revalidatePath()</code> / tags</h6>
+            <p>
+              Use <code>revalidatePath("/posts")</code>,
+              <code>revalidateTag("posts", "max")</code> or
+              <code>updateTag("posts")</code> when the changed data is cached.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6><code>redirect()</code></h6>
+            <p>
+              Revalidate first, then <code>redirect("/posts")</code>. It throws a
+              handled control-flow exception, so later code does not run.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Cookies</h6>
+            <p>
+              Setting or deleting a cookie in a Server Action re-renders the
+              current page and layouts so the UI sees the new value; client
+              state in surviving components is kept.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight-box mt-3">
+          <strong>Actions dispatch sequentially on the client.</strong>
+          If several pieces of work must run in parallel, do them inside one
+          Server Function or a Route Handler instead of firing a list of
+          actions.
+        </div>
+      </section>
+
+      <section id="states">
+        <span class="sec-kicker">12 · States</span>
+        <h2>Loading, errors and not-found UI</h2>
+        <p class="lead-sm">
+          Async work and failures deserve their own files. A
+          <code>loading.tsx</code> wraps the page in a Suspense boundary;
+          <code>error.tsx</code> catches crashes in its segment;
+          <code>not-found.tsx</code> handles the 404 case. Errors bubble to the
+          nearest parent boundary.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Component type</th>
+                <th>Trigger</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>loading.tsx</code></td>
+                <td>Server Component</td>
+                <td>Navigation / streamed data; wraps the page in Suspense.</td>
+              </tr>
+              <tr>
+                <td><code>error.tsx</code></td>
+                <td><strong>Must be Client Component</strong></td>
+                <td>Uncaught exception in the segment.</td>
+              </tr>
+              <tr>
+                <td><code>global-error.tsx</code></td>
+                <td>Client Component, root only</td>
+                <td>Crash in the root layout; must define html and body.</td>
+              </tr>
+              <tr>
+                <td><code>not-found.tsx</code></td>
+                <td>Either</td>
+                <td><code>notFound()</code> or an unmatched URL.</td>
+              </tr>
+              <tr>
+                <td><code>template.tsx</code></td>
+                <td>Either</td>
+                <td>Every navigation; remounts instead of preserving state.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row g-3 mt-3">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <i class="bi bi-hourglass-split"></i> app/orders/loading.tsx
+                <span class="lang-pill">tsx</span>
+              </div>
+              <div class="card-body">
+                <pre class="mb-0"><code>export default function Loading() {
+  return &lt;OrdersTableSkeleton rows={8} /&gt;;
+}</code></pre>
+                <p class="note mb-0 mt-2">
+                  Put the fallback in the same folder as the page. For finer
+                  control use <code>&lt;Suspense fallback={...}&gt;</code> around
+                  just the slow component.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <i class="bi bi-exclamation-octagon"></i>
+                app/orders/error.tsx
+                <span class="lang-pill">tsx</span>
+              </div>
+              <div class="card-body">
+                <pre class="mb-0"><code>"use client";
+
+export default function Error({ error, retry }: {
+  error: unknown;
+  retry: () =&gt; void;
+}) {
+  return (
+    &lt;div role="alert"&gt;
+      &lt;p&gt;Could not load orders.&lt;/p&gt;
+      &lt;button onClick={retry}&gt;Try again&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Not found is an explicit branch</h3>
+        <pre><code>// src/app/orders/[id]/page.tsx
+import { notFound } from "next/navigation";
+
+export default async function Page(props: PageProps&lt;'/orders/[id]'&gt;) {
+  const { id } = await props.params;
+  const order = await getOrder(id);
+  if (!order) notFound();          // renders the nearest not-found.tsx
+  return &lt;OrderDetail order={order} /&gt;;
+}</code></pre>
+
+        <div class="highlight-box mt-3">
+          <strong>Expected errors are return values, not exceptions.</strong>
+          Form validation failures belong in state via
+          <code>useActionState</code>; error boundaries are for unexpected
+          crashes during rendering and do not catch event handlers or async
+          callbacks. Use <code>try/catch</code> in those handlers and store the
+          message in <code>useState</code>.
+        </div>
+
+        <pre class="mt-2"><code>// src/actions/posts.ts
+"use server";
+export async function createPost(_prev: State, formData: FormData): Promise&lt;State&gt; {
+  const title = String(formData.get("title") ?? "").trim();
+  if (!title) return { message: "Title is required" };
+  await db.post.create({ data: { title } });
+  return { message: "" };
+}
+
+// src/app/posts/new/page.tsx (Client Component)
+const [state, formAction, pending] = useActionState(createPost, { message: "" });
+&lt;form action={formAction}&gt;...&lt;/form&gt;   // renders state.message via aria-live</code></pre>
+      </section>
+
+      <section id="caching">
+        <span class="sec-kicker">13 · Caching</span>
+        <h2>Cache Components: choose what is static</h2>
+        <p class="lead-sm">
+          With <code>cacheComponents: true</code>, Next.js builds a static shell
+          from everything that is predictable or explicitly cached, and streams
+          the rest behind <code>&lt;Suspense&gt;</code>. This is Partial
+          Prerendering: fast first paint without turning the whole route dynamic.
+        </p>
+
+        <pre><code>// next.config.ts
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true   // set explicitly; omitting it logs a warning
+};
+
+export default config;</code></pre>
+
+        <h3>Cache a function or a whole component</h3>
+        <pre><code>// src/server/products.ts — data-level cache
+import { cacheLife, cacheTag } from "next/cache";
+
+export async function getProducts() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  return db.query("SELECT * FROM products");
+}
+
+// src/app/products/page.tsx — UI-level cache
+export default async function ProductsPage() {
+  "use cache";
+  cacheLife("minutes");
+  const products = await getProducts();
+  return &lt;ProductList items={products} /&gt;;
+}</code></pre>
+
+        <p class="note">
+          Arguments and captured values become part of the cache key, so
+          different inputs get different entries. Pair every
+          <code>"use cache"</code> with a <code>cacheLife</code> profile —
+          otherwise the implicit <code>default</code> applies.
+        </p>
+
+        <div class="table-responsive mt-2">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>stale</th>
+                <th>revalidate</th>
+                <th>expire</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>default</td><td>5m</td><td>15m</td><td>never</td></tr>
+              <tr><td>seconds</td><td>30s</td><td>1s</td><td>60s</td></tr>
+              <tr><td>minutes</td><td>5m</td><td>1m</td><td>1h</td></tr>
+              <tr><td>hours</td><td>5m</td><td>1h</td><td>1d</td></tr>
+              <tr><td>days</td><td>5m</td><td>1d</td><td>1w</td></tr>
+              <tr><td>weeks</td><td>5m</td><td>1w</td><td>30d</td></tr>
+              <tr><td>max</td><td>5m</td><td>30d</td><td>1y</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Or pass an object: <code>cacheLife({ stale: 3600, revalidate: 7200, expire: 86400 })</code>.
+          Short-lived caches (the <code>seconds</code> profile or
+          <code>expire</code> under five minutes) are excluded from prerenders.
+        </p>
+
+        <h3>Revalidate after a mutation</h3>
+        <pre><code>// src/actions/products.ts
+"use server";
+import { revalidateTag, updateTag, revalidatePath } from "next/cache";
+
+export async function saveProduct(id: string) {
+  await db.product.update(id);
+
+  revalidateTag("products", "max"); // stale-while-revalidate, any action/route
+  // updateTag("products");         // immediate, read-your-own-writes, actions only
+  // revalidatePath("/products");   // when tags are unknown; broader invalidation
+}</code></pre>
+
+        <div class="two-col mt-3">
+          <div class="rule-card">
+            <h6>Runtime APIs need a boundary</h6>
+            <p>
+              <code>cookies()</code>, <code>headers()</code>,
+              <code>searchParams</code> and uncached fetches should sit inside
+              <code>&lt;Suspense&gt;</code>. Extract a value and pass it to a
+              cached component to keep the rest in the shell.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Per-user cached data</h6>
+            <p>
+              <code>"use cache: private"</code> gives cookie/header-dependent
+              functions a lifetime and lets them join a link prefetch;
+              <code>"use cache: remote"</code> uses a durable shared store.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>Random values and time</h6>
+            <p>
+              <code>Math.random()</code>, <code>Date.now()</code> and
+              <code>crypto.randomUUID()</code> must be cached or moved to
+              request time with <code>await connection()</code> inside
+              Suspense.
+            </p>
+          </div>
+          <div class="rule-card">
+            <h6>New deploy, new cache</h6>
+            <p>
+              Cache keys include the build id. Serverless in-memory entries do
+              not survive across instances — use a remote handler only when the
+              hit rate justifies the round trip.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="metadata">
+        <span class="sec-kicker">14 · Metadata</span>
+        <h2>Metadata and SEO files</h2>
+        <p class="lead-sm">
+          Static metadata is an exported object; dynamic metadata comes from an
+          async <code>generateMetadata</code>. Both run in Server Components,
+          so secrets used there never reach the browser.
+        </p>
+
+        <pre><code>// src/app/layout.tsx
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { default: "Acme", template: "%s | Acme" },
+  description: "Orders and inventory in one place",
+  openGraph: { title: "Acme", images: ["/og.png"] }
+};
+
+// src/app/blog/[slug]/page.tsx
+export async function generateMetadata(props: PageProps&lt;'/blog/[slug]'&gt;): Promise&lt;Metadata&gt; {
+  const { slug } = await props.params;
+  const post = await getPost(slug);
+  return { title: post.title, description: post.excerpt };
+}</code></pre>
+
+        <div class="table-responsive mt-3">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Convention</th>
+                <th>Extensions</th>
+                <th>Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>favicon.ico</td><td>ico</td><td>Browser favicon.</td></tr>
+              <tr><td>icon.* / apple-icon.*</td><td>png · jpg · svg · tsx</td><td>App and iOS icons; code files generate them.</td></tr>
+              <tr><td>opengraph-image.*</td><td>png · jpg · gif · tsx</td><td>Social preview image.</td></tr>
+              <tr><td>twitter-image.*</td><td>png · jpg · gif · tsx</td><td>X / Twitter card image.</td></tr>
+              <tr><td>sitemap.ts</td><td>xml · ts</td><td><code>/sitemap.xml</code>, generated from data.</td></tr>
+              <tr><td>robots.ts</td><td>txt · ts</td><td><code>/robots.txt</code> rules.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note mt-2">
+          Crawlers that cannot handle streamed metadata are detected by user
+          agent and get a fully rendered response. Keep any data source used by
+          metadata available at request time as well as at build time.
+        </p>
+      </section>
+
+      <section id="styling">
+        <span class="sec-kicker">15 · Styling</span>
+        <h2>Bootstrap in the App Router</h2>
+        <p class="lead-sm">
+          Import Bootstrap CSS once in the root layout. For the JavaScript
+          widgets, either use a React wrapper or load the bundle inside a client
+          component &mdash; not with a raw script tag in the layout.
+        </p>
+
+        <pre><code>pnpm add bootstrap bootstrap-icons
+
+# src/app/layout.tsx
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "./globals.css";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6>Prefer React-owned widgets</h6>
+                <p class="small-muted mb-0">
+                  Use <code>react-bootstrap</code> or write a small client
+                  component for modals and dropdowns. React state and
+                  Bootstrap's JS both want to control the DOM; pick one owner.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6>Keep global CSS small</h6>
+                <p class="small-muted mb-0">
+                  <code>globals.css</code> is for tokens and resets.
+                  Component-specific styles belong next to the component, not in
+                  one 900-line file.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scripts">
+        <span class="sec-kicker">16 · Quality</span>
+        <h2>Scripts and checks</h2>
+
+        <div class="table-responsive">
+          <table class="table table-hover cmd-table">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>What it does</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>pnpm dev</td>
+                <td>
+                  Dev server with fast refresh. Turbopack is the default bundler
+                  in Next.js 16; use <code>--webpack</code> to opt out.
+                </td>
+                <td>Every session</td>
+              </tr>
+              <tr>
+                <td>pnpm build</td>
+                <td>
+                  Production build; catches server/client boundary mistakes.
+                </td>
+                <td>Before deploy</td>
+              </tr>
+              <tr>
+                <td>pnpm start</td>
+                <td>Runs the production server (not for static export).</td>
+                <td>After build</td>
+              </tr>
+              <tr>
+                <td>pnpm lint</td>
+                <td>
+                  ESLint (or Biome) from your own script. Since Next.js 16,
+                  <code>next build</code> no longer lints for you.
+                </td>
+                <td>CI</td>
+              </tr>
+              <tr>
+                <td>pnpm exec tsc --noEmit</td>
+                <td>Types only.</td>
+                <td>CI</td>
+              </tr>
+              <tr>
+                <td>pnpm exec next typegen</td>
+                <td>Generates global <code>PageProps</code> / <code>LayoutProps</code> / <code>RouteContext</code> helpers.</td>
+                <td>After route changes</td>
+              </tr>
+              <tr>
+                <td>pnpm next upgrade</td>
+                <td>Upgrades Next.js and refreshes the docs bundled in <code>node_modules</code>.</td>
+                <td>Each release</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre class="mt-2"><code>// package.json — Next.js 16 uses the linter CLI directly
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "typecheck": "tsc --noEmit"
+  }
+}</code></pre>
+        <p class="note">
+          Older projects can migrate with
+          <code>npx @next/codemod@canary next-lint-to-eslint-cli .</code>
+          Biome is also supported: <code>"lint": "biome check"</code>.
+        </p>
+      </section>
+
+      <section id="deploy">
+        <span class="sec-kicker">17 · Ship</span>
+        <h2>Deploy: match the host to the rendering mode</h2>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Build</th>
+                <th>Output</th>
+                <th>Good hosts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Node server (SSR)</td>
+                <td><code>pnpm build</code></td>
+                <td><code>.next/</code></td>
+                <td>Vercel, a Node VPS, Docker, Railway</td>
+              </tr>
+              <tr>
+                <td>Static export</td>
+                <td><code>pnpm build</code></td>
+                <td><code>out/</code></td>
+                <td>Netlify, Cloudflare Pages, S3, GitHub Pages</td>
+              </tr>
+              <tr>
+                <td>Edge / serverless</td>
+                <td><code>pnpm build</code></td>
+                <td>platform bundle</td>
+                <td>Vercel, Cloudflare, Netlify</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Static export is a one-way door for features.</strong> No
+          route handlers, no server actions, no cookies-based auth, no on-demand
+          revalidation. If any of those are on the roadmap, deploy as a Node
+          server.
+        </div>
+
+        <pre><code># Dockerfile (Node server mode, simplified)
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable &amp;&amp; pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm build
+
+FROM node:22-alpine
+WORKDIR /app
+COPY --from=build /app/.next ./.next
+COPY --from=build /app/public ./public
+COPY --from=build /app/package.json ./
+COPY --from=build /app/node_modules ./node_modules
+CMD ["pnpm", "start"]</code></pre>
+      </section>
+
+      <section id="checklist">
+        <span class="sec-kicker">18 · Final pass</span>
+        <h2>Ship checklist</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <ul class="check-list mb-0">
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Every <code>"use client"</code> is at a leaf, not on the
+                      root layout.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      ><code>server/</code> is imported only by server code and
+                      actions.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Only public values use the
+                      <code>NEXT_PUBLIC_</code> prefix.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Route groups keep public and signed-in layouts
+                      separate.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      ><code>params</code> / <code>searchParams</code> are awaited;
+                      no <code>page.tsx</code> beside a <code>route.ts</code>.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Database modules import <code>server-only</code>.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body">
+                <ul class="check-list mb-0">
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      ><code>pnpm build</code> passes with the chosen rendering
+                      mode.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Loading and error files exist for async routes.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Every Server Function checks auth and resource ownership;
+                      the UI only hides controls.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span>Cache and revalidation are chosen per fetch.</span>
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Every <code>"use cache"</code> has a
+                      <code>cacheLife</code>; mutations use tags or
+                      <code>updateTag</code>.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Dynamic routes have <code>loading.tsx</code> and
+                      intentional <code>&lt;Link&gt;</code> prefetching.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="bi-check-circle-fill"></i
+                    ><span
+                      >Metadata and social images are set in special files.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <p class="fw-bold mb-1">Next.js setup &amp; folder structure</p>
+            <p class="small text-secondary mb-0">
+              App Router, routing rules, RSC boundaries, mutations, caching and
+              route handlers. Based on the official Next.js App Router docs;
+              check them for version-specific changes.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="small mb-1">
+              <a href="https://nextjs.org/docs" target="_blank" rel="noopener"
+                ><i class="bi bi-book me-1"></i>Next.js docs</a
+              >
+              &middot;
+              <a href="https://nextjs.org/learn" target="_blank" rel="noopener"
+                ><i class="bi bi-mortarboard me-1"></i>Learn Next.js</a
+              >
+              &middot;
+              <a href="https://react.dev/learn" target="_blank" rel="noopener"
+                ><i class="bi bi-record-circle me-1"></i>React docs</a
+              >
+            </p>
+            <p class="small text-secondary mb-0">
+              Jap App Hub &middot; Learning shelf &middot; 2026
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      (function () {
+        var toggle = document.getElementById("sidebarToggle");
+        var sidebar = document.getElementById("sidebar");
+        if (toggle)
+          toggle.addEventListener("click", function () {
+            sidebar.classList.toggle("show");
+          });
+        sidebar.querySelectorAll(".nav-link").forEach(function (link) {
+          link.addEventListener("click", function () {
+            sidebar.classList.remove("show");
+          });
+        });
+
+        /* package manager switch */
+        var cmdEl = document.getElementById("installCmd");
+        document.querySelectorAll(".pm-switch button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document
+              .querySelectorAll(".pm-switch button")
+              .forEach(function (b) {
+                b.classList.remove("on");
+              });
+            btn.classList.add("on");
+            cmdEl.textContent = btn.getAttribute("data-cmd");
+          });
+        });
+        var copyBtn = document.getElementById("copyCmd");
+        if (copyBtn)
+          copyBtn.addEventListener("click", function () {
+            var text = cmdEl.textContent;
+            if (navigator.clipboard)
+              navigator.clipboard.writeText(text).then(function () {
+                copyBtn.textContent = "copied";
+                setTimeout(function () {
+                  copyBtn.textContent = "copy";
+                }, 1200);
+              });
+          });
+
+        /* scroll spy */
+        var links = Array.prototype.slice.call(
+          sidebar.querySelectorAll(".nav-link"),
+        );
+        var sections = links
+          .map(function (l) {
+            return document.querySelector(l.getAttribute("href"));
+          })
+          .filter(Boolean);
+        var ticking = false;
+        function spy() {
+          ticking = false;
+          var pos = window.scrollY + 140;
+          var current = sections[0];
+          sections.forEach(function (s) {
+            if (s.offsetTop <= pos) current = s;
+          });
+          links.forEach(function (l) {
+            l.classList.toggle(
+              "active",
+              l.getAttribute("href") === "#" + current.id,
+            );
+          });
+        }
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(spy);
+            }
+          },
+          { passive: true },
+        );
+        spy();
+
+        /* lightweight syntax colouring for plain code blocks */
+        function escapeHtml(s) {
+          return s.replace(/[&<>"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
+        document.querySelectorAll("pre code").forEach(function (el) {
+          if (el.querySelector("span")) return;
+          var src = el.textContent;
+          var re =
+            /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(import|from|export|default|const|let|var|function|return|if|else|await|async|new|class|extends|implements|interface|type|enum|public|private|readonly|use|provide|inject|defineConfig|defineNuxtConfig|routeRules|createApp|mount|ref|computed|watch)\b|\b(\d+(?:\.\d+)?)\b/g;
+          var out = "",
+            last = 0,
+            m;
+          while ((m = re.exec(src))) {
+            out += escapeHtml(src.slice(last, m.index));
+            if (m[1]) out += '<span class="cm">' + escapeHtml(m[1]) + "</span>";
+            else if (m[2])
+              out += '<span class="str">' + escapeHtml(m[2]) + "</span>";
+            else if (m[3])
+              out += '<span class="kw">' + escapeHtml(m[3]) + "</span>";
+            else out += '<span class="num">' + escapeHtml(m[4]) + "</span>";
+            last = re.lastIndex;
+          }
+          out += escapeHtml(src.slice(last));
+          el.innerHTML = out;
+        });
+      })();
+    </script>
+  </body>
+</html>

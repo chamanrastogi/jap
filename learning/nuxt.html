@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuxt 4 Setup - Folder Structure for Frontend Only & Full Stack</title>
+<meta name="description" content="Create a Nuxt app, learn the app/ directory, and lay out server routes, shared types and a frontend-only build with confidence.">
+<link href="../lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../lib/google-fonts/space-grotesk/space-grotesk.css">
+<link rel="stylesheet" href="../lib/google-fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+:root { --sidebar-width: 280px; }
+* { box-sizing: border-box; scroll-margin-top: 1rem; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+}
+body::-webkit-scrollbar { width: 8px; }
+body::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 999px; }
+#sidebar { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.16) transparent; }
+#sidebar::-webkit-scrollbar { width: 5px; }
+#sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 999px; }
+#sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  overflow-y: auto;
+  z-index: 1000;
+  transition: transform .3s;
+  background: linear-gradient(180deg, var(--ink-deep) 0%, var(--ink-2) 100%);
+}
+#sidebar .brand {
+  padding: 1.25rem 1.25rem .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+#sidebar .brand i { font-size: 1.35rem; flex-shrink: 0; }
+#sidebar .brand h5 { color: #fff; font-weight: 700; margin: 0; font-size: 1rem; letter-spacing: .01em; }
+#sidebar .brand small { color: #a9a6c9; font-size: .68rem; display: block; margin-top: .15rem; }
+#sidebar .nav-link {
+  color: #c9c6e3;
+  padding: .48rem 1.25rem;
+  font-size: .86rem;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+#sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.06); }
+#sidebar .nav-link.active { color: #fff; border-left-color: var(--acc); background: linear-gradient(90deg, rgba(255,255,255,.1), transparent); }
+#sidebar .nav-link i { width: 1.15rem; color: var(--acc-soft); }
+#sidebar .nav-section {
+  color: #8d89b8;
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: 1rem 1.25rem .3rem;
+  font-weight: 700;
+}
+.sidebar-toggle {
+  position: fixed;
+  top: .75rem; left: .75rem;
+  z-index: 1050;
+  background: var(--ink-deep);
+  color: #fff;
+  border: none;
+  border-radius: .4rem;
+  padding: .35rem .6rem;
+  display: none;
+}
+.home-link {
+  position: fixed;
+  top: 14px; left: 14px;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #14172e;
+  text-decoration: none;
+  font-size: .76rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0,0,0,.08);
+  border: 1px solid rgba(226,232,240,.9);
+  backdrop-filter: blur(10px);
+  transition: .2s;
+}
+.home-link:hover { color: var(--acc); }
+@media (min-width: 992px) { .home-link { left: calc(var(--sidebar-width) + 14px); } }
+#main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  padding: 2rem 2.5rem 4rem;
+}
+@media (max-width: 991.98px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.show { transform: translateX(0); }
+  #main { margin-left: 0; padding: 1.5rem; }
+  .sidebar-toggle { display: block; }
+  .home-link { left: 4rem; }
+}
+@media (max-width: 575.98px) {
+  #main { padding: 1.1rem .85rem 2.5rem; }
+  .home-link { left: 3.1rem; font-size: .68rem; padding: 5px 8px; }
+  .sidebar-toggle { top: .6rem; left: .6rem; }
+}
+</style>
+<style>
+:root {
+  --acc: #00a86b;
+  --acc2: #108775;
+  --acc-soft: color-mix(in srgb, var(--acc) 34%, #ffffff);
+  --ink-deep: #00241b;
+  --ink-2: #0f1126;
+  --ink: var(--ink-deep);
+  --bg: color-mix(in srgb, var(--acc) 5%, #f6f4fc);
+  --surface: #ffffff;
+  --muted: color-mix(in srgb, var(--acc) 22%, #64698a);
+  --border: color-mix(in srgb, var(--acc) 16%, #e4e0f3);
+  --code: #0e1120;
+  --code-text: #e7e4f6;
+  --good: #17b26a;
+}
+::selection { background: var(--acc); color: #fff; }
+body {
+  background:
+    radial-gradient(52rem 30rem at 110% -6%, color-mix(in srgb, var(--acc) 11%, transparent), transparent 60%),
+    radial-gradient(40rem 28rem at -10% 8%, color-mix(in srgb, var(--acc2) 9%, transparent), transparent 55%),
+    var(--bg);
+}
+#sidebar {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--acc2) 30%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--ink-deep) 0%, var(--ink-2) 100%);
+}
+#sidebar .brand i { color: var(--acc-soft); }
+#sidebar .nav-link i { color: color-mix(in srgb, var(--acc-soft) 66%, #ffffff); }
+#sidebar .nav-link.active { border-left-color: var(--acc); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 24%, transparent), transparent); }
+.sidebar-toggle { background: var(--ink-deep); }
+#main > div:first-child.d-flex {
+  background:
+    radial-gradient(120% 150% at 100% 0%, color-mix(in srgb, var(--acc2) 34%, transparent), transparent 55%),
+    radial-gradient(100% 140% at 0% 100%, color-mix(in srgb, var(--acc) 26%, transparent), transparent 50%),
+    linear-gradient(135deg, var(--ink-deep) 0%, var(--ink-2) 100%);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 20px;
+  padding: 2.2rem 1.9rem 1.7rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  box-shadow: 0 24px 50px rgba(10,12,30,.18);
+}
+#main > div:first-child.d-flex h1 {
+  color: #fff !important;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  margin-bottom: .65rem;
+}
+h2 { color: var(--ink); font-weight: 700; padding-bottom: .55rem; position: relative; border-bottom: none; }
+h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 58px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+h3, h4 { color: var(--ink); }
+.card { border: 1px solid var(--border); border-radius: .8rem; background: var(--surface); box-shadow: 0 4px 16px rgba(15,18,38,.05); }
+.card-header { background: color-mix(in srgb, var(--acc) 6%, var(--surface)); border-bottom: 1px solid var(--border); font-weight: 600; font-size: .84rem; color: var(--ink); padding: .72rem 1.05rem; display: flex; align-items: center; gap: .45rem; }
+.card-header .lang-pill { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: .6rem; font-weight: 600; color: var(--acc); background: color-mix(in srgb, var(--acc) 9%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent); padding: .1rem .45rem; border-radius: 999px; }
+.card-body { padding: 1.15rem 1.25rem; }
+pre { background: var(--code); color: var(--code-text); padding: 1rem 1.15rem; border-radius: .6rem; font-size: .8rem; line-height: 1.6; border: 1px solid rgba(255,255,255,.05); overflow-x: auto; }
+pre code { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace; }
+code { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace; font-size: .84em; background: color-mix(in srgb, var(--acc) 10%, transparent); color: var(--acc); padding: .1em .34em; border-radius: .32em; }
+pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; }
+.kw { color: #c792ea; }
+.fn { color: #7ee0c3; }
+.str { color: #c3e88d; }
+.cm { color: #6c7693; font-style: italic; }
+.num { color: #ffb86c; }
+.tp { color: #82aaff; }
+.highlight-box { background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 8%, transparent), color-mix(in srgb, var(--acc) 5%, transparent)); border-left: 4px solid var(--acc); padding: 1rem 1.2rem; border-radius: .45rem; color: var(--ink); font-size: .88rem; line-height: 1.65; }
+.table thead th { font-family: 'Space Grotesk', sans-serif; font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); background: color-mix(in srgb, var(--acc) 6%, var(--surface)); border-bottom: 2px solid var(--border); }
+.table tbody td { border-color: var(--border); }
+.cmd-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: .76rem; color: var(--acc); white-space: nowrap; }
+.new-badge { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #fff; font-weight: 600; }
+#main a { color: var(--acc); }
+#main a:hover { color: var(--acc2); }
+#main .btn-hero, #main .btn-hero-ghost, #main .stack-card, #main .chips button { color: #fff; }
+#main .stack-card { color: var(--ink); }
+#main .stack-card:hover { color: var(--ink); }
+#main .stack-card .go { color: var(--card-acc, var(--acc)); }
+
+/* ---------- hero ---------- */
+#main > div:first-child.d-flex { align-items: center; gap: 2rem; }
+.hero-copy { flex: 1 1 330px; min-width: 0; }
+.hero-term { flex: 1 1 380px; min-width: 0; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .8rem;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.09);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.hero-sub { color: rgba(255,255,255,.76) !important; max-width: 34rem; font-size: .95rem; line-height: 1.7; margin-bottom: 1.1rem; }
+.grad { background: linear-gradient(90deg, var(--acc-soft), #ffffff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn-hero {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .58rem 1rem; border-radius: .55rem;
+  font-size: .8rem; font-weight: 700; text-decoration: none;
+  background: var(--acc); color: #fff; border: 1px solid transparent;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn-hero:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0,0,0,.22); }
+.btn-hero-ghost {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .58rem 1rem; border-radius: .55rem;
+  font-size: .8rem; font-weight: 700; text-decoration: none;
+  color: #fff; border: 1px solid rgba(255,255,255,.24);
+  transition: background .18s ease;
+}
+.btn-hero-ghost:hover { color: #fff; background: rgba(255,255,255,.1); }
+
+/* ---------- terminal ---------- */
+.term {
+  border-radius: .85rem;
+  overflow: hidden;
+  background: #0b0e1c;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 60px rgba(0,0,0,.38);
+}
+.term-head {
+  display: flex; align-items: center; gap: .38rem;
+  padding: .55rem .8rem;
+  background: rgba(255,255,255,.045);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.dot { width: .5rem; height: .5rem; border-radius: 50%; background: #3a3d5c; }
+.dot:nth-child(1) { background: #ff5f57; }
+.dot:nth-child(2) { background: #febc2e; }
+.dot:nth-child(3) { background: #28c840; }
+.term-title { margin-left: .35rem; font-family: 'JetBrains Mono', monospace; font-size: .63rem; color: #8b93b8; }
+.copy-btn {
+  margin-left: auto;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: #cfd3e8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  transition: background .15s ease, color .15s ease;
+}
+.copy-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+.term pre { margin: 0; border: 0; border-radius: 0; background: transparent; padding: .95rem 1rem; min-height: 4.2rem; }
+.term pre code { color: #e8e6f6; font-size: .75rem; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+.pm-switch { display: flex; gap: .3rem; padding: 0 .8rem .8rem; }
+.pm-switch button {
+  border: 1px solid rgba(255,255,255,.14);
+  background: transparent;
+  color: #9aa0bd;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+}
+.pm-switch button.on { background: var(--acc); border-color: transparent; color: #fff; }
+.pm-switch button:hover { color: #fff; }
+
+/* ---------- quick facts ---------- */
+.quick-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .6rem; margin-bottom: 1.4rem; }
+.quick-item { background: var(--surface); border: 1px solid var(--border); border-radius: .7rem; padding: .6rem .85rem; }
+.quick-item small { display: block; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.quick-item strong { font-size: .84rem; color: var(--ink); }
+
+/* ---------- sections ---------- */
+.sec-kicker {
+  display: inline-flex; align-items: center; gap: .4rem;
+  color: var(--acc);
+  font-size: .66rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  margin-bottom: .15rem;
+}
+.lead-sm { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 54rem; }
+#main section { padding-top: 2.5rem; }
+#main h2 { margin-top: .35rem; }
+#main h3 { margin-top: 1.6rem; font-size: 1.08rem; }
+#main h4 { font-size: .95rem; font-weight: 700; margin-top: 1.2rem; }
+.card-header .bi { color: var(--acc); }
+.card h5, .card h6 { font-weight: 700; }
+.small-muted { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.tree { font-size: .74rem; line-height: 1.55; }
+.tree code { font-size: inherit; }
+.note { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.badge-soft {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem;
+  font-weight: 600;
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acc) 24%, transparent);
+  padding: .12rem .45rem;
+  border-radius: 999px;
+}
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.check-list li { display: flex; gap: .55rem; align-items: flex-start; font-size: .87rem; color: var(--ink); }
+.check-list i { color: var(--acc); margin-top: .12rem; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.rule-card { border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.1rem; background: var(--surface); }
+.rule-card h6 { margin: 0 0 .35rem; font-size: .86rem; }
+.rule-card p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+
+/* ---------- hub cards ---------- */
+.stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1rem; }
+.stack-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--card-acc, var(--acc));
+  border-radius: .8rem;
+  padding: 1rem 1.05rem 1.1rem;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.stack-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15,18,38,.1); color: inherit; }
+.stack-card .code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--card-acc, var(--acc));
+}
+.stack-card h3 { margin: .3rem 0 .15rem; font-size: 1.02rem; }
+.stack-card p { margin: .2rem 0 .7rem; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+.stack-card .meta { display: flex; align-items: center; justify-content: space-between; font-size: .7rem; color: var(--muted); }
+.stack-card .meta .go { color: var(--card-acc, var(--acc)); font-weight: 700; }
+.stack-card .flag { position: absolute; top: .7rem; right: .75rem; font-size: .58rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+/* ---------- picker ---------- */
+.picker { border-radius: .85rem; overflow: hidden; background: #0b0e1c; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px rgba(0,0,0,.38); }
+.picker-head { display: flex; align-items: center; gap: .4rem; padding: .6rem .85rem; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.045); color: #fff; font-size: .78rem; font-weight: 700; }
+.picker-head span { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: #8b93b8; font-weight: 500; }
+.picker-body { padding: .8rem .85rem 1rem; }
+.picker-q { margin-bottom: .65rem; }
+.picker-q label { display: block; color: #aeb4d4; font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; margin-bottom: .3rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.chips button {
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.03);
+  color: #c7cbe2;
+  font-size: .68rem;
+  padding: .28rem .55rem;
+  border-radius: 999px;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.chips button:hover { border-color: rgba(255,255,255,.34); color: #fff; }
+.chips button.on { background: var(--acc); border-color: transparent; color: #fff; }
+.picker-result { margin-top: .7rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: .7rem; min-height: 3.1rem; color: #c7cbe2; font-size: .76rem; line-height: 1.55; }
+.picker-result a { color: var(--acc-soft); font-weight: 700; text-decoration: none; }
+.picker-result a:hover { text-decoration: underline; }
+.picker-result strong { color: #fff; }
+.picker-reset { margin-left: .5rem; border: 0; background: transparent; color: #8b93b8; font-size: .68rem; text-decoration: underline; padding: 0; }
+
+/* ---------- tables ---------- */
+.table { color: var(--ink); }
+.table tbody td, .table tbody th { vertical-align: middle; }
+.table code { white-space: nowrap; }
+.cmp-table td:first-child { font-weight: 700; white-space: nowrap; }
+.cmp-table td { font-size: .8rem; }
+
+footer { border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.5rem; }
+footer a { color: var(--acc); text-decoration: none; font-weight: 600; }
+footer a:hover { color: var(--acc2); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stack-card, .btn-hero { transition: none; }
+}
+
+
+</style>
+</head>
+<body>
+
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list fs-5"></i></button>
+<a href="../index.html" class="home-link" aria-label="Go back to home page"><i class="bi bi-arrow-left"></i> Home</a>
+
+<nav id="sidebar" aria-label="Guide sections">
+  <div class="brand">
+    <i class="bi bi-triangle"></i>
+    <div>
+      <h5>Nuxt</h5>
+      <small>Nuxt 4 Â· Vue 3.5 Â· Nitro</small>
+    </div>
+  </div>
+  <div class="py-2">
+    <div class="nav-section">Start here</div><a class="nav-link" href="#overview"><i class="bi bi-info-circle"></i> Overview</a><a class="nav-link" href="#prereq"><i class="bi bi-check2-square"></i> Prerequisites</a><a class="nav-link" href="#create"><i class="bi bi-download"></i> Create project</a>
+    <div class="nav-section">Folder structure</div><a class="nav-link" href="#front"><i class="bi bi-folder2-open"></i> Frontend only</a><a class="nav-link" href="#full"><i class="bi bi-diagram-3"></i> Full stack</a><a class="nav-link" href="#shared"><i class="bi bi-share"></i> Shared code</a>
+    <div class="nav-section">Wire it up</div><a class="nav-link" href="#config"><i class="bi bi-sliders"></i> Config files</a><a class="nav-link" href="#env"><i class="bi bi-key"></i> Runtime config</a><a class="nav-link" href="#api"><i class="bi bi-cloud-arrow-down"></i> Fetch &amp; server routes</a><a class="nav-link" href="#styling"><i class="bi bi-palette"></i> Bootstrap + CSS</a>
+    <div class="nav-section">Ship it</div><a class="nav-link" href="#scripts"><i class="bi bi-terminal"></i> Scripts &amp; quality</a><a class="nav-link" href="#deploy"><i class="bi bi-rocket"></i> Deploy</a><a class="nav-link" href="#checklist"><i class="bi bi-list-check"></i> Checklist</a>
+  </div>
+</nav>
+
+<div id="main">
+  
+  <div class="d-flex align-items-center gap-4 mb-4 flex-wrap">
+    <div class="hero-copy">
+      <span class="hero-badge"><i class="bi bi-triangle"></i> Nuxt 4 Â· Vue 3.5+ Â· Nitro</span>
+      <h1>Vue, with the boring parts solved.<br><span class="grad">Pages, API and a folder for each.</span></h1>
+      <p class="hero-sub">Nuxt adds file routing, auto-imports, server routes and rendering modes to Vue. The app/ directory tells you where UI lives; server/ tells you where the backend lives. Learn those two and the rest follows.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn-hero" href="#create"><i class="bi bi-rocket-takeoff"></i> Create the app</a>
+        <a class="btn-hero-ghost" href="#front"><i class="bi bi-folder2-open"></i> See folder structures</a>
+      </div>
+    </div>
+    <div class="hero-term">
+      
+      <div class="term">
+        <div class="term-head">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="term-title">~/projects</span>
+          <button type="button" class="copy-btn" id="copyCmd">copy</button>
+        </div>
+        <pre><code id="installCmd">pnpm create nuxt@latest my-app</code></pre>
+        <div class="pm-switch" aria-label="Package manager"><button type="button" class="on" data-cmd="pnpm create nuxt@latest my-app">pnpm</button><button type="button" class="" data-cmd="npm create nuxt@latest my-app">npm</button><button type="button" class="" data-cmd="yarn create nuxt my-app">yarn</button><button type="button" class="" data-cmd="bun create nuxt@latest my-app">bun</button></div>
+        <pre style="min-height:0;padding-top:0"><code style="color:#7e86a8">Welcome to Nuxt!
+
+âœ” Which package manager? pnpm
+âœ” Initialize git repository? yes
+
+Done. Now run:
+  cd my-app
+  pnpm install
+  pnpm dev</code></pre>
+      </div>
+    </div>
+  </div>
+  <div class="quick-strip">
+    <div class="quick-item"><small>Framework</small><strong>Nuxt 4</strong></div><div class="quick-item"><small>UI</small><strong>Vue 3.5+</strong></div><div class="quick-item"><small>Server</small><strong>Nitro</strong></div><div class="quick-item"><small>Rendering</small><strong>Hybrid / SSR</strong></div>
+  </div>
+  
+  <section id="overview">
+    <span class="sec-kicker">01 Â· Overview</span>
+    <h2>Nuxt is Vue plus a server</h2>
+    <p class="lead-sm">Vue gives you components and reactivity. Nuxt adds the parts every app eventually needs: a router based on files, auto-imports, data fetching that works with SSR, and a Nitro server that can expose API routes in the same project.</p>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi-signpost-split display-6" style="color:var(--acc)"></i>
+          <h5 class="mt-2">File-based routes</h5>
+          <p class="small-muted mb-0"><code>app/pages/orders/[id].vue</code> becomes <code>/orders/:id</code>. Layouts and middleware are files too.</p>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi-magic display-6" style="color:var(--acc)"></i>
+          <h5 class="mt-2">Auto-imports</h5>
+          <p class="small-muted mb-0">Components, composables and utils are imported for you. Less boilerplate, but keep names unique and discoverable.</p>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi-hdd-network display-6" style="color:var(--acc)"></i>
+          <h5 class="mt-2">Nitro server</h5>
+          <p class="small-muted mb-0"><code>server/api/*.ts</code> becomes an HTTP endpoint. Deploy as Node, serverless or static, with one config switch.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="highlight-box mt-4">
+      <strong>Pick Nuxt when</strong> you want Vue's template syntax with SEO-friendly rendering, or you want a frontend and a small API in one deploy. <strong>Pick plain Vue + Vite</strong> for an internal SPA where you want to choose the router and data layer yourself.
+    </div>
+  </section>
+
+  <section id="prereq">
+    <span class="sec-kicker">02 Â· Before you type</span>
+    <h2>Prerequisites</h2>
+
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead><tr><th>Tool</th><th>Version</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Node.js</strong></td><td>20.19+ or 22.12+</td><td>Nuxt 4 requires a modern LTS.</td></tr>
+          <tr><td><strong>pnpm</strong></td><td>10.x</td><td>Or npm / yarn / bun.</td></tr>
+          <tr><td><strong>Vue DevTools</strong></td><td>latest</td><td>Browser extension; invaluable for component state.</td></tr>
+          <tr><td><strong>Database</strong></td><td>only for full stack</td><td>Postgres/MySQL/SQLite for Nitro server routes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <pre><code>node -v
+corepack enable
+pnpm -v
+
+# Nuxt's own diagnostics
+pnpm dlx nuxi info</code></pre>
+  </section>
+
+  <section id="create">
+    <span class="sec-kicker">03 Â· Scaffold</span>
+    <h2>Create the project</h2>
+    <p class="lead-sm">The starter asks a few questions. Pick TypeScript, git and the package manager your team already uses. Everything else can be added later as a module.</p>
+
+    <div class="card">
+      <div class="card-header"><i class="bi-terminal"></i> create-nuxt <span class="lang-pill">bash</span></div>
+      <div class="card-body">
+        <pre><code>pnpm create nuxt@latest my-app
+cd my-app
+pnpm install
+pnpm dev        # http://localhost:3000</code></pre>
+        <p class="small-muted mt-3 mb-0">If you already have a Vue app, <code>pnpm dlx nuxi init .</code> inside it is not a migration tool. Move files deliberately into <code>app/</code> and test each step.</p>
+      </div>
+    </div>
+
+    <h3>Useful modules, not a shopping spree</h3>
+    <div class="table-responsive">
+      <table class="table table-hover cmd-table">
+        <thead><tr><th>Module</th><th>Adds</th><th>Add it when</th></tr></thead>
+        <tbody>
+          <tr><td>@pinia/nuxt</td><td>Pinia stores with SSR-aware state.</td><td>You have global client state.</td></tr>
+          <tr><td>@nuxt/image</td><td>Optimised images and responsive sizes.</td><td>You serve content images.</td></tr>
+          <tr><td>@nuxtjs/i18n</td><td>Locale routing and translations.</td><td>More than one language.</td></tr>
+          <tr><td>@nuxt/eslint</td><td>Nuxt-aware lint rules.</td><td>Every project.</td></tr>
+          <tr><td>@nuxt/content</td><td>Markdown content as a database.</td><td>Docs, blogs, guides.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Auto-imports are a convenience, not a design.</strong> If a name is used in three places, a normal explicit import is easier to trace. Keep composables named <code>useSomething</code> and components at least two words long.
+    </div>
+  </section>
+
+  <section id="front">
+    <span class="sec-kicker">04 Â· Frontend only</span>
+    <h2>Folder structure: frontend only</h2>
+    <p class="lead-sm">Nuxt 4 puts the frontend in <code>app/</code>. This layout is for a site that talks to an existing API, or prerenders content at build time. No <code>server/</code> folder is needed.</p>
+
+    <div class="card">
+      <div class="card-header"><i class="bi-folder2-open"></i> Nuxt 4 app directory <span class="lang-pill">tree</span></div>
+      <div class="card-body">
+        <pre class="tree"><code>my-app/
+├── app/
+│   ├── assets/                  # Processed by Vite (CSS, images)
+│   │   └── css/
+│   │       └── main.css
+│   ├── components/
+│   │   ├── ui/                  # BaseButton, BaseCard
+│   │   └── layout/              # SiteHeader, SiteFooter
+│   ├── composables/             # useOrders, useAuth
+│   ├── layouts/
+│   │   ├── default.vue
+│   │   └── dashboard.vue
+│   ├── middleware/
+│   │   └── auth.ts              # Route middleware
+│   ├── pages/
+│   │   ├── index.vue            # /
+│   │   ├── pricing.vue          # /pricing
+│   │   └── orders/
+│   │       ├── index.vue        # /orders
+│   │       └── [id].vue         # /orders/:id
+│   ├── plugins/
+│   │   └── analytics.client.ts
+│   ├── utils/
+│   │   └── format.ts
+│   ├── app.vue                  # Root component
+│   ├── app.config.ts            # App configuration
+│   └── error.vue                # Error page
+├── public/                      # Served as-is (favicon, robots.txt)
+├── .env
+├── .env.example
+├── nuxt.config.ts
+├── package.json
+└── tsconfig.json</code></pre>
+      </div>
+    </div>
+
+    <div class="two-col mt-3">
+      <div class="rule-card">
+        <h6><i class="bi-arrow-left-right me-1" style="color:var(--acc)"></i> Nuxt 3 vs Nuxt 4</h6>
+        <p>Nuxt 3 keeps <code>pages/</code>, <code>components/</code> and <code>composables/</code> at the project root. Nuxt 4 nests them under <code>app/</code>. Do not mix both layouts in one project.</p>
+      </div>
+      <div class="rule-card">
+        <h6><i class="bi-box me-1" style="color:var(--acc)"></i> One component, one job</h6>
+        <p><code>components/orders/OrderTable.vue</code> is auto-imported as <code>&lt;OrdersOrderTable /&gt;</code> because of the folder prefix. That is useful, not a reason to nest ten levels.</p>
+      </div>
+      <div class="rule-card">
+        <h6><i class="bi-shield me-1" style="color:var(--acc)"></i> Middleware is not security</h6>
+        <p>Route middleware runs in the browser on client navigation. Real authorization belongs in <code>server/</code>, where the user cannot edit it.</p>
+      </div>
+      <div class="rule-card">
+        <h6><i class="bi-download me-1" style="color:var(--acc)"></i> Prerender public pages</h6>
+        <p><code>routeRules: { "/": { prerender: true } }</code> gives static HTML for marketing pages while keeping the app dynamic elsewhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="full">
+    <span class="sec-kicker">05 Â· Full stack</span>
+    <h2>Folder structure: frontend + backend</h2>
+    <p class="lead-sm">Add a <code>server/</code> directory at the project root. Nitro picks up every file in <code>server/api</code> and turns it into an endpoint. Database code goes in <code>server/utils</code> or a dedicated <code>server/database</code> folder, never in a component.</p>
+
+    <div class="card">
+      <div class="card-header"><i class="bi-diagram-3"></i> Nuxt full stack <span class="lang-pill">tree</span></div>
+      <div class="card-body">
+        <pre class="tree"><code>my-app/
+├── app/
+│   ├── pages/
+│   ├── components/
+│   ├── composables/             # useOrders() calls $fetch("/api/orders")
+│   └── app.vue
+├── server/
+│   ├── api/
+│   │   ├── health.get.ts        # GET /api/health
+│   │   ├── orders.get.ts        # GET /api/orders
+│   │   ├── orders.post.ts       # POST /api/orders
+│   │   └── orders/
+│   │       └── [id].get.ts      # GET /api/orders/:id
+│   ├── middleware/
+│   │   └── auth.ts              # Runs on every server request
+│   ├── plugins/
+│   │   └── database.ts          # One DB client per Nitro instance
+│   ├── utils/
+│   │   ├── db.ts                # Auto-imported in server code
+│   │   └── orders.ts            # Business rules
+│   └── database/
+│       ├── schema.ts
+│       └── migrations/
+├── shared/
+│   ├── types/
+│   │   └── order.ts             # Used by app and server
+│   └── utils/
+│       └── money.ts
+├── public/
+├── .env
+├── nuxt.config.ts
+└── package.json</code></pre>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+          <h6><i class="bi-check2-circle me-1" style="color:var(--good)"></i> Put it in <code>server/</code></h6>
+          <ul class="small-muted mb-0">
+            <li>Database clients and queries.</li>
+            <li>API keys, signing secrets, payment calls.</li>
+            <li>Authorization checks and rate limiting.</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+          <h6><i class="bi-check2-circle me-1" style="color:var(--good)"></i> Put it in <code>shared/</code></h6>
+          <ul class="small-muted mb-0">
+            <li>TypeScript types for API payloads.</li>
+            <li>Pure validation and formatting functions.</li>
+            <li>Constants used by both sides.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="highlight-box mt-3">
+      <strong>Never import <code>server/utils/db.ts</code> from <code>app/</code>.</strong> It may work in dev and then fail or leak at build time. The folder is the boundary: <code>app/</code> talks to <code>/api</code>, <code>server/</code> talks to the database.
+    </div>
+  </section>
+
+  <section id="shared">
+    <span class="sec-kicker">06 Â· Shared code</span>
+    <h2>Types that cannot drift</h2>
+    <p class="lead-sm">The <code>shared/</code> folder is the quiet superpower of a Nuxt full-stack app: one type definition used by the page, the composable and the server route.</p>
+
+    <pre><code>// shared/types/order.ts
+export interface Order {
+  id: string;
+  customer: string;
+  total: number;
+  status: "pending" | "paid" | "shipped";
+}
+
+export interface CreateOrder {
+  customer: string;
+  total: number;
+}</code></pre>
+
+    <pre><code>// server/api/orders.get.ts
+import type { Order } from "#shared/types/order";
+
+export default defineEventHandler(async (): Promise&lt;Order[]&gt; =&gt; {
+  return await listOrders();
+});</code></pre>
+
+    <pre><code>// app/composables/useOrders.ts
+import type { Order } from "#shared/types/order";
+
+export function useOrders() {
+  return useFetch&lt;Order[]&gt;("/api/orders", { key: "orders" });
+}</code></pre>
+
+    <p class="note">If the API is external, generate the same types from OpenAPI instead. The point is one source of truth, not the folder name.</p>
+  </section>
+
+  <section id="config">
+    <span class="sec-kicker">07 Â· Configuration</span>
+    <h2>nuxt.config.ts</h2>
+
+    <div class="card">
+      <div class="card-header"><i class="bi-gear"></i> A sane starting config <span class="lang-pill">typescript</span></div>
+      <div class="card-body">
+        <pre><code>export default defineNuxtConfig({
+  compatibilityDate: "2025-01-01",
+  devtools: { enabled: true },
+
+  css: [
+    "bootstrap/dist/css/bootstrap.min.css",
+    "bootstrap-icons/font/bootstrap-icons.css",
+    "~/assets/css/main.css"
+  ],
+
+  runtimeConfig: {
+    // Private: NUXT_DATABASE_URL at runtime
+    databaseUrl: "",
+    public: {
+      // Public: NUXT_PUBLIC_API_BASE at runtime
+      apiBase: "/api",
+      appName: "Acme"
+    }
+  },
+
+  routeRules: {
+    "/": { prerender: true },
+    "/pricing": { prerender: true },
+    "/admin/**": { ssr: false }
+  },
+
+  modules: ["@pinia/nuxt", "@nuxt/eslint"]
+});</code></pre>
+      </div>
+    </div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-hover">
+        <thead><tr><th>Option</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td><code>compatibilityDate</code></td><td>Pins Nitro behaviour so a deploy does not change silently.</td></tr>
+          <tr><td><code>runtimeConfig</code></td><td>Private keys stay server-side; <code>public</code> values reach the browser.</td></tr>
+          <tr><td><code>routeRules</code></td><td>Per-route rendering: prerender, SSR, SPA or CORS.</td></tr>
+          <tr><td><code>css</code></td><td>Global stylesheets, including Bootstrap.</td></tr>
+          <tr><td><code>modules</code></td><td>Nuxt-native integrations. Keep the list short.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="env">
+    <span class="sec-kicker">08 Â· Runtime config</span>
+    <h2>Environment variables the Nuxt way</h2>
+    <p class="lead-sm">Use <code>runtimeConfig</code>, not raw <code>process.env</code>, in app code. Nuxt maps <code>NUXT_*</code> variables onto it at runtime, which means one build can run in several environments.</p>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-header"><i class="bi-file-earmark-text"></i> .env <span class="lang-pill">env</span></div>
+          <div class="card-body"><pre class="mb-0"><code># Public (browser)
+NUXT_PUBLIC_API_BASE=https://api.example.com
+NUXT_PUBLIC_APP_NAME=Acme
+
+# Private (server only)
+NUXT_DATABASE_URL=postgres://user:pass@localhost/acme
+NUXT_AUTH_SECRET=change-me</code></pre></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-header"><i class="bi-code-slash"></i> Reading config <span class="lang-pill">typescript</span></div>
+          <div class="card-body"><pre class="mb-0"><code>// app/composables/useApi.ts
+export function useApi() {
+  const config = useRuntimeConfig();
+  return {
+    base: config.public.apiBase,
+    appName: config.public.appName
+  };
+}
+
+// server/api/health.get.ts
+export default defineEventHandler(() =&gt; {
+  const config = useRuntimeConfig();
+  return { ok: true, db: Boolean(config.databaseUrl) };
+});</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box mt-3">
+      <strong>Prefix mapping:</strong> <code>runtimeConfig.public.apiBase</code> is set by <code>NUXT_PUBLIC_API_BASE</code>; <code>runtimeConfig.databaseUrl</code> by <code>NUXT_DATABASE_URL</code>. Nested keys map with underscores. Only <code>public</code> values are sent to the browser.
+    </div>
+  </section>
+
+  <section id="api">
+    <span class="sec-kicker">09 Â· Data</span>
+    <h2>Fetching and server routes</h2>
+    <p class="lead-sm">Use <code>useFetch</code> in pages for SSR-aware data, <code>$fetch</code> for actions and client-only calls, and <code>defineEventHandler</code> for endpoints.</p>
+
+    <h3>Read data in a page</h3>
+    <pre><code>&lt;script setup lang="ts"&gt;
+const { data: orders, pending, error, refresh } =
+  await useFetch&lt;Order[]&gt;("/api/orders", { key: "orders" });
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if="pending"&gt;Loadingâ€¦&lt;/div&gt;
+  &lt;div v-else-if="error"&gt;Could not load orders.&lt;/div&gt;
+  &lt;ul v-else&gt;
+    &lt;li v-for="order in orders" :key="order.id"&gt;{{ order.customer }}&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;</code></pre>
+
+    <h3>Write an endpoint</h3>
+    <pre><code>// server/api/orders.post.ts
+import { readBody, createError } from "h3";
+import type { CreateOrder } from "#shared/types/order";
+
+export default defineEventHandler(async (event) =&gt; {
+  const body = await readBody&lt;CreateOrder&gt;(event);
+
+  if (!body.customer || body.total &lt;= 0) {
+    throw createError({ statusCode: 422, statusMessage: "Invalid order" });
+  }
+
+  return await createOrder(body);
+});</code></pre>
+
+    <h3>Mutate from a component</h3>
+    <pre><code>&lt;script setup lang="ts"&gt;
+const saving = ref(false);
+
+async function submit() {
+  saving.value = true;
+  try {
+    await $fetch("/api/orders", {
+      method: "POST",
+      body: { customer: "Aarti", total: 4200 }
+    });
+    await refreshNuxtData("orders");
+  } finally {
+    saving.value = false;
+  }
+}
+&lt;/script&gt;</code></pre>
+
+    <div class="highlight-box">
+      <strong><code>useFetch</code> vs <code>$fetch</code>:</strong> <code>useFetch</code> runs during SSR, deduplicates and exposes pending/error state. <code>$fetch</code> is a direct call &mdash; perfect for form submits and client-only work.
+    </div>
+  </section>
+
+  <section id="styling">
+    <span class="sec-kicker">10 Â· Styling</span>
+    <h2>Bootstrap in Nuxt</h2>
+    <p class="lead-sm">Add Bootstrap's CSS to the <code>css</code> array. Its JavaScript bundle needs a client-only plugin because it touches <code>document</code>.</p>
+
+    <pre><code>pnpm add bootstrap bootstrap-icons
+
+# nuxt.config.ts
+css: [
+  "bootstrap/dist/css/bootstrap.min.css",
+  "bootstrap-icons/font/bootstrap-icons.css",
+  "~/assets/css/main.css"
+]</code></pre>
+
+    <pre><code>// app/plugins/bootstrap.client.ts
+export default defineNuxtPlugin(async () =&gt; {
+  await import("bootstrap/dist/js/bootstrap.bundle.min.js");
+});</code></pre>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+          <h6>Prefer Vue-owned widgets</h6>
+          <p class="small-muted mb-0">A Bootstrap modal controlled by <code>data-bs-*</code> and a Vue <code>ref</code> can disagree. Write a small wrapper component, or use a Vue Bootstrap library, so one layer owns the state.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+          <h6>Scoped styles by default</h6>
+          <p class="small-muted mb-0"><code>&lt;style scoped&gt;</code> keeps component CSS local. Put tokens and resets in <code>app/assets/css/main.css</code> and import that once.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scripts">
+    <span class="sec-kicker">11 Â· Quality</span>
+    <h2>Scripts and checks</h2>
+
+    <div class="table-responsive">
+      <table class="table table-hover cmd-table">
+        <thead><tr><th>Command</th><th>What it does</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td>pnpm dev</td><td>Dev server with HMR on port 3000.</td><td>Every session</td></tr>
+          <tr><td>pnpm build</td><td>Production Nitro build in <code>.output/</code>.</td><td>Before deploy</td></tr>
+          <tr><td>pnpm generate</td><td>Static site build in <code>.output/public</code>.</td><td>Static hosting</td></tr>
+          <tr><td>pnpm preview</td><td>Runs the production build locally.</td><td>After build</td></tr>
+          <tr><td>pnpm typecheck</td><td><code>nuxt typecheck</code> for Vue + TS.</td><td>CI</td></tr>
+          <tr><td>pnpm lint</td><td>ESLint via <code>@nuxt/eslint</code>.</td><td>CI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <pre class="mt-2"><code>// package.json
+{
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  }
+}</code></pre>
+  </section>
+
+  <section id="deploy">
+    <span class="sec-kicker">12 Â· Ship</span>
+    <h2>Deploy: pick a Nitro preset</h2>
+    <p class="lead-sm">The same codebase can ship as a Node server, a serverless function or static files. Choose the preset that matches where the app will run.</p>
+
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead><tr><th>Target</th><th>Command / preset</th><th>Output</th><th>Use when</th></tr></thead>
+        <tbody>
+          <tr><td>Node server</td><td><code>pnpm build</code> (node-server)</td><td><code>.output/</code></td><td>VPS, Docker, Railway, Render</td></tr>
+          <tr><td>Vercel</td><td><code>NITRO_PRESET=vercel</code></td><td><code>.output/</code></td><td>Zero-config serverless</td></tr>
+          <tr><td>Cloudflare</td><td><code>NITRO_PRESET=cloudflare-pages</code></td><td><code>.output/</code></td><td>Edge rendering</td></tr>
+          <tr><td>Static</td><td><code>pnpm generate</code></td><td><code>.output/public</code></td><td>No server routes needed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Static generation and server routes do not mix.</strong> <code>nuxt generate</code> prerenders pages; any <code>server/api</code> endpoint that must run at request time needs a server preset. You can prerender some pages and keep the server for others with <code>routeRules</code>.
+    </div>
+
+    <pre><code># Dockerfile (node-server preset, simplified)
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable &amp;&amp; pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm build
+
+FROM node:22-alpine
+WORKDIR /app
+COPY --from=build /app/.output ./.output
+EXPOSE 3000
+CMD ["node", ".output/server/index.mjs"]</code></pre>
+  </section>
+
+  <section id="checklist">
+    <span class="sec-kicker">13 Â· Final pass</span>
+    <h2>Ship checklist</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+          <ul class="check-list mb-0">
+            <li><i class="bi-check-circle-fill"></i><span>Frontend code is inside <code>app/</code>; server code inside <code>server/</code>.</span></li>
+            <li><i class="bi-check-circle-fill"></i><span>No <code>server/</code> import appears in a page or component.</span></li>
+            <li><i class="bi-check-circle-fill"></i><span>Private values live in <code>runtimeConfig</code>, not <code>public</code>.</span></li>
+            <li><i class="bi-check-circle-fill"></i><span>Shared types live in <code>shared/</code> and are imported by both sides.</span></li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+          <ul class="check-list mb-0">
+            <li><i class="bi-check-circle-fill"></i><span>Route rules match the rendering each page actually needs.</span></li>
+            <li><i class="bi-check-circle-fill"></i><span><code>pnpm build</code> and <code>pnpm typecheck</code> pass in CI.</span></li>
+            <li><i class="bi-check-circle-fill"></i><span>Loading, error and empty states exist for every fetch.</span></li>
+            <li><i class="bi-check-circle-fill"></i><span>Auth is enforced in <code>server/</code>, not only in middleware.</span></li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <p class="fw-bold mb-1">Nuxt setup & folder structure</p>
+        <p class="small text-secondary mb-0">Nuxt 4 app/ directory, Nitro server routes and runtime config. Check the docs for preset-specific details.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="small mb-1"><a href="https://nuxt.com/docs" target="_blank" rel="noopener"><i class="bi bi-book me-1"></i>Nuxt docs</a> &middot; <a href="https://nuxt.com/docs/guide/directory-structure/app" target="_blank" rel="noopener"><i class="bi bi-folder me-1"></i>app/ directory</a> &middot; <a href="https://nitro.build/" target="_blank" rel="noopener"><i class="bi bi-server me-1"></i>Nitro</a></p>
+        <p class="small text-secondary mb-0">Jap App Hub &middot; Learning shelf &middot; 2026</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<script src="../lib/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+  (function () {
+    var toggle = document.getElementById('sidebarToggle');
+    var sidebar = document.getElementById('sidebar');
+    if (toggle) toggle.addEventListener('click', function () { sidebar.classList.toggle('show'); });
+    sidebar.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () { sidebar.classList.remove('show'); });
+    });
+
+    /* package manager switch */
+    var cmdEl = document.getElementById('installCmd');
+    document.querySelectorAll('.pm-switch button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.pm-switch button').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        cmdEl.textContent = btn.getAttribute('data-cmd');
+      });
+    });
+    var copyBtn = document.getElementById('copyCmd');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var text = cmdEl.textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
+        copyBtn.textContent = 'copied';
+        setTimeout(function () { copyBtn.textContent = 'copy'; }, 1200);
+      });
+    });
+
+    /* scroll spy */
+    var links = Array.prototype.slice.call(sidebar.querySelectorAll('.nav-link'));
+    var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    var ticking = false;
+    function spy() {
+      ticking = false;
+      var pos = window.scrollY + 140;
+      var current = sections[0];
+      sections.forEach(function (s) { if (s.offsetTop <= pos) current = s; });
+      links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + current.id); });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(spy); }
+    }, { passive: true });
+    spy();
+
+    /* lightweight syntax colouring for plain code blocks */
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    document.querySelectorAll('pre code').forEach(function (el) {
+      if (el.querySelector('span')) return;
+      var src = el.textContent;
+      var re = /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(import|from|export|default|const|let|var|function|return|if|else|await|async|new|class|extends|implements|interface|type|enum|public|private|readonly|use|provide|inject|defineConfig|defineNuxtConfig|routeRules|createApp|mount|ref|computed|watch)\b|\b(\d+(?:\.\d+)?)\b/g;
+      var out = '', last = 0, m;
+      while ((m = re.exec(src))) {
+        out += escapeHtml(src.slice(last, m.index));
+        if (m[1]) out += '<span class="cm">' + escapeHtml(m[1]) + '</span>';
+        else if (m[2]) out += '<span class="str">' + escapeHtml(m[2]) + '</span>';
+        else if (m[3]) out += '<span class="kw">' + escapeHtml(m[3]) + '</span>';
+        else out += '<span class="num">' + escapeHtml(m[4]) + '</span>';
+        last = re.lastIndex;
+      }
+      out += escapeHtml(src.slice(last));
+      el.innerHTML = out;
+    });
+  })();
+</script>
+
+</body>
+</html>
