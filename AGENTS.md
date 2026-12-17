@@ -7,7 +7,7 @@ Static HTML/CSS/JS collection served as a GitHub Pages site. No build tools, no 
 - `index.html` — Single catalog/entry page: tools, games, utilities and every learning guide in one grid, grouped by interest; its search + filters read the `APPS` and `GUIDES` arrays
 - `jap.html`, `switchword.html` — Spiritual chanting tools (mantra counters)
 - `game.html`, `mgame.html`, `sudoku.html`, `tictactoe.html` — Games
-- `learning/` — All guides (48 cataloged). Paths are relative to that folder: `../lib/`, `../assets/`, home links `../index.html`
+- `learning/` — All guides (49 cataloged). Paths are relative to that folder: `../lib/`, `../assets/`, home links `../index.html`
   - `learning/index.html` — Redirect stub only; sends visitors to `../index.html#catalog`. Do not add catalog markup here
   - `learning/questions.json` — Quiz data fetched by `learning/interview-quiz.html`
   - `learning/nextjs.html` — Standalone 48-module / 589-topic Next.js 16 course (progress key `jap.nextjs16.progress.v1`); ~936 KB and generated, so regenerate rather than hand-edit large sections
